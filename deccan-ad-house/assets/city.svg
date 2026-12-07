@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590">
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#b28ac2" stroke-opacity=".12"/></pattern>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#592d3e" opacity=".35"/></pattern>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ee7348"/><stop offset="1" stop-color="#733d60"/></linearGradient>
+<linearGradient id="screen" x2="1" y2="1"><stop stop-color="#dfc7f7"/><stop offset="1" stop-color="#9780bf"/></linearGradient>
+</defs>
+<rect width="640" height="590" fill="#221a2a"/><rect width="640" height="590" fill="url(#grid)"/>
+<path d="M22 48h30m-15-15v30M588 48h30m-15-15v30M22 546h30m-15-15v30M588 546h30m-15-15v30" fill="none" stroke="#e6c792" opacity=".75"/>
+<circle cx="382" cy="251" r="186" fill="url(#sun)"/><circle cx="382" cy="251" r="186" fill="url(#dots)"/>
+<g fill="none" stroke="#f8c88f" stroke-opacity=".24"><circle cx="382" cy="251" r="202"/><circle cx="382" cy="251" r="223"/><path d="M381 15v515M110 251h505"/></g>
+<path d="M0 449h57v-59h29v19h15v-46h83v57h37v-38h53v30h30v-69h80v76h31v-31h42v39h52v-61h36v37h46v-20h49v207H0z" fill="#1b1824"/>
+<path d="M0 589 249 434h112l279 154M85 588 273 433m291 154L334 433m-123 155 85-154m119 154-102-154M3 522h601m-541-46h515m-462-27h385" fill="none" stroke="#725577" stroke-opacity=".65"/>
+<g transform="translate(49 151) rotate(-9 172 100)">
+<path d="M71 183v166m198-166v166" stroke="#130f1b" stroke-width="18"/><path d="M71 189v155m198-155v155" stroke="#62505f" stroke-width="2"/>
+<rect width="350" height="184" fill="#18131e" stroke="#775578" stroke-width="2"/>
+<path d="M11 11h328v162H11z" fill="#f5aa36"/><path d="M236 11h103v162H146z" fill="#fbc86e"/>
+<path d="M43 40h54l46 34v34l-46 33H43v-10l22-22v9h24l23-18V82L89 63H65v24l-22 22zM43 115l22-22v5l-22 23z" fill="#231924"/>
+<path d="M168 68h109m-109 18h121m-121 18h100" stroke="#231924" stroke-width="4"/>
+<text x="169" y="131" fill="#231924" font-size="12" font-family="Arial, sans-serif" font-weight="700" letter-spacing="3">STREET / 01</text>
+</g>
+<g transform="translate(433 228) rotate(12 68 117)">
+<rect x="6" y="8" width="139" height="245" rx="22" fill="#100d15" opacity=".6"/><rect width="139" height="245" rx="22" fill="#19131f" stroke="#e6d5f6" stroke-width="3"/>
+<rect x="9" y="9" width="121" height="227" rx="15" fill="url(#screen)"/>
+<path d="M11 210 122 54m-108 87 65-103m-40 194 88-120" fill="none" stroke="#fff3df" stroke-opacity=".6" stroke-width="1.4"/>
+<circle cx="70" cy="122" r="36" fill="#231924"/><path d="m62 105 23 17-23 17z" fill="#f5aa36"/>
+<path d="M53 20h32m-43 195h56" stroke="#231924" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="28" y="577" fill="#e6c792" font-size="11" font-family="monospace" letter-spacing="2">DAH / CONCEPT 001</text>
+</svg>
