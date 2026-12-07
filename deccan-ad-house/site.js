@@ -9,8 +9,7 @@ document.querySelectorAll("[data-channel]").forEach(link => link.addEventListene
 }));
 form.addEventListener("submit", event => {
   event.preventDefault();
-  const fields = new FormData(form);
-  const clean = name => String(fields.get(name) || "").trim();
+  const clean = id => form.querySelector("#" + id).value.trim();
   if (!clean("location") || !clean("goal")) {
     status.textContent = "Enter a campaign area and a goal.";
     document.querySelector(!clean("location") ? "#location" : "#goal").focus();
@@ -55,3 +54,5 @@ document.querySelector("#download").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   status.textContent = "Brief download started.";
 });
+
+document.querySelector("#brief-controls").disabled = false;

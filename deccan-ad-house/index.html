@@ -10,8 +10,8 @@
 <meta property="og:title" content="Deccan Ad House | Creative &amp; Media">
 <meta property="og:description" content="Campaign concepts for streets, screens and feeds. Explore formats and build a campaign brief.">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css">
-<script defer src="./site.js"></script>
+<link rel="stylesheet" href="./site.css?v=2">
+<script defer src="./site.js?v=2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,10 +53,12 @@
 <section class="brief-band" id="brief" aria-labelledby="brief-title"><div class="shell brief-grid">
 <div><p class="eyebrow"><span></span> 04 / CAMPAIGN BUILDER</p><h2 id="brief-title">Give your<br>idea a brief.</h2><p>Turn the basics into a one-page starting point you can share with your team.</p><small>This tool runs in your browser. It doesn’t upload or send what you enter.</small></div>
 <form id="brief-form">
-<div class="fields"><label for="business">Business name <small>(optional)</small><input id="business" name="business" maxlength="100" placeholder="Your business"></label><label for="location">City or campaign area<input id="location" name="location" maxlength="120" required placeholder="e.g. Pune, west side"></label></div>
-<div class="fields"><label for="channel">Channel<select id="channel" name="channel"><option>Not sure yet</option><option>Outdoor</option><option>Digital outdoor</option><option>Short-form video</option><option>Multiple channels</option></select></label><label for="timing">Target timing <small>(optional)</small><input id="timing" name="timing" maxlength="100" placeholder="e.g. Four weeks before launch"></label></div>
-<label for="goal">What should the campaign achieve?<textarea id="goal" name="goal" maxlength="800" required rows="3" placeholder="e.g. Bring nearby buyers into our showroom during launch week."></textarea></label>
+<fieldset id="brief-controls" class="brief-controls" disabled>
+<div class="fields"><label for="business">Business name <small>(optional)</small><input id="business" maxlength="100" placeholder="Your business"></label><label for="location">City or campaign area<input id="location" maxlength="120" required placeholder="e.g. Pune, west side"></label></div>
+<div class="fields"><label for="channel">Channel<select id="channel"><option>Not sure yet</option><option>Outdoor</option><option>Digital outdoor</option><option>Short-form video</option><option>Multiple channels</option></select></label><label for="timing">Target timing <small>(optional)</small><input id="timing" maxlength="100" placeholder="e.g. Four weeks before launch"></label></div>
+<label for="goal">What should the campaign achieve?<textarea id="goal" maxlength="800" required rows="3" placeholder="e.g. Bring nearby buyers into our showroom during launch week."></textarea></label>
 <button class="btn" type="submit">Create my brief <span class="arrow" aria-hidden="true"></span></button>
+</fieldset>
 <noscript><p>Enable JavaScript to generate a brief on this device.</p></noscript>
 </form>
 <div class="result" id="result" hidden>
