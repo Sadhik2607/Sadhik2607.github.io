@@ -1,27 +1,531 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sadhik Ahamed — Cloud &amp; DevOps Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body, #root { background: #0C0C0C; font-family: 'Kanit', sans-serif; }
-      .hero-heading {
-        background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sadhik Ahamed — Cloud &amp; Security Engineer</title>
+<meta name="description" content="Sadhik Ahamed, Cloud &amp; Security Engineer at Absolute Security in Victoria, BC. Case studies in Azure automation, Kubernetes, GPU inference and developer tools.">
+<meta name="theme-color" content="#030406">
+<meta property="og:title" content="Sadhik Ahamed — Cloud &amp; Security Engineer">
+<meta property="og:description" content="Engineering work from Azure image pipelines to FLUX inference on a single GPU.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sadhik.dev/">
+<link rel="canonical" href="https://sadhik.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='12' fill='%23050811'/%3E%3Cpath fill='white' d='M34 11H19Q9 11 9 21Q9 28 17 28H22L18 34H5L2 40H21L33 22H18Q14 22 16 19Q17 17 21 17H30ZM24 40L41 13L50 40H35L38 34H42L40 28L32 40Z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sadhik Ahamed Shaik Mohammed","alternateName":"Sadhik Ahamed","url":"https://sadhik.dev/","jobTitle":"Cloud \u0026 Security Engineer","worksFor":{"@type":"Organization","name":"Absolute Security"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Victoria"},"sameAs":["https://github.com/Sadhik2607","https://www.linkedin.com/in/sadhik-ahamed-sm2607/"]}</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--background:#030406;--text:#f5f5f7;--muted:#abaeb7;--rule:#25262b;--accent:#8dc1ff;--gutter:clamp(22px,6vw,104px)}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body,h1,h2,h3,p,figure,ul{margin:0}
+body{color:var(--text);background:var(--background);font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+html{scrollbar-gutter:stable}
+body:has(dialog[open]){overflow:hidden}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex-shrink:0}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{color:inherit;font:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.wrap{width:min(1140px,100% - 2 * var(--gutter));margin:auto}
+header{position:fixed;top:0;z-index:5;width:100%;transition:background .3s}
+header.scrolled,header.open{background:#040508cf;backdrop-filter:saturate(150%) blur(22px);-webkit-backdrop-filter:saturate(150%) blur(22px);border-bottom:1px solid #ffffff12}
+nav{height:80px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{width:52px;display:inline-block}
+#links{display:flex;gap:39px;align-items:center;color:#c9c9cf;font-size:.928rem;letter-spacing:-.018em}
+#links a:hover,#links a.active{color:white;text-shadow:0 0 16px #ffffff9c}
+nav>div:last-child{justify-self:end;display:flex;align-items:center;gap:16px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:1rem;line-height:1;font-weight:500;padding:0 24px;min-height:49px;border-radius:50px;letter-spacing:-.02em;color:#07070c;background:#f5f5f7;transition:transform .25s,background .25s,box-shadow .25s}
+.pill:hover{transform:translateY(-2px);background:white;box-shadow:0 5px 25px #ffffff20}
+.pill.ghost{color:white;background:#ffffff0b;border:1px solid #ffffff38}
+.pill.ghost:hover{background:#ffffff19}
+.pill.small{min-height:38px;font-size:.89rem;padding:0 18px}
+#menu{display:none}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;flex-direction:column;overflow:hidden;text-align:center;height:clamp(680px,94svh,940px);background:radial-gradient(ellipse 68% 62% at 51% 66%,#090d22,transparent)}
+#tide{position:absolute;left:-2%;bottom:-3%;width:104%;height:64%;z-index:-1;mask-image:linear-gradient(transparent,#000 14%,#000 83%,transparent);animation:float 12s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate3d(-1%,1%,0) scale(1.022,1.05)}}
+.intro{margin-top:clamp(150px,21svh,216px);z-index:1}
+.place{display:flex;gap:6px;justify-content:center;align-items:center;font-size:.94rem;color:#c2c4ce;letter-spacing:-.014em}
+h1{font-size:clamp(4rem,8.75vw,8.5rem);line-height:1.06;font-weight:600;letter-spacing:-.059em;word-spacing:.035em;margin:19px 0 17px;padding:0 .09em .045em 0;background:linear-gradient(180deg,#fff 28%,#d4d7e0 96%);color:transparent;background-clip:text;-webkit-background-clip:text}
+.role{color:#b8bac6;font-size:clamp(1.25rem,1.95vw,1.94rem);line-height:1.3;letter-spacing:-.033em}
+.role strong{color:#f4f4f7;font-weight:500}
+.actions{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:34px}
+.down{position:absolute;bottom:2%;width:46px;height:46px;display:grid;place-items:center;color:#d6d7e3;transition:transform .2s}
+.down:hover{transform:translateY(4px)}
+section.wrap{padding:70px 0}
+h2{font-size:clamp(2.15rem,4.15vw,3.55rem);line-height:1.1;letter-spacing:-.054em;font-weight:600}
+@media(max-width:760px){
+ nav{height:68px;grid-template-columns:1fr auto}
+ .brand{width:45px}
+ #links{display:none}
+ #menu{display:grid;place-items:center;width:34px;height:40px}
+ .open #links{display:grid;position:absolute;top:100%;left:0;width:100%;background:#06070afc;padding:20px var(--gutter) 32px;gap:24px;font-size:1.2rem}
+ .intro{margin-top:clamp(145px,23svh,200px)}
+ h1{font-size:11.55vw;letter-spacing:-.054em;margin:18px auto 16px}
+ .role{font-size:clamp(1.14rem,4.75vw,1.4rem);line-height:1.4}
+ .role strong{display:block}
+ .hero{height:clamp(630px,92svh,838px)}
+ #tide{height:49%;width:130%;left:-15%;bottom:1%}
+ .actions{margin-top:28px;gap:10px}
+ .pill{min-height:46px;font-size:.95rem;padding:0 20px}
+ section.wrap{padding:45px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.story{position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 52% 92%,#16439b 0%,#081939 40%,#0d111b 75%);box-shadow:inset 0 0 0 1px #ffffff14;display:flex;flex-direction:column;justify-content:space-between}
+.flux{background:radial-gradient(ellipse at 52% 92%,#4f219c,#221048 40%,#121019 75%)}
+.copy{padding:clamp(24px,3.35vw,46px) clamp(22px,3.3vw,44px) 0}
+.label{color:#86bfff;font-size:.96rem;font-weight:500;letter-spacing:-.012em}
+.flux .label,#study .label{color:#c1a5ff}
+.story h3{font-size:clamp(1.75rem,2.85vw,2.55rem);letter-spacing:-.049em;line-height:1.15;margin:10px 0 16px}
+.copy p:last-of-type{font-size:clamp(1rem,1.32vw,1.16rem);line-height:1.5;letter-spacing:-.012em;color:#c5c7d4}
+.story>svg{margin-top:20px;width:100%;mask-image:linear-gradient(transparent,black 18%,black 80%,#0004);transition:transform .6s cubic-bezier(.2,.75,.35,1)}
+.story:hover>svg{transform:scale(1.045) translateY(-2%)}
+.read{position:absolute;inset:0;border-radius:inherit}
+.read:focus-visible{outline-offset:-4px}
+.read:after,.close,summary:after{content:"";width:40px;height:40px;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat,#ffffff18;display:block;border-radius:50%;transition:background-color .25s,transform .25s}
+.read:after{position:absolute;bottom:22px;right:22px;background-color:#131727b8;border:1px solid #ffffff29;backdrop-filter:blur(15px)}
+.read:hover:after,.close:hover,summary:hover:after{background-color:#464858}
+dialog{background:#101115;color:inherit;width:min(680px,94vw);max-width:none;max-height:90svh;overscroll-behavior:contain;padding:clamp(24px,5vw,58px);border:1px solid #ffffff21;border-radius:28px}
+dialog::backdrop{background:#000a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+dialog[open]{animation:enter .28s ease-out}
+@keyframes enter{from{transform:translateY(16px);opacity:.25}}
+dialog form{position:sticky;top:-6px;float:right;margin:-10px -10px 0 12px;z-index:1}
+.close{transform:rotate(45deg);background-color:#303136}
+dialog h2{text-wrap:balance;font-size:clamp(2rem,4.5vw,3rem);margin:20px 0}
+dialog h3{margin:28px 0 10px;font-size:1.35rem;letter-spacing:-.03em}
+dialog p:not(.label){color:#c8c9d0;font-size:1.07rem;letter-spacing:-.01em;line-height:1.6;margin-top:14px}
+dialog .actions{flex-wrap:wrap;justify-content:start}
+figure{padding:22px 0;margin-top:16px}
+.toggle{display:flex;gap:3px;padding:4px;background:#24242b;border-radius:14px}
+.toggle button{flex:1;min-height:39px;padding:4px;border-radius:11px;font-size:.925rem;line-height:1.2}
+.toggle [aria-pressed=true]{background:#525060}
+#bars{margin-top:25px;display:grid;gap:14px}
+.bar{display:grid;align-items:center;grid-template-columns:108px 1fr 68px;gap:10px;font-size:.95rem;color:#dedee8}
+.bar b{font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+.bar i{display:block;background:#737887;height:11px;border-radius:4px;transition:width .33s}
+.bar:last-child i{background:linear-gradient(90deg,#6561ff,#d5a5ff)}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:16px}
+.title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}
+.title a,.social a{color:#c4c6ce;font-size:1rem;display:flex;align-items:center;gap:9px}
+.title a:hover,.social a:hover,footer a:hover{color:white}
+#projects ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+#projects li{border-top:1px solid var(--rule)}
+#projects li a{padding:28px 0;display:flex;gap:22px;height:100%;transition:color .25s}
+#projects li a:hover{color:var(--accent)}
+#projects svg.icon{width:52px;height:52px;flex:none;background:color-mix(in srgb,currentColor 12%,#07070a);padding:12px;border-radius:15px}
+#projects h3,summary b,.about h3{font-size:1.37rem;letter-spacing:-.03em;font-weight:550;line-height:1.3}
+#projects p,details p,.about p{color:var(--muted);margin-top:6px;font-size:1.04rem;letter-spacing:-.009em;line-height:1.52}
+#projects li a>span:last-child{align-self:center;opacity:.55}
+#projects li a:hover>span:last-child{opacity:1}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;display:grid;align-items:center;grid-template-columns:1fr .9fr .6fr 40px;gap:20px;list-style:none;padding:26px 0}
+summary::-webkit-details-marker{display:none}
+summary span{color:#cccdd4;font-size:1.06rem;letter-spacing:-.02em}
+summary time{text-align:right;color:var(--muted);font-size:.95rem}
+summary:after{justify-self:end;width:32px;height:32px;background-size:13px 1.6px,1.6px 13px,auto}
+details[open] summary:after{transform:rotate(45deg)}
+details p{max-width:780px;margin:0 0 16px;line-height:1.65}
+details p:last-child{margin-bottom:30px}
+.about{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.about p{font-size:clamp(1.2rem,2.04vw,1.65rem);color:#d6d7df;line-height:1.46;letter-spacing:-.029em;margin:0 0 20px}
+.about p:last-child{font-size:1.05rem;color:var(--muted);letter-spacing:-.01em}
+#contact{text-align:center;padding:120px 0 100px;position:relative;overflow:hidden;background:radial-gradient(ellipse 65% 110% at 50% 140%,#59439c61,#14359240 45%,transparent 80%)}
+#contact h2{font-size:clamp(3rem,7.5vw,6.4rem);letter-spacing:-.064em}
+.email{display:flex;align-items:center;justify-content:center;gap:13px;margin:24px 0}
+.email a{font-size:clamp(1.15rem,2.2vw,1.62rem);color:#d8d9e0;letter-spacing:-.025em}
+.email button{background:#ffffff12;border-radius:50%;padding:10px;position:relative}
+.email a:hover{color:white;text-decoration:underline}
+.email output{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:.84rem}
+.social{display:flex;justify-content:center;gap:34px;margin-top:40px}
+footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0;color:#999ba7;font-size:.91rem;border-top:1px solid var(--rule)}
+@media(max-width:900px){
+ .stories{gap:16px}
+ #projects ul{gap:0 22px}
+ #projects li a{gap:13px}
+ summary{grid-template-columns:1fr 1fr 35px;gap:4px 14px}
+ summary span{grid-row:2}
+ summary time{grid-area:1/2/3/3}
+ summary:after{grid-area:1/3/3/4}
+}
+@media(max-width:760px){
+ .stories,#projects ul,.about{grid-template-columns:1fr}
+ .story{border-radius:22px}
+ .story>svg{max-height:315px}
+ .title{flex-wrap:wrap;margin-bottom:24px}
+ .title a{font-size:.93rem}
+ #projects li a{padding:22px 0;gap:14px}
+ #projects svg.icon{width:44px;height:44px;padding:10px}
+ #projects h3,summary b{font-size:1.23rem}
+ #projects p,summary span{font-size:1rem}
+ summary{grid-template-columns:1fr 34px;padding:22px 0}
+ summary time{grid-area:3/1/4/2;text-align:left;font-size:.91rem}
+ summary:after{grid-area:1/2/4/3}
+ #contact{padding:74px 0}
+ footer{font-size:.85rem;flex-wrap:wrap}
+ .bar{grid-template-columns:86px 1fr 54px;font-size:.85rem;gap:6px}
+ .toggle button{font-size:.85rem}
+ dialog p:not(.label){font-size:1rem}
+ .read:after{right:14px;bottom:14px}
+}
+@media(max-height:780px) and (min-width:761px){
+ .intro{margin-top:clamp(124px,18svh,148px)}
+ h1{font-size:min(8.75vw,112px)}
+}
+
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 54 34" id="logo"><path fill="currentColor" d="M35 2H17C10 2 6 7 6 13c0 4 3 7 8 7h7l-4 6H4l-4 6h21l12-18H15c-4 0-3-6 3-6h13zM24 32 44 2l10 30H37l4-6h4l-3-10-10 16Z"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.74.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.3 5.72.41.36.78 1.07.78 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="3.5"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></g></symbol>
+</svg>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="#top" aria-label="Sadhik Ahamed home"><svg viewBox="0 0 54 34"><use href="#logo"/></svg></a>
+<div id="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></div>
+<div><a href="#contact" class="pill small ghost"><svg width="17" height="17"><use href="#mail"/></svg>Get in touch</a>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h18M3 15h18"/></svg></button></div>
+</nav>
+</header>
+<main>
+<section class="hero" aria-label="Introduction">
+<canvas id="tide" aria-hidden="true"></canvas>
+<div class="intro">
+<p class="place"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5.7-8 12-8 12S4 15.7 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Victoria, BC, Canada</p>
+<h1>Sadhik Ahamed</h1>
+<p class="role"><strong>Cloud &amp; Security Engineer</strong> at Absolute Security</p>
+<div class="actions"><a href="#work" class="pill">View work</a><a class="pill ghost" href="https://github.com/Sadhik2607"><svg width="19" height="19"><use href="#github"/></svg>GitHub</a></div>
+</div>
+<a class="down" href="#work" aria-label="Scroll to selected work"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m5 9 7 7 7-7"/></svg></a>
+</section>
+<section class="wrap" id="work">
+<h2>Selected work</h2>
+<div class="stories">
+<article class="story">
+<div class="copy">
+<p class="label">Absolute Security</p>
+<h3>Azure infrastructure</h3>
+<p>I fixed a VM image pipeline that reported success when the build had failed, then verified the new image across five regions.</p>
+</div>
+<svg viewBox="0 0 540 292" aria-hidden="true">
+<defs>
+<linearGradient id="glass" x2="1" y2=".6"><stop stop-color="#58b4ff"/><stop offset=".35" stop-color="#1a56bd"/><stop offset=".73" stop-color="#142863"/><stop offset="1" stop-color="#3276f4"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#91edff"/><stop offset=".05" stop-color="#2055ff"/><stop offset=".46" stop-color="#0b1f68"/><stop offset=".5" stop-color="#498bff"/><stop offset=".54" stop-color="#234fb1"/><stop offset=".94" stop-color="#254db7"/><stop offset="1" stop-color="#95fbff"/></linearGradient>
+<radialGradient id="pulse"><stop stop-color="#8bfaff"/><stop offset=".46" stop-color="#298fff"/><stop offset="1" stop-color="#2253f8" stop-opacity="0"/></radialGradient>
+<pattern id="floor" width="82" height="42" patternUnits="userSpaceOnUse"><path d="M0 0L82 42M0 42L82 0" fill="none" stroke="#75bfff" stroke-opacity=".24" stroke-width=".7"/></pattern>
+<g id="layer" stroke-linejoin="round">
+<path d="M137 104v11q0 6 11 12l104 53q18 9 36 0l104-53q11-6 11-12v-11Z" fill="url(#edge)" stroke="#82d9ff"/>
+<path d="M148 92 252 39q18-9 36 0l104 53q22 12 0 23l-104 53q-18 9-36 0l-104-53q-22-11 0-23Z" fill="url(#glass)" stroke="#a7e7ff" stroke-width="1.6"/>
+<path d="M144 113l109 55q17 8 34 0l108-55" stroke="#c9faff" stroke-width="2" fill="none"/>
+</g>
+</defs>
+<rect y="108" width="540" height="240" fill="url(#floor)"/>
+<ellipse cx="270" cy="182" rx="267" ry="110" fill="url(#pulse)" opacity=".41"/>
+<g class="stack">
+<use href="#layer" y="90" opacity=".6"/><ellipse cx="270" cy="179" rx="171" ry="86" fill="url(#pulse)"/>
+<use href="#layer" y="46" opacity=".88"/><ellipse cx="270" cy="131" rx="170" ry="89" fill="url(#pulse)"/>
+<use href="#layer"/>
+<g transform="matrix(1.25 .63 -1.25 .63 270 102)">
+<path d="M-23 19a13 13 0 0 1-1-26 21 21 0 0 1 40-4 15 15 0 0 1 6 30Z" fill="#def4ff" fill-opacity=".1" stroke="white" stroke-width="4"/>
+</g>
+</g>
+</svg>
+<button class="read" aria-haspopup="dialog" data-story="azure" aria-label="Read about Azure infrastructure at Absolute Security"></button>
+</article>
+<article class="story flux">
+<div class="copy">
+<p class="label">Independent GPU study</p>
+<h3>FLUX inference lab</h3>
+<p>Compiling only the most common image size cut P95 latency by 36% versus eager execution. Eager execution was still cheaper for short runs.</p>
+</div>
+<svg viewBox="0 0 540 292" aria-hidden="true">
+<defs>
+<linearGradient id="metal" x2=".98" y2="1"><stop stop-color="#f0f1fe"/><stop offset=".12" stop-color="#6c6c8d"/><stop offset=".38" stop-color="#35344b"/><stop offset=".5" stop-color="#c6b6fe"/><stop offset=".74" stop-color="#413e5c"/><stop offset="1" stop-color="#b6a9ed"/></linearGradient>
+<linearGradient id="die" x2=".9" y2=".95"><stop stop-color="#787594"/><stop offset=".28" stop-color="#2b273d"/><stop offset=".57" stop-color="#171426"/><stop offset="1" stop-color="#383153"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#de9bff"/><stop offset=".5" stop-color="#a65aff" stop-opacity=".78"/><stop offset="1" stop-color="#3916fa" stop-opacity="0"/></radialGradient>
+<pattern id="contacts" patternUnits="userSpaceOnUse" width="7" height="8"><path d="M2 0v8" stroke="#e8d5ff" stroke-width="3"/></pattern>
+<g id="circuit">
+<path d="M80-62h36l55-55h119M80-53h41l53-53h38l32-32h55M80-44h48l26-26h164M80-35h68l23-23h70l42-42M80-26h73l18-18h74l24-24M80-17h104l21-21h109M80-8h75l17 17h145M80 2h63l36 36h131M80 10h47l70 70h24l36-36h48M80 19h30l96 96h108M80 28h25l50 50v73M80 36h18l34 34v80M80 45h12l23 23v85M80 53h8l10 10v101" fill="none" stroke="#ab84ff" stroke-width=".85"/>
+<path d="M80-44h48l26-26h164M80 10h47l70 70h24l36-36h48M80 36h18l34 34v80" fill="none" stroke="#e7bdff" stroke-width="1.6" stroke-dasharray="52 95 29 140"/>
+<g fill="#e4c6ff"><circle cx="174" cy="-106" r="2.4"/><circle cx="171" cy="-44" r="2.4"/><circle cx="179" cy="38" r="2.4"/><circle cx="132" cy="70" r="2.4"/></g>
+</g>
+<g id="pins"><rect x="-77" y="-98" width="154" height="18" fill="url(#contacts)"/></g>
+</defs>
+<g transform="translate(270 150) rotate(-12)">
+<ellipse rx="260" ry="196" fill="url(#aura)"/>
+<g opacity=".57"><use href="#circuit"/><use href="#circuit" transform="rotate(180)"/><use href="#circuit" transform="rotate(90)"/><use href="#circuit" transform="rotate(270)"/></g>
+<g class="chip">
+<use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+<rect x="-88" y="-86" width="176" height="179" rx="14" fill="#080719" stroke="#d2baff" stroke-width="2"/>
+<rect x="-87" y="-90" width="174" height="174" rx="12" stroke="url(#metal)" fill="#242337" stroke-width="5"/>
+<rect x="-80" y="-83" width="160" height="160" rx="8" stroke="#756394" fill="url(#die)"/>
+<rect x="-74" y="-77" width="148" height="148" rx="5" stroke="#e6dfff" stroke-opacity=".25" fill="none"/>
+<circle cx="-64" cy="61" r="3" fill="#b8b2d4"/>
+<text x="0" y="8" text-anchor="middle" fill="#f2efff" font-size="36" letter-spacing="-2" font-weight="600">FLUX.2</text>
+</g></g>
+</svg>
+<button class="read" aria-haspopup="dialog" data-story="study" aria-label="Read the FLUX inference study"></button>
+</article>
+</div>
+<dialog id="azure" aria-labelledby="azure-title">
+<form method="dialog"><button class="close" aria-label="Close"></button></form>
+<p class="label">Absolute Security</p>
+<h2 id="azure-title">The missing VM image</h2>
+<p>An Azure Automation job finished successfully, but the VM image it was supposed to publish was missing. PowerShell had finished the script even though an Azure CLI command had failed.</p>
+<h3>Follow the artifact</h3>
+<p>I updated the runbook to PowerShell 7.4, checked the exit code after each CLI call and fixed the filter that selected the source disk image. A blank version now stops the run. I tested the whole path by creating an image and verifying its replication in five regions.</p>
+<h3>Make encryption the default</h3>
+<p>I added encryption at host to the Bicep template for Windows VMs, registered the required feature across 15 Azure subscriptions and verified that a test VM provisioned successfully.</p>
+<h3>Check what still depends on a resource</h3>
+<p>One environment looked idle until I traced it to a service that was still handling requests. I check the bill, request logs and resource dependencies together, then confirm with the team that owns the workload before retiring anything.</p>
+</dialog>
+<dialog id="study" aria-labelledby="study-title">
+<form method="dialog"><button class="close" aria-label="Close"></button></form>
+<p class="label">Independent study · NVIDIA RTX A6000</p>
+<h2 id="study-title">When does compilation pay?</h2>
+<p>I led an AI-assisted study of FLUX.2 [klein] 4B with 640 requests across 16 trials. Three out of four requests were for a 512 × 512 image. I compiled the denoising step for that size and sent the occasional 768 × 512 request through the original PyTorch path.</p>
+<figure>
+<div class="toggle" role="group" aria-label="Chart metric">
+<button aria-pressed="true" data-stat="0">P95 latency</button><button aria-pressed="false" data-stat="1">Warm cost</button><button aria-pressed="false" data-stat="2">Total cost</button>
+</div>
+<div id="bars" aria-live="polite"></div>
+<figcaption id="note"></figcaption>
+</figure>
+<h3>Faster, with a startup cost</h3>
+<p>Selective compilation returned 160 valid images from 160 requests. P95 fell from 7.07 to 4.53 seconds versus eager execution. Always compiling was faster still, but five requests across those two policies ended in read errors.</p>
+<p>The selective path added 27 seconds of startup and preparation. Including startup, it cost an estimated 24% less than always compiling statically and 45% more than eager execution on these short runs.</p>
+<h3>What I’d use</h3>
+<p>I’d keep short-lived workers eager. For a busy worker with a predictable mix of sizes, I’d test selective compilation over longer runs. The measured trace suggests a break-even point around 492 images, an estimate I haven’t tested at that volume.</p>
+<div class="actions"><a class="pill" href="https://github.com/Sadhik2607/flux-infra-alpha/blob/main/results/compiler-study.md">Benchmark report</a><a class="pill ghost" href="https://github.com/Sadhik2607/flux-infra-alpha">Source code</a></div>
+</dialog>
+
+</section>
+<section id="projects" class="wrap">
+<div class="title"><h2>More builds</h2><a href="https://github.com/Sadhik2607?tab=repositories"><svg width="18" height="18"><use href="#github"/></svg>All repositories</a></div>
+<ul>
+<li><a href="https://github.com/Sadhik2607/daily-builds/tree/main/day-05-cloudenv-provisioner">
+<svg aria-hidden="true" class="icon" style="color:#7eb7ff" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M6 19a4.5 4.5 0 0 1-.6-9 6.6 6.6 0 0 1 13-1 5 5 0 0 1 .1 10H6Z"/></svg>
+<div><h3>CloudEnv Provisioner</h3><p>Terraform workflows for temporary AWS and Azure environments tied to pull requests. Tested locally with fixtures.</p></div><span><svg width="18" height="18" aria-hidden="true"><use href="#github"/></svg></span>
+</a></li>
+<li><a href="https://github.com/Sadhik2607/daily-builds/tree/main/day-04-queryguard">
+<svg aria-hidden="true" class="icon" style="color:#ae9aff" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 1 0 18 0V6M3 12a9 3.5 0 1 0 18 0"/></svg>
+<div><h3>QueryGuard</h3><p>Checks SQLite and PostgreSQL schemas and query plans for missing indexes and full table scans before release.</p></div><span><svg width="18" height="18" aria-hidden="true"><use href="#github"/></svg></span>
+</a></li>
+<li><a href="https://github.com/Sadhik2607/daily-builds/tree/main/day-02-secrets-sentinel">
+<svg aria-hidden="true" class="icon" style="color:#71debc" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5L12 2ZM8 12l3 3 5-6"/></svg>
+<div><h3>SecretSentinel</h3><p>Scans commits for exposed credentials using pattern matching and entropy checks. Reports findings directly in GitHub.</p></div><span><svg width="18" height="18" aria-hidden="true"><use href="#github"/></svg></span>
+</a></li>
+<li><a href="https://github.com/Sadhik2607/daily-builds/tree/main/day-06-pbi-pulse">
+<svg aria-hidden="true" class="icon" style="color:#ffbd7a" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+<div><h3>PBI-Pulse</h3><p>Checks Power BI refresh history and alerts teams when a dataset is stale, fails to refresh or takes too long.</p></div><span><svg width="18" height="18" aria-hidden="true"><use href="#github"/></svg></span>
+</a></li>
+<li><a href="https://github.com/Sadhik2607/Ask-Victoria-2050">
+<svg aria-hidden="true" class="icon" style="color:#f8a5c6" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3V5ZM9 2v17M15 5v17"/></svg>
+<div><h3>Ask Victoria 2050</h3><p>A map of 15 Victoria parcels where you can ask what might be built and see which planning documents support the answer.</p></div><span><svg width="18" height="18" aria-hidden="true"><use href="#github"/></svg></span>
+</a></li>
+<li><a href="https://github.com/Sadhik2607/Catchment-Change-Watch">
+<svg aria-hidden="true" class="icon" style="color:#78d1ec" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M2 9l10-5 10 5-10 5L2 9ZM6 11v6q6 5 12 0v-6M22 9v8"/></svg>
+<div><h3>Catchment Change Watch</h3><p>Tracks school capacity and boundary changes in Greater Victoria. Separates proposals from board decisions and dates each source.</p></div><span><svg width="18" height="18" aria-hidden="true"><use href="#github"/></svg></span>
+</a></li>
+</ul>
+</section>
+<section id="experience" class="wrap">
+<div class="title"><h2>Experience</h2></div>
+<details open>
+<summary><b>Absolute Security</b><span>Cloud &amp; Security Engineer</span><time>Sep 2026 – Present</time></summary>
+<p>I work on Azure infrastructure, from the templates that create VMs to the Kubernetes clusters that run applications. I assessed 21 AKS clusters, checked routing and capacity ahead of upgrades, and replaced an unsupported Spot node pool.</p>
+<p>I also review cloud costs with the teams that own each workload. Before we resize or retire anything, I trace the services that use it and check recent activity.</p>
+</details>
+<details>
+<summary><b>BC Pension Corporation</b><span>DevOps Developer · Co-op</span><time>Sep 2025 – Apr 2026</time></summary>
+<p>I built a GitHub App with Node.js, Probot and GraphQL that linked more than 500 issues to project boards across 115+ repositories. I also built release approval workflows and Power BI dashboards so teams could track deployment frequency, cycle time and recovery time.</p>
+<p>For more than 20 repositories, I automated release checks and audit evidence collection with Python and Bash. I tightened access in GitHub Actions using short-lived credentials and added checks for vulnerabilities before deployment.</p>
+</details>
+<details>
+<summary><b>University of Victoria</b><span>Intranet Developer · Co-op</span><time>May – Aug 2025</time></summary>
+<p>I interviewed staff about their reporting routines and built SharePoint tools for five departments. I ran user testing, wrote the documentation and helped roll out the intranet to more than 50 daily users.</p>
+</details>
+<details>
+<summary><b>Providence</b><span>Software Developer Intern</span><time>2024 – 2025</time></summary>
+<p>I automated releases for 12 services with Azure Pipelines, cutting release time from 45 minutes to under 10. I used Terraform to provision cloud resources and deployed containerized services to Azure Kubernetes Service and Azure Container Instances.</p>
+</details>
+<details>
+<summary><b>Amazon</b><span>Software Engineer in Test</span><time>May – Aug 2019</time></summary>
+<p>I wrote Java and Selenium tests for web applications, investigated regressions and worked with developers to reproduce defects and verify fixes.</p>
+</details>
+</section>
+<section id="about" class="wrap about">
+<h2>About me</h2>
+<div><p>I’m Sadhik Ahamed Shaik Mohammed, a cloud and security engineer based in Victoria, British Columbia.</p>
+<p>I like questions that take a little digging. Why did a successful job leave no image behind? When does faster inference actually save money? Outside work, I’ve been using local open data to answer questions about housing and schools in my own city.</p>
+<p>BSc in Computer Science, University of Victoria · 2026</p></div>
+</section>
+<section id="contact">
+<h2>Get in touch</h2>
+<div class="email"><a href="mailto:sadhik021@gmail.com">sadhik021@gmail.com</a>
+<button id="copy" aria-label="Copy email address" title="Copy email address"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 20 20"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13q-2 0-2-2V4q0-2 2-2h7q2 0 2 2"/></svg><output aria-live="polite"></output></button></div>
+<div class="social"><a href="https://www.linkedin.com/in/sadhik-ahamed-sm2607/"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M1 8h5v15H1zM3.5 1a2.5 2.5 0 1 0 .01 5A2.5 2.5 0 0 0 3.5 1ZM9 8h4.5v2c.7-1.2 2.1-2.3 4.4-2.3 4.6 0 5.1 3.2 5.1 7.3v8h-4.6v-7.3c0-1.8-.2-3.9-2.4-3.9-2.4 0-2.4 2.2-2.4 4V23H9Z"/></svg>LinkedIn</a><a href="https://github.com/Sadhik2607"><svg width="18" height="18"><use href="#github"/></svg>GitHub</a></div>
+</section>
+<footer class="wrap"><span>© <span id="year">2026</span> Sadhik Ahamed</span><a href="#top">Back to top</a></footer>
+
+</main>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+const header=document.querySelector('header');
+const menu=document.querySelector('#menu');
+const links=[...document.querySelectorAll('#links a')];
+const sections=links.map(a=>document.querySelector(a.hash));
+function navState(){
+  header.classList.toggle('scrolled',scrollY>20);
+  let selected=-1;
+  sections.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.38) selected=i});
+  links.forEach((a,i)=>a.classList.toggle('active',i===selected));
+}
+navState();
+window.addEventListener('scroll',navState,{passive:true});
+function toggleMenu(open){
+  header.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+}
+menu.onclick=()=>toggleMenu(!header.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggleMenu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && header.classList.contains('open')){toggleMenu(false);menu.focus()}
+});
+document.querySelectorAll('.read').forEach(btn=>{
+  const modal=document.getElementById(btn.dataset.story);
+  btn.onclick=()=>{modal.showModal();modal.scrollTop=0};
+  modal.addEventListener('click',e=>{
+    if(e.target!==modal) return;
+    const r=modal.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)modal.close();
+  });
+});
+const policies=['Eager','Static','Dynamic','Selective'];
+const metrics=[[7.07,3.59,3.69,4.53],[.172,.162,.162,.161],[.278,.533,.607,.404]];
+const notes=['95th percentile latency in seconds for valid responses. Lower is faster.','Estimated USD per 1,000 valid images when the worker is warm.','Estimated USD per 1,000 valid images including worker startup, warm-up and shutdown. Excludes provider boot and initial model download.'];
+const bars=document.querySelector('#bars');
+const tabs=document.querySelectorAll('[data-stat]');
+function metric(k){
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(k===i)));
+  const values=metrics[k], max=Math.max(...values);
+  bars.replaceChildren(...values.map((v,i)=>{
+    const row=document.createElement('div');
+    row.className='bar';
+    const bar=document.createElement('i');
+    bar.style.width=v/max*100+'%';
+    const number=document.createElement('b');
+    number.textContent=k?'$'+v.toFixed(3):v.toFixed(2)+' s';
+    row.append(policies[i],bar,number);
+    return row;
+  }));
+  document.querySelector('#note').textContent=notes[k];
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>metric(i));
+metric(0);
+let reset;
+document.querySelector('#copy').onclick=async()=>{
+  const label=document.querySelector('output');
+  const address=document.querySelector('.email a');
+  try{await navigator.clipboard.writeText(address.textContent);label.textContent='Copied'}
+  catch{
+    const range=document.createRange();
+    range.selectNodeContents(address);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent='Selected';
+  }
+  clearTimeout(reset);reset=setTimeout(()=>label.textContent='',2200);
+};
+
+// A field of light travelling along three folded ribbons.
+(() => {
+  const canvas = document.querySelector('#tide');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let timer;
+  function draw() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const scale = Math.min(devicePixelRatio || 1, 2, 3400 / w);
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    ctx.scale(scale,scale);
+    let seed = 1303;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    ctx.globalCompositeOperation = 'lighter';
+    function glow(x,y,a,b,rgb,opacity) {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(a,b);
+      const g = ctx.createRadialGradient(0,0,0,0,0,1);
+      g.addColorStop(0,'rgba('+rgb+','+opacity+')');
+      g.addColorStop(.38,'rgba('+rgb+','+opacity*.41+')');
+      g.addColorStop(1,'rgba('+rgb+',0)');
+      ctx.fillStyle=g;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }
+    const azure='12,75,255', ice='32,152,255', violet='105,44,255';
+    glow(w*.15,h*.48,w*.33,h*.42,azure,.27);
+    glow(w*.8,h*.5,w*.29,h*.39,violet,.22);
+    glow(w*.54,h*.62,w*.42,h*.23,'30,52,255',.23);
+    const gradient = ctx.createLinearGradient(0,0,w,0);
+    [[0,'#2337fe'],[.15,'#338aff'],[.26,'#68dfff'],[.36,'#2470ff'],[.56,'#4344ff'],[.71,'#906aff'],[.84,'#d396ff'],[.93,'#7346ff'],[1,'#413bfa']].forEach(([p,c])=>gradient.addColorStop(p,c));
+    // Vary the wave phase and amplitude across the fabric.
+    function line(x,t,k) {
+      const u = x * 6.283185;
+      if (k===0) return .47 + .135*Math.sin(u*1.48-2.75+t*3.5) + .17*t;
+      if (k===1) return .53 - .158*Math.cos(u*1.58-1.08-t*1.9) + .066*Math.sin(u*2.4-2.7+t*.85) + .115*t;
+      return .45 + .204*Math.sin(u*1.25-2.45+t*1.74) + .155*t - .052*Math.sin(u*2.92+.4+t*1.75);
+    }
+    for (let k=0;k<3;k++) {
+      const strength = [.28,.54,1][k];
+      for (let i=0;i<150;i++) {
+        const x=i/149;
+        const y=line(x,k===1?.89:.13,k);
+        const rgb=x<.34?ice:x<.57?azure:violet;
+        glow(w*x,y*h,w*.059,h*.139,rgb,.022*strength);
+        glow(w*x,y*h,w*.022,h*.042,rgb,.06*strength);
       }
-    </style>
-    <script type="module" crossorigin src="./assets/index-CpRP3fg0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C8OVqIHp.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+      const count = k===2?164:100;
+      ctx.strokeStyle=gradient;
+      for (let i=0;i<count;i++) {
+        const t = (i+rand()*.45)/count;
+        const weight = .5+rand()*.55;
+        const alpha = .16 + .31*Math.pow(Math.cos(t*7),6) + .51*Math.exp(-t*8);
+        ctx.lineWidth = .42+rand()*.58;
+        ctx.globalAlpha = Math.min(1,alpha*strength*weight);
+        ctx.beginPath();
+        const n = Math.round(w/4);
+        for (let j=0;j<=n;j++) {
+          const x = j/n;
+          ctx.lineTo(w*x,h*line(x,t,k));
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+    }
+    for (let i=0;i<w*2;i++) {
+      const x=rand(),t=rand(),y=line(x,t,2)+(rand()-.5)*Math.pow(rand(),2)*.8;
+      const r = Math.pow(rand(),6);
+      ctx.fillStyle='rgba(163,194,255,'+(.12+rand()*.72)+')';
+      ctx.beginPath();
+      ctx.arc(x*w,y*h,.23+r*.71,0,Math.PI*2);
+      ctx.fill();
+      if (r>.88) glow(x*w,y*h,5,5,x<.5?ice:violet,.52);
+    }
+  }
+  draw();
+  window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(draw,135)});
+})();
+
+</script>
+</body>
 </html>
