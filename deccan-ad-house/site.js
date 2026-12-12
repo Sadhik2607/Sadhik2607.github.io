@@ -27,6 +27,7 @@ matchMedia('(min-width:761px)').addEventListener('change',()=>menu(false));
 $('#year').textContent = new Date().getFullYear();
 const shots=all('.stills button'),frames=all('.frame');
 shots.forEach((btn,i)=>btn.onclick=()=>{
+  if(btn.getAttribute('aria-pressed')==='true')return;
   shots.forEach((b,k)=>{
     b.setAttribute('aria-pressed',String(k===i));
     frames[k].classList.toggle('current',k===i);
@@ -38,9 +39,9 @@ all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
   if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) dialog.close();
 }));
 const briefs={
- ride:['Short-form video','What does the first minute of owning a motorcycle feel like? Open on the key turning. Catch the rider’s face in the mirror. Hold the last shot as they leave the showroom for the first time.','A 28-second vertical film for the rider, with a separate cut for the showroom if the rider agrees to publication.'],
+ ride:['Short-form video','What does the first minute of owning a motorcycle feel like? Open on the key turning. Catch the rider’s face in the mirror. Hold the last shot as they leave the showroom for the first time.','One vertical film for the rider. The showroom can share the approved edit with the rider’s permission.'],
  ruby:['Outdoor','A cold glass of pomegranate soda at the hottest hour of the day. The splash fills the poster, with just two words for someone passing on a bus to read.','A roadside billboard and a street-level poster. Near the shop, the second version adds walking directions.'],
- pace:['Digital outdoor','A shoe lands just above the viewer. The words LAST LAP stretch across the screen on impact, then snap back as the foot lifts.','A six-second silent loop for digital displays near a running route. The final frame holds the shoe and the shop location.']
+ pace:['Digital outdoor','A shoe lands just above the viewer. The words LAST LAP stretch across the screen on impact, then snap back as the foot lifts.','A six-second silent loop for digital displays near a running route. The final frame holds the name long enough to read in passing.']
 };
 const project=$('#project'),format=$('#channel');
 all('[data-case]').forEach(b=>b.onclick=()=>{
@@ -59,11 +60,19 @@ function edit(){
   form.hidden=false;
   note.textContent='';
 }
-all('[data-format],#use').forEach(a=>a.onclick=()=>{
-  if(project.open)project.close();
-  edit();
-  format.value=a.dataset.format;
-});
+$('#use').onclick=()=>{
+  project.close();
+  const next={'Short-form video':'film','Outdoor':'street','Digital outdoor':'digital'}[$('#use').dataset.format];
+  $('[data-media='+next+']').click();
+};
+let plan=null;
+function setPlan(data){
+  plan=data;
+  $('#selection').hidden=!plan;
+  $('#selection span').textContent=plan?plan.label:'';
+}
+$('#remove-plan').onclick=()=>{setPlan(null);format.focus()};
+format.onchange=()=>{if(plan&&format.value!==plan.format)setPlan(null)};
 $('#edit').onclick=()=>{edit();$('#business').focus()};
 form.addEventListener('submit',e=>{
   e.preventDefault();
@@ -81,7 +90,7 @@ form.addEventListener('submit',e=>{
   out.value=['DECCAN AD HOUSE  /  CAMPAIGN BRIEF','',
     'Business: '+(val('#business')||'To confirm'),'Area: '+val('#area'),
     'Format: '+format.selectedOptions[0].textContent,'Timing: '+(val('#timing')||'To confirm'),
-    '','GOAL',val('#goal'),'','TO DISCUSS','Audience, budget and how we’ll measure the result.',questions[format.value]].join('\n');
+    ...(plan?['','DRAFT MEDIA PLAN',plan.body]:[]),'','GOAL',val('#goal'),'','TO DISCUSS','Audience, budget and how we’ll measure the result.',questions[format.value]].join('\n');
   form.hidden=true;
   result.hidden=false;
   out.focus();out.setSelectionRange(0,0);out.scrollTop=0;

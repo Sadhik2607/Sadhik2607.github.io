@@ -4,7 +4,8 @@
   const dialog=$('#cinema'), film=$('#film'), c=film.getContext('2d',{alpha:false});
   const toggle=$('#toggle'), sound=$('#sound'), seek=$('#seek'), clock=$('#clock');
   const [helmet,ruby,pace]=all('.frame img');
-  const ride=$('.road img');
+  const ride=$('.road img'), [key,,joy]=all('.vertical img');
+  const triptych=[key,joy,ride];
   const ink='#161210', orange='#ff4b1c', cream='#fff4de', lime='#e6ec21', red='#a20e21', blue='#1038ae';
   const clamp=v=>Math.max(0,Math.min(1,v));
   const out=v=>1-(1-clamp(v))**4;
@@ -65,7 +66,7 @@
       const v=t-3.5;
       for(let i=0;i<3;i++){
         const x=i*536;
-        photo(ride,x,0,529,900,1.03+Math.abs(i-1)*.74+v*.085,.54,[.12,.54,.91][i]);
+        photo(triptych[i].naturalWidth?triptych[i]:ride,x,0,529,900,1.03+v*.055,.5,[.58,.37,.5][i]);
         box(orange,x,0,529,900*(1-out((v-i*.12)*2.2)));
       }
       shutter(v-1.5,lime,true);
@@ -121,75 +122,78 @@
     seek.value=String(t);clock.textContent='00:'+String(Math.floor(t)).padStart(2,'0');
   }
 
-  // Generate a short 120 BPM bass, kick, percussion and plucked melody stem locally.
-  let audio,track,player,enabled=false;
-  function score(){
-    const rate=32000,b=audio.createBuffer(1,rate*18,rate),data=b.getChannelData(0);
-    const bass=[55,55,65.406,49,55,73.416,65.406,49,55];
-    const notes=[0,7,12,15,10,7,3,7,0,7,10,12,15,19,17,12];
-    let noise=77;
-    for(let i=0;i<data.length;i++){
-      const t=i/rate,beat=Math.floor(2*t),bar=Math.floor(t/2),q=t%.5,s=t%.25;
-      const f=bass[bar],tau=Math.PI*2;
-      const kick=.49*Math.sin(tau*(49*q+2.3*(1-Math.exp(-q*51))))*Math.exp(-q*16);
-      noise=noise*16807%2147483647;
-      const hiss=noise/1073741824-1;
-      const perc=hiss*((beat%2?.19:0)*Math.exp(-q*22)+.082*Math.exp(-s*65));
-      const low=.26*(Math.sin(tau*f*q)+.34*Math.sin(tau*f*2*q))*Math.exp(-q*5)*Math.min(1,q*90);
-      const pitch=220*2**(notes[Math.floor(t*4)%16]/12);
-      const bell=(Math.sin(tau*pitch*s)+.2*Math.sin(tau*pitch*2.01*s))*Math.min(1,s*200)*Math.exp(-s*17);
-      data[i]=(kick+perc+low+bell*(bar>1?.105:.045))*clamp((18-t)*1.6);
+  // Use a single stereo mix so that the studio player and film never overlap.
+  const song=$('#track'),music=$('#music');
+  let playing=false,pos=0,start=0,raf=0,ambient=false,enabled=true,serial=0,warning;
+  function labels(){
+    const live=ambient&&!song.paused&&!dialog.open;
+    music.setAttribute('aria-pressed',String(live));
+    music.setAttribute('aria-label',live?'Pause studio track':'Play studio track');
+    music.querySelector('.sound-label').textContent=live?'Sound on':'Sound off';
+    sound.textContent=enabled?'Sound on':'Sound off';
+    sound.setAttribute('aria-pressed',String(enabled));
+  }
+  function sync(restart=false){
+    const filmMode=dialog.open, nonce=++serial;
+    song.loop=!filmMode;
+    if(document.hidden||!(filmMode?playing&&enabled:ambient)){
+      song.pause();labels();return;
     }
-    return b;
+    if(restart||filmMode)song.currentTime=filmMode?pos:0;
+    song.play().catch(err=>{
+      if(nonce!==serial||err.name==='AbortError')return;
+      if(filmMode)enabled=false;
+      ambient=false;labels();
+      const alert=$('#sound-alert');
+      alert.hidden=false;
+      alert.textContent='Audio paused. Tap the sound control to retry.';
+      clearTimeout(warning);warning=setTimeout(()=>alert.hidden=true,3500);
+    });
+    labels();
   }
-  function stopSound(){
-    if(player){player.stop();player.disconnect();player=null}
-  }
-  function syncSound(){
-    stopSound();
-    if(!playing||!enabled||pos>=18)return;
-    player=audio.createBufferSource();player.buffer=track;player.connect(audio.destination);player.start(0,pos);
-  }
-  let playing=false,pos=0,start=0,raf=0;
+  song.addEventListener('playing',labels);
+  song.addEventListener('pause',labels);
+  music.onclick=()=>{ambient=!ambient;enabled=ambient;sync()};
+  sound.onclick=()=>{
+    enabled=!enabled;
+    if(!enabled)ambient=false;
+    sync();
+  };
   function tick(){
     if(!playing)return;
-    pos=clamp((performance.now()-start)/18000)*18;
+    const clockTime=enabled&&!song.paused&&song.readyState>=2&&!song.ended;
+    pos=clockTime?Math.min(18,song.currentTime):Math.min(18,(performance.now()-start)/1000);
+    if(clockTime)start=performance.now()-pos*1000;
     render(pos);
     if(pos>=18){setPlay(false);return}
     raf=requestAnimationFrame(tick);
   }
   function setPlay(on){
     cancelAnimationFrame(raf);
-    if(on && pos>=18)pos=0;
+    if(on&&pos>=18)pos=0;
     playing=on;
     toggle.setAttribute('aria-label',on?'Pause':'Play');
     toggle.querySelector('use').setAttribute('href',on?'#pause':'#play');
     start=performance.now()-pos*1000;
-    syncSound();
+    sync();
     if(on)tick();
   }
   toggle.onclick=film.onclick=()=>setPlay(!playing);
   seek.oninput=()=>{
     pos=Number(seek.value);
     if(pos===18)setPlay(false);
-    start=performance.now()-pos*1000;render(pos);syncSound();
-  };
-  if(!window.AudioContext&&!window.webkitAudioContext)sound.hidden=true;
-  sound.onclick=async()=>{
-    try{
-      if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();track=score()}
-      if(audio.state==='suspended')await audio.resume();
-      enabled=!enabled;
-      sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'Sound on':'Sound off';
-      syncSound();
-    }catch{sound.hidden=true}
+    start=performance.now()-pos*1000;render(pos);sync();
   };
   all('[data-watch]').forEach(btn=>btn.onclick=()=>{
-    pos=0;dialog.showModal();toggle.focus();setPlay(true);
+    pos=0;dialog.showModal();toggle.focus({preventScroll:true});setPlay(true);
   });
   dialog.addEventListener('close',()=>setPlay(false));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlay(false)});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&playing)setPlay(false);
+    else sync();
+  });
   dialog.addEventListener('keydown',e=>{
     if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();setPlay(!playing)}
   });
+  labels();
 })();

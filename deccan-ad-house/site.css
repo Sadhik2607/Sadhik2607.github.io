@@ -236,3 +236,119 @@ header:not(.compact,.menu-open) nav a{text-shadow:0 1px 6px #0009}
   .frame:nth-child(3) img{object-position:47% 18%}
   .hero:has(.frame:nth-child(2).current) .frames:after{background:linear-gradient(#10000070,transparent 24%,#18000115 42%,#1f0205c7 78%)}
 }
+
+/* Sound and motion */
+#music,.meter,.formats,.lab-top,.stage-caption,.controls,.count,#selection{display:flex;align-items:center}
+#music{min-height:44px;gap:10px;color:inherit;font-size:.94rem}
+.right{gap:clamp(18px,2.4vw,42px)}
+.meter{gap:2px;height:23px}
+.meter i{height:5px;width:2px;border-radius:2px;background:currentColor;transform-origin:center}
+.meter i:nth-child(2n){height:13px;animation-delay:-.24s}
+.meter i:nth-child(3n){height:9px;animation-delay:-.35s}
+.meter i:nth-child(5){height:21px;animation-delay:-.49s}
+.meter i:nth-child(7){height:17px;animation-delay:-.57s}
+.meter i:nth-child(9){height:5px;animation-delay:-.76s}
+#music[aria-pressed=true] i{animation-name:beat;animation-duration:.74s;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes beat{0%{transform:scaleY(.26)}24%{transform:scaleY(1)}48%{transform:scaleY(.4)}60%{transform:scaleY(.84)}85%{transform:scaleY(.34)}100%{transform:scaleY(1.1)}}
+#sound-alert{position:fixed;right:20px;top:88px;background:#fff;color:#111;padding:14px;z-index:15}
+.frame.current{animation:take .8s cubic-bezier(.16,.68,.29,1)}
+@keyframes take{from{clip-path:polygon(0 0,8% 0,0 100%,0 100%)}to{clip-path:polygon(0 0,112% 0,100% 100%,0 100%)}}
+.frame:first-child.current{animation:none}
+.frames:has(.frame:nth-child(2).current,.frame:nth-child(3).current) .frame:first-child{transition-delay:.48s}
+.hero{background:#481507}
+.poster .lockup{transition:translate .6s cubic-bezier(.19,.82,.26,1)}
+article button:hover .lockup{translate:0 -8%}
+#work .posters article{animation:rise auto linear both;animation-timeline:view();animation-range:entry 0% entry 32%}
+@keyframes rise{from{transform:translateY(45px);opacity:.45}to{transform:translateY(0);opacity:1}}
+@supports not (animation-timeline:view()){#work .posters article{animation:none}}
+.lab{background:#141413;color:#f8f7f2;padding:clamp(70px,7.6vw,140px) 0}
+.lab-top{justify-content:space-between;gap:26px;margin-bottom:clamp(36px,4.2vw,70px)}
+.formats{gap:4px;padding:4px;background:#292927;border-radius:90px}
+.formats button{color:#d9d8d4;min-height:44px;padding:0 20px;border-radius:60px;font-size:1rem;transition:background .2s,color .2s}
+.formats button:hover{background:#3b3b39}
+.formats button[aria-pressed=true]{background:var(--paper);color:#181716}
+.planning{display:grid;grid-template-columns:1.53fr 1fr;gap:clamp(38px,5.4vw,108px);align-items:start}
+.planning>div{min-width:0}
+.stage{position:relative;aspect-ratio:4/3;background:#252423;overflow:hidden;isolation:isolate}
+.placement{position:absolute;inset:0;animation:up .48s ease-out}
+.screen-ad,.street-ad{position:absolute;overflow:hidden;container-type:inline-size}
+.screen-ad{left:35.2%;top:11.05%;width:29.6%;height:73.34%;background:#1443b2}
+.screen-ad img{object-position:51% 50%;will-change:transform}
+.screen-ad:after{position:absolute;inset:0;content:"";background:#0a349e;opacity:var(--wash)}
+.screen-type,.screen-brand,.bill-type{position:absolute;font-weight:700;letter-spacing:-.085em}
+.screen-type{inset:33% 0 auto;text-align:center;color:white;font-size:34cqw;line-height:.82;text-shadow:0 2px 20px #0002;will-change:transform}
+.screen-type b{display:block}
+.screen-type b+b{color:#ff6922}
+.screen-brand{z-index:1;inset:0;display:grid;place-items:center;text-transform:uppercase;font-style:italic;color:#ff7029;font-size:19cqw}
+.street-ad{left:13.63%;top:16%;width:72.45%;height:36.2%;background:#af102a;mix-blend-mode:multiply}
+.street-ad img{margin-left:auto;width:50%;object-position:45% 41%}
+.bill-type{inset:4% 52% 4% 2%;display:grid;place-items:center;line-height:.87;text-align:center;font:italic bold 14cqw/.85 Georgia,serif;overflow-wrap:anywhere;text-wrap:balance;color:#fff5d9;transform:rotate(-6deg);letter-spacing:-.07em}
+.handover{display:flex;align-items:center;justify-content:center;gap:7%;background:radial-gradient(ellipse at 16% 60%,#974224,#341810 67%,#25110a);container-type:inline-size}
+.vertical{position:relative;height:91%;aspect-ratio:9/16;isolation:isolate;overflow:hidden}
+.vertical img{position:absolute;inset:0;opacity:0}
+.vertical img.shown{opacity:1}
+.super{position:absolute;inset:auto 0 7%;text-align:center;font-size:5.6cqw;font-weight:700;font-style:italic;letter-spacing:-.075em;text-shadow:0 2px 12px #0008}
+.scene-info{display:grid;gap:1.4cqw;width:36%}
+.scene-info small,.scene-info time{font-size:clamp(.76rem,2.05cqw,1.1rem);font-variant-numeric:tabular-nums;color:#e9d3c3}
+.scene-info small{letter-spacing:.1em}
+#scene-name{font-size:5.1cqw;letter-spacing:-.06em;line-height:1}
+.controls{position:absolute;inset:auto 0 0;padding:24px 4% 1.5% 2%;background:linear-gradient(transparent,#030200a8);gap:6px}
+.controls button{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.controls input,.sliders input{height:30px;margin:0;min-width:0;padding:0;border:0;cursor:pointer;accent-color:#ff5a29}
+.controls input{accent-color:#fff}
+.stage-caption{justify-content:space-between;gap:12px;font-size:.91rem;letter-spacing:-.01em;color:#aeaeab;margin-top:14px}
+.stage-caption span:last-child{text-align:right}
+.plan-settings h3{font-size:clamp(2rem,3vw,3.5rem);margin:0;letter-spacing:-.05em;line-height:1.08}
+.plan-settings p{margin:14px 0 22px;color:#c6c5c2;line-height:1.45;font-size:clamp(1rem,1.28vw,1.32rem)}
+.plan-settings small{color:#b8b8b3;font-size:.925rem;display:block;line-height:1.45;letter-spacing:-.01em}
+.sliders{display:grid;gap:9px}
+.sliders output{float:right;font-variant-numeric:tabular-nums;font-weight:600;color:white}
+.sliders input{appearance:none;background:linear-gradient(to right,#ff5b2c var(--fill),#52524f var(--fill)) center/100% 3px no-repeat}
+.sliders input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:white}
+.sliders input::-moz-range-thumb{border:0;width:16px;height:16px;border-radius:50%;background:white}
+.bill-label{display:block;margin-bottom:18px}
+.bill-label input{padding:6px 0;font-size:1.4rem;color:white;border-color:#6b6b68}
+.bill-label input::placeholder{color:#a4a49f}
+.count{gap:16px;margin:16px 0 10px;line-height:1.18}
+.count strong{font-size:clamp(2.5rem,3.6vw,4.6rem);letter-spacing:-.06em;color:#ff693d;line-height:1}
+.count span{max-width:15ch}
+.plan-settings .pill{margin-top:24px}
+.plan-settings dl{margin:14px 0 22px}
+.plan-settings dl div{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-block-end:1px solid #3e3e3d}
+.plan-settings dd{margin:0;text-align:right}
+.plan-settings dt{color:#bdbcb8}
+.studio{background:var(--paper);color:var(--ink)}
+.studio .lead{color:var(--ink)}
+.studio-copy p{color:var(--muted)}
+.studio .go{background:#121212;color:white}
+#brief{border-top:1px solid var(--line)}
+#selection{background:#ece9e1;border-left:3px solid var(--orange);justify-content:space-between;padding:14px;gap:14px;margin:0 0 18px}
+#remove-plan{text-decoration:underline;font-size:.91rem}
+@media(max-width:1070px){
+ .lab-top{align-items:flex-start;flex-direction:column}
+ .planning{grid-template-columns:1.1fr 1fr;gap:4%}
+ .planning>div:first-child{position:sticky;top:96px}
+ .sound-label{display:none}
+ #music{justify-content:center;width:40px}
+ .right{gap:14px}
+}
+@media(max-width:840px){
+ .planning{grid-template-columns:1fr;gap:28px}
+ .planning>div:first-child{position:static}
+ .lab-top{gap:24px;margin-bottom:24px}
+ .formats{width:100%}
+ .formats button{flex:auto;padding:0 10px;font-size:.95rem}
+ .stage-caption{font-size:.83rem}
+ .controls{padding-bottom:0}
+ .plan-settings h3{font-size:1.9rem}
+ .right{gap:10px}
+ .lab h2{font-size:clamp(2.55rem,9.4vw,3.4rem)}
+ .scene-info{align-self:center}
+}
+@media(min-width:761px) and (max-width:920px){.bar{grid-template-columns:1fr 2fr auto}nav{gap:22px}}
+@media(max-width:370px){
+ .formats button{font-size:.88rem;padding:0 6px}
+ .right{gap:7px}
+ .right .pill{padding:0 12px}
+ .stage-caption{font-size:.78rem}
+}

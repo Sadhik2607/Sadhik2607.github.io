@@ -12,9 +12,10 @@
 <meta property="og:image" content="https://sadhik.dev/deccan-ad-house/assets/helmet.webp">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="./assets/helmet.webp">
-<link rel="stylesheet" href="./site.css?v=studio1">
-<script defer src="./site.js?v=studio1"></script>
-<script defer src="./reel.js?v=studio1"></script>
+<link rel="stylesheet" href="./site.css?v=motion2">
+<script defer src="./site.js?v=motion2"></script>
+<script defer src="./reel.js?v=motion2"></script>
+<script defer src="./planner.js?v=motion2"></script>
 </head>
 <body id="top">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -26,10 +27,13 @@
 <header>
 <div class="bar wrap">
 <a aria-label="Deccan Ad House home" href="#top" class="brand"><svg viewBox="0 0 52 54" aria-hidden="true"><use href="#mark"/></svg></a>
-<nav id="menu" aria-label="Main"><a href="#work">Work</a><a href="#channels">Services</a><a href="#studio">Studio</a></nav>
-<div class="right"><a class="pill" href="#brief">Start a project<span aria-hidden="true" class="plus"></span></a><button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></div>
+<nav id="menu" aria-label="Main"><a href="#work">Work</a><a href="#channels">Media planner</a><a href="#studio">Studio</a></nav>
+<div class="right">
+<button id="music" aria-pressed="false" aria-label="Play studio track"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button><a class="pill" href="#brief">Start a project<span aria-hidden="true" class="plus"></span></a><button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></div>
 </div>
 </header>
+<audio id="track" preload="none" src="./assets/deccan.mp3"></audio>
+<div role="status" id="sound-alert" hidden></div>
 <main id="main">
 <section class="hero" data-scene="0" aria-labelledby="title">
 <div class="frames" aria-hidden="true">
@@ -39,7 +43,7 @@
 </div>
 <div class="hero-text wrap">
 <h1 id="title"><span>Deccan</span> <span>Ad House</span></h1>
-<p>Independent creative studio for film,<br>outdoor and digital advertising.</p>
+<p>Film production and media planning<br>for social, outdoor and digital screens.</p>
 </div>
 <div class="deck wrap">
 <button class="watch" data-watch aria-haspopup="dialog"><span class="go"><svg width="21" height="21" aria-hidden="true"><use href="#play"/></svg></span>Play showreel <span class="duration">00:18</span></button>
@@ -51,7 +55,7 @@
 </div>
 </section>
 <section class="section wrap" id="work">
-<div class="heading"><h2>Concept work</h2><p>Select a campaign to explore the idea.</p></div>
+<div class="heading"><h2>Concept work</h2><p>A first ride, a summer drink and a final sprint.</p></div>
 <div class="posters">
 <article>
 <button data-case="ride" aria-haspopup="dialog" aria-label="Open First Ride concept">
@@ -70,24 +74,81 @@
 </article>
 </div>
 </section>
-<section id="channels" class="wrap section split">
-<h2>Services</h2>
-<div class="list">
-<details open>
-<summary>Short-form video</summary>
-<p>We plan, shoot and edit vertical films for product launches and showroom deliveries. For a handover, we agree on what to film with the customer and ask separately before the showroom posts it.</p>
-<a href="#brief" class="textlink" data-format="Short-form video">Plan a shoot</a>
-</details>
-<details>
-<summary>Outdoor advertising</summary>
-<p>We map the routes your customers take, shortlist billboard or street-level placements and design the artwork to read at a distance. We confirm the site, dates and price with the operator before booking.</p>
-<a href="#brief" class="textlink" data-format="Outdoor">Plan an outdoor campaign</a>
-</details>
-<details>
-<summary>Digital screens</summary>
-<p>We design motion graphics for indoor and outdoor displays. We check screen dimensions, loop length, rotation and proof of play with each operator so the spot fits its slot.</p>
-<a href="#brief" class="textlink" data-format="Digital outdoor">Plan a screen spot</a>
-</details>
+<section class="lab" id="channels">
+<div class="wrap">
+<div class="lab-top">
+<h2>Media planner</h2>
+<div class="formats" role="group" aria-label="Preview a format">
+<button aria-pressed="true" data-media="digital">Digital screens</button>
+<button aria-pressed="false" data-media="street">Billboards</button>
+<button aria-pressed="false" data-media="film">Reels</button>
+</div>
+</div>
+<div class="planning">
+<div>
+<div class="stage" data-view="digital">
+<div class="placement" data-scene="digital">
+<img loading="lazy" src="./assets/mall.webp" width="1024" height="768" alt="Digital screen mockup in a mall">
+<div class="screen-ad">
+<img src="./assets/pace.webp" alt="">
+<div class="screen-type" aria-hidden="true"><b>LAST</b><b>LAP</b></div>
+<span class="screen-brand">Last Lap</span>
+</div>
+</div>
+<div class="placement" data-scene="street" hidden>
+<img fetchpriority="low" src="./assets/street.webp" width="1024" height="768" alt="Outdoor billboard mockup above a busy street">
+<div class="street-ad"><img src="./assets/ruby.webp" alt=""><div class="bill-type">Ruby Rush</div></div>
+</div>
+<div class="placement handover" data-scene="film" hidden>
+<div class="vertical" role="img" aria-label="First Ride storyboard, from turning the key to riding through the city">
+<img src="./assets/key.webp" fetchpriority="low" alt="" class="shown"><img fetchpriority="low" src="./assets/bike.webp" alt=""><img fetchpriority="low" src="./assets/joy.webp" alt=""><img fetchpriority="low" src="./assets/owner.webp" alt=""><img src="./assets/ride.webp" alt="">
+<span class="super">First Ride</span>
+</div>
+<div class="scene-info">
+<small>FIRST RIDE</small><span id="scene-name">The key</span>
+<time>00:00 / 00:28</time></div>
+</div>
+<div class="controls"><button id="motion" aria-label="Pause preview"><svg width="17" height="17" aria-hidden="true"><use href="#pause"/></svg></button><input type="range" min="0" max="6" step=".05" value="0" aria-label="Seek in preview" id="cut"></div>
+</div>
+<div class="stage-caption"><span id="preview-name">6-second loop · Vertical display</span><span>Concept preview</span></div>
+</div>
+<div class="plan-settings">
+<div data-settings="digital">
+<h3>Digital outdoor</h3>
+<p>See how often a six-second spot could run. The schedule assumes one play per rotation on each screen.</p>
+<div class="sliders">
+<label>Screens <output for="screens"></output><input type="range" aria-label="Screens" id="screens" min="1" max="30" value="4"></label>
+<label>Hours per day <output for="hours"></output><input type="range" aria-label="Hours per day" id="hours" min="1" max="24" value="12"></label>
+<label>Rotation <output for="rotation"></output><input type="range" aria-label="Rotation" id="rotation" min="30" max="180" step="15" value="60"></label>
+</div>
+<div class="count"><strong id="plays">2,880</strong><span>scheduled plays per day</span></div>
+<small>Planning estimate only. Plays count ad slots, not viewers. We confirm availability and proof of play with the operator.</small>
+</div>
+<div data-settings="street" hidden>
+<h3>Outdoor advertising</h3>
+<p>Try your own headline at street scale. We shortlist routes and check sightlines, print sizes and installation dates with each operator.</p>
+<label class="bill-label">Billboard headline<input id="headline" maxlength="24" placeholder="Ruby Rush" autocomplete="off"></label>
+<div class="sliders">
+<label>Billboards <output for="boards"></output><input type="range" aria-label="Billboards" id="boards" min="1" max="20" value="2"></label>
+<label>Weeks <output for="weeks"></output><input type="range" aria-label="Weeks" id="weeks" min="1" max="12" value="3"></label>
+</div>
+<div class="count"><strong id="days">42</strong><span>total billboard days</span></div>
+<small>One billboard displayed for one day counts as one billboard day. Sites and dates are illustrative.</small>
+</div>
+<div data-settings="film" hidden>
+<h3>Delivery-day reels</h3>
+<p>One car or bike handover, filmed vertically. The customer gets a private keepsake and decides separately whether the showroom can post it.</p>
+<dl>
+<div><dt>Proposed shoot</dt><dd>30 minutes</dd></div>
+<div><dt>Vertical edit</dt><dd>20–30 seconds</dd></div>
+<div><dt>First cut target</dt><dd>2 business days</dd></div>
+<div><dt>Revisions</dt><dd>One round</dd></div>
+</dl>
+<small>Pilot scope, subject to availability. We agree on filming permissions, music rights and review before publishing. After a week, we can compare saves, shares and enquiries with recent posts.</small>
+</div>
+<a class="pill" id="use-plan" href="#brief">Add to brief<span class="plus"></span></a>
+</div>
+</div>
 </div>
 </section>
 <section id="studio" class="studio">
@@ -116,6 +177,7 @@
 <label>Format<select id="channel"><option>Not sure yet</option><option>Short-form video</option><option>Outdoor</option><option value="Digital outdoor">Digital screens</option><option>Multiple channels</option></select></label>
 <label>Timing <span>(optional)</span><input id="timing" maxlength="100" placeholder="Launch date or window"></label>
 </div>
+<div id="selection" hidden><span></span><button type="button" id="remove-plan">Remove</button></div>
 <label>Campaign goal<textarea id="goal" maxlength="800" required rows="3" placeholder="What should people do after seeing the ad?"></textarea></label>
 <button class="pill dark" type="submit">Create brief<span class="plus"></span></button>
 </fieldset>
@@ -131,13 +193,13 @@
 </main>
 <footer>
 <div class="wrap"><div class="end"><svg aria-hidden="true" viewBox="0 0 52 54"><use href="#mark"/></svg>Deccan Ad House</div>
-<div class="base"><small>© <span id="year">2026</span> Deccan Ad House</small><a href="#work">Work</a><a href="#channels">Services</a><a href="#studio">Studio</a><a href="#top">Back to top</a></div></div>
+<div class="base"><small>© <span id="year">2026</span> Deccan Ad House</small><a href="#work">Work</a><a href="#channels">Media planner</a><a href="#studio">Studio</a><a href="#top">Back to top</a></div></div>
 </footer>
 <dialog id="project" aria-labelledby="case-title">
 <button aria-label="Close concept" class="close" data-close><i class="plus"></i></button>
 <div class="case-grid">
 <div id="case-art"></div>
-<div class="case-copy"><small>Studio concept · AI-generated imagery</small><h2 id="case-title"></h2><p id="story"></p><p id="deliverable"></p><a class="pill dark" href="#brief" id="use">Start a similar brief<span class="plus"></span></a></div>
+<div class="case-copy"><small>Studio concept · AI-generated imagery</small><h2 id="case-title"></h2><p id="story"></p><p id="deliverable"></p><a class="pill dark" href="#channels" id="use">Preview this format<span class="plus"></span></a></div>
 </div>
 </dialog>
 <dialog id="cinema" aria-label="Studio concept showreel">
@@ -146,7 +208,7 @@
 <div class="transport">
 <button id="toggle" aria-label="Pause"><svg width="20" height="20"><use href="#pause"/></svg></button>
 <time id="clock">00:00</time><input type="range" min="0" max="18" step="0.01" value="0" aria-label="Seek in reel" id="seek"><time>00:18</time>
-<button id="sound" aria-pressed="false">Sound off</button>
+<button id="sound" aria-pressed="false">Sound on</button>
 </div>
 </dialog>
 </body>
