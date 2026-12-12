@@ -1,58 +1,110 @@
 "use strict";
-const form = document.querySelector("#brief-form");
-const channel = document.querySelector("#channel");
-const output = document.querySelector("#brief-output");
-const status = document.querySelector("#status");
-document.querySelectorAll("[data-channel]").forEach(link => link.addEventListener("click", () => {
-  channel.value = link.dataset.channel;
-  status.textContent = "Selected channel: " + channel.value;
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const header = $('header');
+const nav = $('#burger');
+const sections = all('#menu a').map(a => [a,$(a.hash)]);
+function syncNav(){
+  header.classList.toggle('compact',scrollY>60);
+  sections.forEach(([link,el])=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<innerHeight*.4 && r.bottom>innerHeight*.4) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}
+syncNav();
+addEventListener('scroll',syncNav,{passive:true});
+function menu(open){
+  header.classList.toggle('menu-open',open);
+  nav.setAttribute('aria-expanded',String(open));
+}
+nav.onclick=()=>menu(!header.classList.contains('menu-open'));
+document.addEventListener('click',e=>{if(!nav.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && header.classList.contains('menu-open')){menu(false);nav.focus()}
+});
+matchMedia('(min-width:761px)').addEventListener('change',()=>menu(false));
+$('#year').textContent = new Date().getFullYear();
+const shots=all('.stills button'),frames=all('.frame');
+shots.forEach((btn,i)=>btn.onclick=()=>{
+  shots.forEach((b,k)=>{
+    b.setAttribute('aria-pressed',String(k===i));
+    frames[k].classList.toggle('current',k===i);
+  });
+});
+all('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
+  const r=dialog.getBoundingClientRect();
+  if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) dialog.close();
 }));
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  const clean = id => form.querySelector("#" + id).value.trim();
-  if (!clean("location") || !clean("goal")) {
-    status.textContent = "Enter a campaign area and a goal.";
-    document.querySelector(!clean("location") ? "#location" : "#goal").focus();
-    return;
+const briefs={
+ ride:['Short-form video','What does the first minute of owning a motorcycle feel like? Open on the key turning. Catch the rider’s face in the mirror. Hold the last shot as they leave the showroom for the first time.','A 28-second vertical film for the rider, with a separate cut for the showroom if the rider agrees to publication.'],
+ ruby:['Outdoor','A cold glass of pomegranate soda at the hottest hour of the day. The splash fills the poster, with just two words for someone passing on a bus to read.','A roadside billboard and a street-level poster. Near the shop, the second version adds walking directions.'],
+ pace:['Digital outdoor','A shoe lands just above the viewer. The words LAST LAP stretch across the screen on impact, then snap back as the foot lifts.','A six-second silent loop for digital displays near a running route. The final frame holds the shoe and the shop location.']
+};
+const project=$('#project'),format=$('#channel');
+all('[data-case]').forEach(b=>b.onclick=()=>{
+  const [channel,story,delivery]=briefs[b.dataset.case];
+  $('#case-title').textContent=b.closest('article').querySelector('h3').textContent;
+  $('#case-art').replaceChildren(b.querySelector('.poster').cloneNode(true));
+  $('#story').textContent=story;
+  $('#deliverable').textContent=delivery;
+  $('#use').dataset.format=channel;
+  project.showModal();
+  project.scrollTop=0;
+});
+const form=$('#brief-form'),result=$('#result'),out=$('#output'),note=$('#status');
+function edit(){
+  result.hidden=true;
+  form.hidden=false;
+  note.textContent='';
+}
+all('[data-format],#use').forEach(a=>a.onclick=()=>{
+  if(project.open)project.close();
+  edit();
+  format.value=a.dataset.format;
+});
+$('#edit').onclick=()=>{edit();$('#business').focus()};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const val=id=>$(id).value.trim();
+  for (const input of [$('#area'),$('#goal')]){
+    if(!input.value.trim()){note.textContent='Add your campaign area and goal.';input.focus();return}
   }
-  output.value = [
-    "DECCAN AD HOUSE / CAMPAIGN BRIEF",
-    "",
-    "Business: " + (clean("business") || "To confirm"),
-    "Campaign area: " + clean("location"),
-    "Channel: " + clean("channel"),
-    "Target timing: " + (clean("timing") || "To confirm"),
-    "",
-    "CAMPAIGN GOAL",
-    clean("goal"),
-    "",
-    "NEXT TO CONFIRM",
-    "Target audience, budget, deliverables, placement availability and success measures."
-  ].join("\n");
-  document.querySelector("#result").hidden = false;
-  output.focus();
-  status.textContent = "Your brief is ready to copy or download.";
+  const questions={
+    'Short-form video':'Shoot location, filming permissions, delivery date and publishing rights.',
+    'Digital outdoor':'Screen dimensions, spot length, rotations and proof of play.',
+    'Outdoor':'Locations, viewing distance, print deadlines and installation.',
+    'Multiple channels':'Channel mix, artwork sizes, production dates and placement availability.',
+    'Not sure yet':'Which places does the audience visit, and which platforms do they use?'
+  };
+  out.value=['DECCAN AD HOUSE  /  CAMPAIGN BRIEF','',
+    'Business: '+(val('#business')||'To confirm'),'Area: '+val('#area'),
+    'Format: '+format.selectedOptions[0].textContent,'Timing: '+(val('#timing')||'To confirm'),
+    '','GOAL',val('#goal'),'','TO DISCUSS','Audience, budget and how we’ll measure the result.',questions[format.value]].join('\n');
+  form.hidden=true;
+  result.hidden=false;
+  out.focus();out.setSelectionRange(0,0);out.scrollTop=0;
+  note.textContent='Your brief is ready. Nothing has been sent.';
 });
-document.querySelector("#copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(output.value);
-    status.textContent = "Brief copied.";
-  } catch {
-    output.focus();
-    output.select();
-    status.textContent = "Brief selected. Use your device’s Copy command.";
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(out.value);note.textContent='Brief copied.'}
+  catch{out.select();note.textContent='Brief selected. Use Copy on your device.'}
+};
+$('#download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='deccan-campaign-brief.txt';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  note.textContent='Download started.';
+};
+if(navigator.share){
+  $('#share').hidden=false;
+  $('#share').onclick=async()=>{
+    try{await navigator.share({title:'Campaign brief',text:out.value})}
+    catch(e){if(e.name!=='AbortError')note.textContent='Use Copy or Download to share this brief.'}
   }
-});
-document.querySelector("#download").addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([output.value], { type: "text/plain;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "deccan-ad-house-campaign-brief.txt";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status.textContent = "Brief download started.";
-});
-
-document.querySelector("#brief-controls").disabled = false;
+}
+$('fieldset').disabled=false;
