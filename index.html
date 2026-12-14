@@ -16,7 +16,13 @@
 <link rel="preload" href="inter-bold.woff" as="font" type="font/woff" crossorigin>
 <meta property="og:image" content="https://sadhik.dev/summit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="ridge.css"><script src="ridge.js" defer></script></head><body id="top">
+<link rel="stylesheet" href="ridge.css"><script src="ridge.js" defer></script><style>
+#experience summary strong{grid-column:1/-1;grid-row:4;margin-top:8px;max-width:55ch;font-size:clamp(18px,1.5vw,26px);font-weight:500;letter-spacing:-.032em;line-height:1.36}
+#experience p strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.035em}
+#experience .under{margin:0 0 28px;text-align:left;font-size:16px}
+#experience details[open] summary{padding-bottom:18px}
+@media(prefers-reduced-motion:no-preference){#experience details[open] p{animation:role-in .32s ease-out}@keyframes role-in{from{opacity:0;transform:translateY(5px)}}}
+</style></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol viewBox="0 0 54 34" id="logo"><path fill="currentColor" d="M35 2H17C10 2 6 7 6 13c0 4 3 7 8 7h7l-4 6H4l-4 6h21l12-18H15c-4 0-3-6 3-6h13zM24 32 44 2l10 30H37l4-6h4l-3-10-10 16Z"/></symbol>
@@ -50,27 +56,36 @@
 <p>At Absolute Security, I work on Azure infrastructure, Kubernetes and automation. On my own time I build tools for questions I can’t leave alone, including what the city might let someone build on my street.</p>
 <p class="grad">BSc in Computer Science, University of Victoria · 2026</p>
 <a class="under" href="mailto:sadhik021@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Request résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
-<section id="experience" class="split"><h2>Experience</h2><div><details>
-<summary><b>Absolute Security</b><span>Cloud &amp; Security Engineer</span><time>Sep 2026 – Present</time></summary>
-<p>I work on Azure infrastructure, from the templates that create VMs to the Kubernetes clusters that run applications. I assessed AKS clusters, checked routing and capacity ahead of upgrades, and replaced an unsupported Spot node pool.</p>
-<p>I help teams decide which cloud resources they can retire. I compare billing data with request logs, follow dependencies and check the findings with each workload owner.</p>
+<section id="experience" class="split"><h2>Experience</h2><div>
+<details open>
+<summary><b>Absolute Security</b><span>Cloud &amp; Security Engineer</span><time>Sep 2026 – Present</time><strong>I fixed a pipeline that reported success even when it failed to publish a VM image.</strong></summary>
+<p><strong>Image delivery</strong> An Azure CLI command could fail while PowerShell kept running. I upgraded two Azure Automation workers to PowerShell 7.4, made the job stop on CLI errors and rejected empty image versions. I verified that the next image replicated to five regions.</p>
+<p><strong>Infrastructure security</strong> I added host encryption to our Windows VM templates in Bicep, registered the Azure feature across 15 subscriptions and provisioned a test VM to verify the change.</p>
+<p><strong>Kubernetes upgrades</strong> I checked routing, load balancers and spare capacity before AKS upgrades. On one cluster, I replaced a Spot node pool that was no longer supported.</p>
+<p><strong>Migration planning</strong> I’m mapping dependencies across two Azure tenants to decide what should move. For resources that look idle, I compare bills with request logs and confirm usage with the team before recommending retirement.</p>
+<button class="under" data-id="azure" aria-haspopup="dialog">Read the VM image case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
-<summary><b>BC Pension Corporation</b><span>DevOps Developer · Co-op</span><time>Sep 2025 – Apr 2026</time></summary>
-<p>I built a GitHub App with Node.js, Probot and GraphQL that linked more than 500 issues to project boards across 115+ repositories. I also built release approval workflows and Power BI dashboards so teams could track deployment frequency, cycle time and recovery time.</p>
-<p>For more than 20 repositories, I automated release checks and audit evidence collection with Python and Bash. I tightened access in GitHub Actions using short-lived credentials and added checks for vulnerabilities before deployment.</p>
+<summary><b>BC Pension Corporation</b><span>DevOps Developer Intern · Co-op</span><time>Sep 2025 – Apr 2026</time><strong>I built a GitHub App that linked over 500 issues across 115+ repositories to team project boards.</strong></summary>
+<p><strong>Issue routing</strong> I deployed a Node.js app on Azure that listened for GitHub webhooks through Probot. It used GraphQL to add issues to the right project so teams could plan a release across repositories.</p>
+<p><strong>Release approvals</strong> I connected Power Apps, SharePoint and Power Automate to GitHub release tags. The workflow tracked which version a change request covered and routed test and production releases through separate approval steps.</p>
+<p><strong>Reporting accuracy</strong> Case-sensitive GitHub IDs caused mismatches in SQL Server. I migrated four tables and three stored procedures to numeric IDs, added foreign keys and validated the pull request and issue data behind our Power BI reports.</p>
+<button class="under" data-id="boards" aria-haspopup="dialog">Read the GitHub automation case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
-<summary><b>University of Victoria</b><span>Intranet Developer · Co-op</span><time>May – Aug 2025</time></summary>
-<p>I interviewed staff about their reporting routines and built SharePoint tools for five departments. I ran user testing, wrote the documentation and helped roll out the intranet to more than 50 daily users.</p>
+<summary><b>University of Victoria</b><span>Intranet Developer Intern · Co-op</span><time>May – Aug 2025</time><strong>I turned a 17-stage capital project process into an interactive SharePoint roadmap for Facilities Management.</strong></summary>
+<p><strong>Project delivery</strong> I mapped the process from planning through construction and closeout. Staff could expand any of the 17 stages, open its guidance and go straight to the forms and templates they needed.</p>
+<p><strong>Department sites</strong> I built role-based navigation, document libraries, dashboards and calendars for teams including Finance, Maintenance and Health &amp; Safety. More than 50 staff used the intranet daily.</p>
+<p><strong>Handover</strong> I ran user testing with staff and wrote guides for department editors so they could update their own pages after launch.</p>
 </details>
 <details>
-<summary><b>Providence</b><span>Software Developer Intern</span><time>2024 – 2025</time></summary>
-<p>I automated releases for 12 services with Azure Pipelines, cutting release time from 45 minutes to under 10. I used Terraform to provision cloud resources and deployed containerized services to Azure Kubernetes Service and Azure Container Instances.</p>
+<summary><b>Providence</b><span>Software Developer Intern</span><time>2024 – 2025</time><strong>I cut release time from 45 minutes to under 10 across 12 services.</strong></summary>
+<p><strong>Deployment automation</strong> I built Azure Pipelines workflows to publish Docker images to Azure Container Registry and deploy them to AKS and Azure Container Instances. I used Terraform to provision development, staging and production environments.</p>
+<p><strong>Production support</strong> I configured more than 15 alerts for CPU, memory and error rates. When API performance dropped, I used Application Insights and Log Analytics to trace the slowdown and PowerShell and Azure CLI to apply fixes.</p>
 </details>
 <details>
-<summary><b>Amazon</b><span>Software Engineer in Test</span><time>May – Aug 2019</time></summary>
-<p>I wrote Java and Selenium tests for web applications, investigated regressions and worked with developers to reproduce defects and verify fixes.</p>
+<summary><b>Amazon</b><span>Software Engineer in Test Intern</span><time>May – Aug 2019</time><strong>I wrote automated browser tests in Java and Selenium to catch regressions in web applications.</strong></summary>
+<p><strong>Defect investigation</strong> When a test failed, I narrowed the failure down to a sequence of browser actions a developer could repeat. After a fix, I reran the same steps and checked the result against the expected behaviour.</p>
 </details>
 </div></section></main>
 <div class="bottom"><section id="contact">
