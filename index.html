@@ -16,7 +16,7 @@
 <link rel="preload" href="inter-bold.woff" as="font" type="font/woff" crossorigin>
 <meta property="og:image" content="https://sadhik.dev/summit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="ridge.css"><script src="ridge.js" defer></script><style>
+<link rel="stylesheet" href="ridge.css?v=3"><script src="ridge.js?v=3" defer></script><style>
 #experience summary strong{grid-column:1/-1;grid-row:4;margin-top:8px;max-width:55ch;font-size:clamp(18px,1.5vw,26px);font-weight:500;letter-spacing:-.032em;line-height:1.36}
 #experience p strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.035em}
 #experience .under{margin:0 0 28px;text-align:left;font-size:16px}
@@ -39,17 +39,24 @@
 <a href="#contact" class="talk">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button></header>
 <div class="intro"><h1><span>Sadhik</span> <span>Ahamed<i>.</i></span></h1>
 <p>Cloud &amp; Security Engineer <span>at Absolute Security</span></p>
-<button id="play" aria-haspopup="dialog"><span class="circle"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3.8Q5 2 6.6 3L17 9Q18.5 10 17 11L6.6 17Q5 18 5 16Z"/></svg></span>Play reel<small>00:24</small></button></div>
+</div>
+<div id="opening" hidden>
+<canvas id="film" width="1280" height="720" aria-hidden="true"></canvas>
+<div id="credit"><span></span><b></b></div>
+<button id="skipIntro">Skip intro <svg aria-hidden="true"><use href="#right"/></svg></button>
+<div id="progress"></div></div>
 <div class="base">
 <a href="#work" class="explore"><svg aria-hidden="true"><use href="#right"/></svg> Explore work</a>
 <div class="clock"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4.5" ry="9"/><path d="M2 11h18"/></svg>Victoria, BC <time id="time"></time></div>
 <div class="opts"><button id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button><button id="motion" aria-label="Pause motion" title="Pause motion"><i></i></button></div></div></div>
 <main id="main">
-<section id="work"><div class="heading"><h2>Selected work<sup>04</sup></h2><div class="views"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg></button><button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button></div></div>
-<div id="projects"><button class="project" aria-haspopup="dialog" data-id="study"><span class="cover"><span aria-hidden="true" class="art a0"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>FLUX inference lab</strong><small>GPU performance</small></span><span class="by">Independent research</span></button>
-<button class="project" aria-haspopup="dialog" data-id="azure"><span class="cover"><span aria-hidden="true" class="art a1"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Azure image pipeline</strong><small>Cloud infrastructure</small></span><span class="by">Absolute Security</span></button>
-<button class="project" aria-haspopup="dialog" data-id="boards"><span class="cover"><span aria-hidden="true" class="art a2"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>GitHub project automation</strong><small>Developer tools</small></span><span class="by">BC Pension Corporation</span></button>
-<button class="project" aria-haspopup="dialog" data-id="town"><span class="cover"><span aria-hidden="true" class="art a3"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Ask Victoria 2050</strong><small>Civic data</small></span><span class="by">Independent project</span></button></div>
+<section id="work"><div class="heading"><h2>Selected work<sup>06</sup></h2><div class="views"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg></button><button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button></div></div>
+<div id="projects"><button class="project" aria-haspopup="dialog" data-id="study"><span class="cover"><span aria-hidden="true" class="art a0"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>FLUX.2 inference lab</strong><small>GPU performance</small></span><span class="by">36% lower P95 latency on one GPU</span></button>
+<button class="project" aria-haspopup="dialog" data-id="azure"><span class="cover"><span aria-hidden="true" class="art a1"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Azure image pipeline</strong><small>Cloud infrastructure</small></span><span class="by">Absolute Security · Image delivery to five regions</span></button>
+<button class="project" aria-haspopup="dialog" data-id="billing"><span class="cover"><span aria-hidden="true" class="art coast"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Day Five</strong><small>Data migration</small></span><span class="by">Catching billing errors before a migration</span></button>
+<button class="project" aria-haspopup="dialog" data-id="boards"><span class="cover"><span aria-hidden="true" class="art a2"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>GitHub project automation</strong><small>Developer tools</small></span><span class="by">BC Pension · One board across 115+ repositories</span></button>
+<button class="project" aria-haspopup="dialog" data-id="sentry"><span class="cover"><span aria-hidden="true" class="art sentryArt"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>K8sSentry</strong><small>Kubernetes</small></span><span class="by">Comparing Git with a running cluster</span></button>
+<button class="project" aria-haspopup="dialog" data-id="town"><span class="cover"><span aria-hidden="true" class="art a3"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Ask Victoria 2050</strong><small>Civic data</small></span><span class="by">Planning rules for 15 properties</span></button></div>
 </section>
 <section id="about" class="split"><h2>About me</h2><div><p class="lead">I’m Sadhik, a cloud and security engineer in Victoria, British Columbia.</p>
 <p>I like the moment a dashboard stops making sense. A build passes, but the image is missing. A GPU gets faster, but the bill goes up. That’s usually where my best work starts.</p>
@@ -59,6 +66,7 @@
 <section id="experience" class="split"><h2>Experience</h2><div>
 <details open>
 <summary><b>Absolute Security</b><span>Cloud &amp; Security Engineer</span><time>Sep 2026 – Present</time><strong>I fixed a pipeline that reported success even when it failed to publish a VM image.</strong></summary>
+<div data-story="cost"></div>
 <p><strong>Image delivery</strong> An Azure CLI command could fail while PowerShell kept running. I upgraded two Azure Automation workers to PowerShell 7.4, made the job stop on CLI errors and rejected empty image versions. I verified that the next image replicated to five regions.</p>
 <p><strong>Infrastructure security</strong> I added host encryption to our Windows VM templates in Bicep, registered the Azure feature across 15 subscriptions and provisioned a test VM to verify the change.</p>
 <p><strong>Kubernetes upgrades</strong> I checked routing, load balancers and spare capacity before AKS upgrades. On one cluster, I replaced a Spot node pool that was no longer supported.</p>
@@ -67,6 +75,7 @@
 </details>
 <details>
 <summary><b>BC Pension Corporation</b><span>DevOps Developer Intern · Co-op</span><time>Sep 2025 – Apr 2026</time><strong>I built a GitHub App that linked over 500 issues across 115+ repositories to team project boards.</strong></summary>
+<div data-story="release"></div>
 <p><strong>Issue routing</strong> I deployed a Node.js app on Azure that listened for GitHub webhooks through Probot. It used GraphQL to add issues to the right project so teams could plan a release across repositories.</p>
 <p><strong>Release approvals</strong> I connected Power Apps, SharePoint and Power Automate to GitHub release tags. The workflow tracked which version a change request covered and routed test and production releases through separate approval steps.</p>
 <p><strong>Reporting accuracy</strong> Case-sensitive GitHub IDs caused mismatches in SQL Server. I migrated four tables and three stored procedures to numeric IDs, added foreign keys and validated the pull request and issue data behind our Power BI reports.</p>
@@ -74,18 +83,21 @@
 </details>
 <details>
 <summary><b>University of Victoria</b><span>Intranet Developer Intern · Co-op</span><time>May – Aug 2025</time><strong>I turned a 17-stage capital project process into an interactive SharePoint roadmap for Facilities Management.</strong></summary>
-<p><strong>Project delivery</strong> I mapped the process from planning through construction and closeout. Staff could expand any of the 17 stages, open its guidance and go straight to the forms and templates they needed.</p>
+<div data-story="roadmap"></div>
+<p><strong>Project delivery</strong> I was the sole developer of the Facilities Management intranet. I turned process maps into a roadmap from planning through construction and closeout. Staff could expand any of the 17 stages, open its guidance and go straight to the forms and templates they needed.</p>
 <p><strong>Department sites</strong> I built role-based navigation, document libraries, dashboards and calendars for teams including Finance, Maintenance and Health &amp; Safety. More than 50 staff used the intranet daily.</p>
 <p><strong>Handover</strong> I ran user testing with staff and wrote guides for department editors so they could update their own pages after launch.</p>
 </details>
 <details>
 <summary><b>Providence</b><span>Software Developer Intern</span><time>2024 – 2025</time><strong>I cut release time from 45 minutes to under 10 across 12 services.</strong></summary>
+<div data-story="deploy"></div>
 <p><strong>Deployment automation</strong> I built Azure Pipelines workflows to publish Docker images to Azure Container Registry and deploy them to AKS and Azure Container Instances. I used Terraform to provision development, staging and production environments.</p>
 <p><strong>Production support</strong> I configured more than 15 alerts for CPU, memory and error rates. When API performance dropped, I used Application Insights and Log Analytics to trace the slowdown and PowerShell and Azure CLI to apply fixes.</p>
 </details>
 <details>
-<summary><b>Amazon</b><span>Software Engineer in Test Intern</span><time>May – Aug 2019</time><strong>I wrote automated browser tests in Java and Selenium to catch regressions in web applications.</strong></summary>
-<p><strong>Defect investigation</strong> When a test failed, I narrowed the failure down to a sequence of browser actions a developer could repeat. After a fix, I reran the same steps and checked the result against the expected behaviour.</p>
+<summary><b>Amazon</b><span>Software Engineer in Test Intern</span><time>May – Aug 2019</time><strong>I automated browser tests with Java and Selenium so QA could rerun user flows without repeating every click by hand.</strong></summary>
+<div data-story="test"></div>
+<p><strong>Defect investigation</strong> I maintained functional, UI and regression tests. When a test failed, I narrowed the failure down to a sequence of browser actions a developer could repeat. After a fix, I reran the same steps and checked the result against the expected behaviour.</p>
 </details>
 </div></section></main>
 <div class="bottom"><section id="contact">
@@ -97,24 +109,23 @@
 <footer class="wrap"><span>© <span id="year">2026</span> Sadhik Ahamed</span><a href="#top">Back to top</a></footer>
 
 </div>
-<dialog id="theater" aria-label="Sadhik Ahamed — portfolio reel"><form method="dialog"><button class="close" aria-label="Close reel"></button></form>
-<canvas id="film" width="1280" height="720" role="img" aria-label="Sadhik Ahamed. FLUX, 36% lower P95 latency versus eager execution. Absolute Security, images in five regions. BC Pension, over 500 issues linked. Ask Victoria, 15 parcels mapped."></canvas>
-<div class="player"><button id="pause">Pause</button><input id="seek" aria-label="Reel position in seconds" type="range" min="0" max="24" step=".01" value="0"><time id="pos">0:00</time><button id="audio">Mute</button></div>
-</dialog>
+
 <dialog id="boards" aria-labelledby="boards-title">
-<form method="dialog"><button class="close" aria-label="Close"></button></form><div class="cover"><span aria-hidden="true" class="art a2"></span></div><article>
+<form method="dialog"><button class="close" aria-label="Close"></button></form><article>
 <p class="label">BC Pension Corporation · DevOps</p>
 <h2 id="boards-title">One board, many repositories</h2>
+<div data-story="boards"></div>
 <p>A team can own several services. Someone planning a release needs to see the work across all of them, even when the issues live in different repositories.</p>
 <h3>Bring issues to the board</h3>
 <p>I built a GitHub App with Node.js and Probot. It used GitHub’s GraphQL API to connect issues to project boards. The app linked over 500 issues from more than 115 repositories.</p>
 <h3>Follow a change into production</h3>
 <p>In a separate set of release workflows, I automated checks and audit evidence collection across more than 20 repositories with Python and Bash. I also built Power BI dashboards so teams could follow deployment frequency, cycle time and recovery time.</p>
-<button class="next" data-id="town">Next project <b>Ask Victoria 2050 <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<button class="next" data-id="sentry">Next project <b>K8sSentry <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 <dialog id="azure" aria-labelledby="azure-title">
-<form method="dialog"><button class="close" aria-label="Close"></button></form><div class="cover"><span aria-hidden="true" class="art a1"></span></div><article>
+<form method="dialog"><button class="close" aria-label="Close"></button></form><article>
 <p class="label">Absolute Security</p>
 <h2 id="azure-title">The missing VM image</h2>
+<div data-story="azure"></div>
 <p>Azure Automation marked the job successful. The VM image it was supposed to publish was missing. PowerShell had finished the script even though an Azure CLI command had failed.</p>
 <h3>Follow the artifact</h3>
 <p>I updated the runbook to PowerShell 7.4, checked the exit code after each CLI call and fixed the filter that selected the source disk image. A blank version now stops the run. I tested the whole path by creating an image and verifying its replication in five regions.</p>
@@ -122,11 +133,12 @@
 <p>I added encryption at host to the Bicep template for Windows VMs, registered the required feature across 15 Azure subscriptions and verified that a test VM provisioned successfully.</p>
 <h3>Check what still depends on a resource</h3>
 <p>One environment looked idle until I traced it to a service that was still handling requests. That changed my recommendation. Before I suggest retiring a resource, I check what connects to it, look for recent requests and confirm the findings with its owner.</p>
-<button class="next" data-id="boards">Next project <b>GitHub project automation <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<button class="next" data-id="billing">Next project <b>Day Five <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 <dialog id="study" aria-labelledby="study-title">
-<form method="dialog"><button class="close" aria-label="Close"></button></form><div class="cover"><span aria-hidden="true" class="art a0"></span></div><article>
+<form method="dialog"><button class="close" aria-label="Close"></button></form><article>
 <p class="label">Independent study · NVIDIA RTX A6000</p>
 <h2 id="study-title">When does compilation pay?</h2>
+<div data-story="study"></div>
 <p>I led an AI-assisted study of FLUX.2 [klein] 4B with 640 requests across 16 trials. Three out of four requests were for a 512 × 512 image. I compiled the denoising step for that size and sent the occasional 768 × 512 request through the original PyTorch path.</p>
 <figure>
 <div class="toggle" role="group" aria-label="Chart metric">
@@ -152,9 +164,26 @@
 <button class="next" data-id="azure">Next project <b>Azure image pipeline <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 
 
-<dialog id="town" aria-labelledby="town-title"><form method="dialog"><button class="close" aria-label="Close"></button></form><div class="cover"><span aria-hidden="true" class="art a3"></span></div><article>
+<dialog id="town" aria-labelledby="town-title"><form method="dialog"><button class="close" aria-label="Close"></button></form><article>
 <p class="label">Independent project · Civic data</p><h2 id="town-title">What can I build on my street?</h2>
+<div data-story="town"></div>
 <p>Two houses on Gladstone Avenue can have different planning designations. I wanted to know why the answer changes when you move a few doors down.</p>
 <h3>Start with a parcel</h3><p>I mapped 15 parcels in Fernwood and James Bay and connected them to Victoria’s planning documents. Each answer points back to a source page so you can check the wording yourself.</p>
-<h3>Know the limits</h3><p>I checked the rule-based prototype against 20 questions. Its answers cover only those parcels and don’t establish permission to build. The model here illustrates how to pick out an individual property.</p><div class="actions"><a href="https://github.com/Sadhik2607/Ask-Victoria-2050">Explore the repository ↗</a></div><button class="next" data-id="study">Next project <b>FLUX inference lab <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<h3>Know the limits</h3><p>I checked the rule-based prototype against 20 questions. Its answers cover only those parcels and don’t establish permission to build. The model here illustrates how to pick out an individual property.</p><div class="actions"><a href="https://github.com/Sadhik2607/Ask-Victoria-2050">Explore the repository ↗</a></div><button class="next" data-id="study">Next project <b>FLUX.2 inference lab <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<dialog id="sentry" aria-labelledby="sentry-title">
+<form method="dialog"><button class="close" aria-label="Close"></button></form><article>
+<p class="label">Independent project · Kubernetes</p><h2 id="sentry-title">How many copies are actually running?</h2>
+<div data-story="sentry"></div><p>A deployment can look healthy in Git while the cluster tells a different story. I built a Python tool that compares the configuration in Git with a Kubernetes snapshot or a running cluster.</p>
+<h3>Two separate problems</h3><p>In the sample cluster, Git asks for three copies of a payments worker. The deployment requests two. Only one is available. Updating the replica count addresses the first mismatch. The second still needs investigation.</p>
+<h3>What to check next</h3><p>The report flags a worker caught in a restart loop and points the engineer to its previous logs. It also checks for missing health probes and unused storage. CI can stop the build when a critical finding appears.</p>
+<div class="actions"><a href="https://github.com/Sadhik2607/daily-builds/tree/main/day-10-k8s-sentry">Code and demo snapshot ↗</a></div>
+<button class="next" data-id="town">Next project <b>Ask Victoria 2050 <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<dialog id="billing" aria-labelledby="billing-title">
+<form method="dialog"><button class="close" aria-label="Close"></button></form><article>
+<p class="label">Interactive demo · Data migration</p><h2 id="billing-title">Same total. Wrong recipients.</h2>
+<div data-story="billing"></div><p>When a membership system changes, matching record counts and invoice totals can hide expensive mistakes. I built a browser rehearsal that compares the agreed rules with the proposed setup, person by person.</p>
+<h3>Try the group invoice</h3><p>In this fictional group, the coordinator pays for everyone. Billing each member separately produces the right total and sends four people a bill they should never receive. Change the rule and rerun the checks.</p>
+<h3>Beyond billing</h3><p>The sample runs 928 checks across 120 fictional members, including renewal retries, event discounts and email preferences. A separate import lets a team compare staging results with agreed rules before switching systems.</p>
+<div class="actions"><a href="/day-five/#billing">Try the billing rehearsal ↗</a><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/day-five">Source code ↗</a></div>
+<button class="next" data-id="boards">Next project <b>GitHub project automation <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 </body></html>
