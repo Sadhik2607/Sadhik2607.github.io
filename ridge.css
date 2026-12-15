@@ -127,9 +127,9 @@ dialog article .label{padding-right:36px}
 .storytop,.keys{display:flex;align-items:center;justify-content:space-between;padding:8px 5%}
 .storytop{font:12px ui-monospace,monospace;letter-spacing:.035em;color:#b8cfde;text-transform:uppercase}
 .storytop button{height:42px;color:white;letter-spacing:0;font-size:14px;gap:8px}
-.storytop button:before{content:'Ⅱ';font-weight:bold;color:var(--accent)}
-.storytop [data-action=restart]:before{content:'↻'}
-.storytop [data-action=resume]:before{content:'▷'}
+.storytop button[data-action=pause]:before{content:"";width:8px;height:11px;border-inline:3px solid var(--accent);box-sizing:border-box}
+.storytop [data-action=restart]:before{content:"";width:12px;height:12px;border:2px solid var(--accent);border-right-color:transparent;border-radius:50%}
+.storytop [data-action=resume]:before{content:"";border:6px solid transparent;border-left:9px solid var(--accent);margin-right:-5px}
 [data-story] .scene{width:100%;height:auto;background:radial-gradient(ellipse at center,#20364977,transparent 72%)}
 .keys{gap:14px}
 .keys button{position:relative;height:46px;padding-top:8px;flex:1;color:#b0c5d2;font-size:clamp(13px,1.1vw,16px)}

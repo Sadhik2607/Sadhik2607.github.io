@@ -135,10 +135,10 @@ function draw(ctx,t){
  ctx.save()
  box(0,0,1280,720,dark?ink:'#dde8f1')
  if(p===0||p===5){
- for(let j=0;j<64;j++){
+ for(let j=0;j<64;j+=2){
  let u=j/64,pts=[]
  for(let x=-4;x<1290;x+=6){
- let k=x/640+u*.36+t*.08,y=403+432*u+69*sin(k*4+u*2)+23*cos(k*13+u*4)+14*cos(21*k+u*8)+6*sin(k*53+u*3)
+ let k=x/640+u*.36+t*.08,y=326+432*u+69*sin(k*4+u*2)+23*cos(k*13+u*4)+14*cos(21*k+u*8)+6*sin(k*53+u*3)
  pts.push([x,y])
  }
  line([...pts,[1300,940],[-10,940]],ink,1,true)
@@ -174,13 +174,13 @@ function draw(ctx,t){
  dot(layer[0][0],layer[0][1],7*spread,fire)
  }
  }else if(p===3){
- for(let j=0;j<116;j++){
+ for(let j=0;j<116;j+=2){
  let pts=[],n=j/115-.5
  for(let k=0;k<=100;k++){
  let u=k*.01,angle=6*u+a*1.34+1.7*n
  pts.push([u*1340-670,96*Math.sin(angle)+n*(520-450*smooth(u*1.1))+30*Math.sin(n*12+a+4*u)])
  }
- let hit=j%15===0||j>54&&j<60
+ let hit=j%14===0||j>54&&j<60
  line(pts,hit?fire:'rgba(175,201,225,.43)',hit?2:1)
  let index=Math.floor(100*((a*.52+j*.371)%1));dot(...pts[index],hit?4:2,hit?'#ffae74':paper)
  }
@@ -277,7 +277,7 @@ function finish(){
 }
 function reel(t){
  if(!showing)return
- if(prev)ran+=Math.min(100,t-prev)
+ if(prev)ran+=Math.max(0,t-prev)
  prev=t
  const part=Math.floor(ran/2750),u=ran/2750-part
  if(part>=chapters.length){finish();return}
@@ -307,7 +307,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')finish()})
 motion.addEventListener('click',finish)
 reduce.addEventListener('change',finish)
 document.addEventListener('visibilitychange',()=>{
- prev=0
+ if(document.hidden)prev=0
  if(document.hidden)silence()
  else if(ambient)prepare()
 })
@@ -345,7 +345,7 @@ const stories={
  ['The manifest in Git asks Kubernetes to run three copies of the payments worker.',
  'The deployment requests two copies. Comparing the cluster with Git reveals a missing replica.',
  'Only one of the two is available. The report also flags a restarting worker, so the next check is its previous logs.']],
- cost:['Absolute · Cost review',['Spend','Traffic','Decision'],
+ cost:['Absolute · Cost review (illustration)',['Spend','Traffic','Decision'],
  ['A resource keeps appearing on the bill. Low activity makes it worth checking, but the bill alone cannot show who needs it.',
  'I traced the connected service and checked its request logs. A resource that looked idle was still serving traffic.',
  'I kept the active service off the retirement list. For an idle candidate, I confirm ownership and dependencies before recommending removal.']],
