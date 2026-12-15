@@ -109,12 +109,14 @@ dialog{width:100vw;max-width:none;max-height:100dvh;border-radius:0}.close{top:1
 html:has(.paused){scroll-behavior:auto}
 
 #opening{position:absolute;inset:0;overflow:hidden;background:#091725}
-#opening:after{content:"";position:absolute;inset:0;background:linear-gradient(#091725 0%,transparent 24%,transparent 45%,#091725de 78%,#091725 97%);pointer-events:none}
-#film{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 38%;top:-3%}
-#credit{position:absolute;left:var(--pad);bottom:19%;right:var(--pad);z-index:1}
+#opening{background:radial-gradient(ellipse at 80% 45%,#10293e,transparent 65%),#091725}
+.signature{display:none}
+.mountain:has(#opening:not([hidden])) .signature{display:block;font:700 clamp(15px,1.29vw,22px) Inter,Arial,sans-serif;letter-spacing:-.055em;margin-left:5px}
+#film{position:absolute;width:min(55vw,85svh);height:auto;aspect-ratio:1;left:73%;top:48%;transform:translate(-50%,-50%);pointer-events:none}
+#credit{position:absolute;left:var(--pad);top:48%;transform:translateY(-50%);width:44%;z-index:1}
 #credit span{font:clamp(12px,1.1vw,19px)/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.045em}
 #credit span:before{content:'';display:inline-block;vertical-align:middle;width:26px;height:3px;margin-right:14px;background:var(--orange)}
-#credit b{display:block;letter-spacing:-.069em;font-size:min(7.5vw,12svh);line-height:1.05;margin-top:12px;text-wrap:balance}
+#credit b{display:block;letter-spacing:-.069em;font-size:min(5.6vw,9svh);line-height:1.05;margin-top:12px;text-wrap:balance}
 #skipIntro{position:absolute;right:var(--pad);bottom:calc(12% + 4px);z-index:2;height:44px;font-size:15px}
 #progress{position:absolute;bottom:12%;left:var(--pad);right:var(--pad);height:2px;background:var(--orange);z-index:2;transform-origin:left}
 .base{z-index:2}
@@ -140,17 +142,23 @@ dialog article .label{padding-right:36px}
 [data-story] .scene text{letter-spacing:-.025em;font-family:Arial,sans-serif}
 [data-story] .scene .mono{font-family:ui-monospace,monospace;letter-spacing:0}
 @media(max-width:700px){
- #credit b{font-size:12vw}
- #credit{bottom:22%}
- #credit span{font-size:11px}
  #skipIntro{bottom:12%;font-size:14px}
- #film{height:75%;top:2%;object-fit:cover}
- #opening:after{background:linear-gradient(#091725 0%,transparent 25%,transparent 41%,#091725eb 68%,#091725 77%)}
  .storytop{padding-block:2px;font-size:11px}
  .keys{gap:9px}
  [data-story] .explain{min-height:5.8em;font-size:15px}
 }
-@media(max-height:550px){#skipIntro{bottom:13%}#credit{bottom:24%}}
+@media(max-height:550px){#skipIntro{bottom:13%}}
+@media(max-aspect-ratio:1/1){
+ #film{width:min(107vw,52svh);left:50%;top:34%}
+ #credit{top:58%;transform:none;width:calc(100% - 2 * var(--pad))}
+ #credit b{font-size:min(9.8vw,6.9svh);line-height:1.02;margin-top:9px;text-wrap:pretty}
+ #credit span{font-size:clamp(11px,1.8svh,15px)}
+ #opening{background:radial-gradient(ellipse at 50% 33%,#10293e,transparent 66%),#091725}
+}
+@media(max-width:380px),(min-width:751px) and (max-width:870px){.mountain:has(#opening:not([hidden])) .signature{display:none}}
+@media(max-width:480px){.mountain:has(#opening:not([hidden])) .signature{font-size:14px;margin-left:0}}
+@media(max-height:650px) and (orientation:portrait){#credit{top:56%}#credit b{font-size: min(9vw,36px)}}
+
 .storytop button[hidden]{display:none}
 @media(max-width:400px){.storytop{font-size:10px}.keys button{font-size:12px}}
 #opening{z-index:1}
