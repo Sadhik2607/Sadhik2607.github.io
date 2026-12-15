@@ -31,14 +31,14 @@ function nav(){
 }
 function top(){
  const title={rehearsal:'Migration rehearsal',members:'Member records',report:'Rehearsal report'}[s.page];
- return `<section class="masttitle"><div><h1>${title}</h1><div class="org">${ic('building',16)}<span>${esc(s.org)}</span><i>·</i>${plural(s.rows.length,'member')}<small>${s.evidence?'Staging':s.custom?'Local CSV':'Sample data'}</small></div></div>
+ return `<section class="masttitle"><div><h1>${title}</h1><div class="org">${ic('building',16)}<span>${esc(s.org)}</span><i>·</i>${plural(s.rows.length,'member')}<small>${s.evidence?.example?'Example':s.evidence?'Staging':s.custom?'Local CSV':'Sample data'}</small></div></div>
   <div class="actions">${s.log.length&&!s.evidence?ib('undo','Undo last rule','undo'):''}${btn('reset','Reset','reset','btn ghost')}${btn('export','Export report','download','btn')}</div></section>`
 }
 function render(anim=''){
  const focused=document.activeElement;
  const cmd=focused?.dataset?.act, key=focused?.dataset?.key;
  nav();
- main.innerHTML=top()+(s.evidence?`<div class="notice">${ic('eye')} Reviewing imported outcomes. Editing rules is paused. ${btn('simulate','Exit staging','','link')}</div>`:'')+
+ main.innerHTML=top()+(s.evidence?`<div class="notice">${ic('eye')} ${s.evidence.example?'Simulated example. Editing rules is paused.':'Reviewing imported outcomes. Editing rules is paused.'} ${btn('simulate',s.evidence.example?'Exit example':'Exit staging','','link')}</div>`:'')+
  (s.page==='rehearsal'?`<div class="layout ${anim}">${sidebar(s,run)}${detail(s,run)}</div>`:s.page==='members'?members():report());
  if(cmd&&document.activeElement===document.body&&/^(apply|check|page|prev|next|continue|undo|suggest)$/.test(cmd)){
    const target=main.querySelector('[data-act="'+cmd+'"]'+(key?'[data-key="'+key+'"]':''))||document.querySelector(cmd==='page'?'[aria-current=page]':'.cta button');
@@ -55,7 +55,7 @@ function go(page){
 }
 function switchCase(k,id=null){
  resetSelection();s.k=k;s.who=id;s.allCases=!!id;
- if(s.page!=='rehearsal')go('rehearsal');else render('arrive');
+ if(s.page!=='rehearsal')go('rehearsal');else {render('arrive');if(id)window.scrollTo(0,0)}
 }
 function move(dir){
  const {idx,pool}=getCase(s,run);
@@ -92,6 +92,7 @@ function resultList(){
  });
  const count=filtered.length; if(!count)return `<div class="empty">${ic('search',28)}<h2>No matching members</h2>${btn('clear','Clear filters')}</div>`;
  const size=12;
+ s.start=Math.min(s.start,Math.floor((count-1)/size)*size);
  const lines=filtered.slice(s.start,s.start+size).map(m=>{
    const issues=run.byMember.get(m.id);
    return `<button class="record" data-act="member" data-index="${s.rows.indexOf(m)}"><span class="identity">${avatar(m)}<span>${esc(m.name)}<small>${esc(m.id)}</small></span></span>
@@ -109,17 +110,17 @@ function member(m){
 function report(){
  const sums=Object.values(run.summary),count=field=>sums.reduce((a,b)=>a+b[field],0);
  const issues=run.affected.length;
- return `<div class="box summary"><div class="reviewhead"><div><span class="kicker">${s.evidence?'Imported outcomes':'Simulated outcomes'}</span><h2>${issues?plural(issues,'member')+(issues===1?' needs':' need')+' review':s.evidence?'All imported outcomes match':'Ready to test in staging'}</h2>
- <p>${count('passed')} of ${count('tests')} tests matched · ${count('mismatches')} mismatches · ${count('unknown')} unknown</p></div>
+ return `<div class="box summary"><div class="reviewhead"><div><span class="kicker">${s.evidence?.example?'Simulated example':s.evidence?'Imported outcomes':'Simulated outcomes'}</span><h2>${issues?plural(issues,'member')+(issues===1?' needs':' need')+' review':s.evidence?.example?'All example outcomes match':s.evidence?'All imported outcomes match':'Ready to test in staging'}</h2>
+ <p>${count('passed')} of ${count('tests')} tests matched · ${count('mismatches')} ${count('mismatches')===1?'mismatch':'mismatches'} · ${count('unknown')} unknown</p></div>
  ${btn('staging','Check staging results','table','btn')}</div>
- <div class="scroller"><table><thead><tr><th>Workflow</th><th>${s.evidence?'Evidence':'Proposed rule'}</th><th>Matched</th><th>Mismatch</th><th>Unknown</th><th>Result</th></tr></thead><tbody>${keys.map(k=>{
- const d=run.summary[k];return `<tr><td>${btn('inspect',checks[k].label,checks[k].icon,'link','data-key="'+k+'"')}</td><td>${s.evidence?'Staging CSV':optionName(k,s.policy[k])}</td><td>${d.passed}</td><td>${d.mismatches}</td><td>${d.unknown}</td><td>${!d.total?'N/A':d.issues?'<span class="status bad">Review</span>':tag('match')}</td></tr>`
+ <div class="scroller"><table><thead><tr><th>Workflow</th><th>${s.evidence?.example?'Source':s.evidence?'Evidence':'Proposed rule'}</th><th>Matched</th><th>Mismatch</th><th>Unknown</th><th>Result</th></tr></thead><tbody>${keys.map(k=>{
+ const d=run.summary[k];return `<tr><td>${btn('inspect',checks[k].label,checks[k].icon,'link','data-key="'+k+'"')}</td><td>${s.evidence?.example?'Simulated CSV':s.evidence?'Staging CSV':optionName(k,s.policy[k])}</td><td>${d.passed}</td><td>${d.mismatches}</td><td>${d.unknown}</td><td>${!d.total?'N/A':d.issues?'<span class="status bad">Review</span>':tag('match')}</td></tr>`
  }).join('')}</tbody></table></div>
- <div class="others"><h3>${s.evidence?'Evidence coverage':'Changes this session'}</h3>${s.evidence?`<p>${s.evidence.size} imported values for ${count('tests')} checkpoints. Missing results and unknown payment decisions require review.</p>`:
+ <div class="others"><h3>${s.evidence?.example?'Example coverage':s.evidence?'Evidence coverage':'Changes this session'}</h3>${s.evidence?`<p>${plural(s.evidence.size,'imported value')} for ${count('tests')} checkpoints. Missing results and unknown payment decisions require review.</p>`:
  s.log.length?s.log.map(x=>`<div class="change"><b>${checks[x.k].label}</b><span>${optionName(x.k,x.before)} ${ic('arrow',15)} ${optionName(x.k,x.after)}</span><small>${x.old} to ${x.count} open</small></div>`).join(''):'<p>No rule changes yet. Choose a workflow in Rehearsal to test a different setup.</p>'}
  <div class="manual"><div><h3>Client walkthrough</h3><p>Review ${plural(walkthrough(run).length,'representative case')} covering ${count('tests')} test results. The checklist groups repeated scenarios and puts mismatches first.</p></div>${btn('walk','UAT checklist','download','btn')}</div>
  <h3>Before sign-off</h3>
- <p>${s.evidence?'Confirm the results came from the correct workspace and term. Sample files only demonstrate the comparison.':'Run the same checkpoints in a test workspace. Record observed values in the staging template, then compare them here.'} Check invoice recipients as well as totals. Confirm that any pending retry is settled or cancelled before collecting again.</p>
+ <p>${s.evidence?.example?'These results come from the simulation. Use the blank template with independent observations before sign-off.':s.evidence?'Confirm the results came from the correct workspace and term. Sample files only demonstrate the comparison.':'Run the same checkpoints in a test workspace. Record observed values in the staging template, then compare them here.'} Check invoice recipients as well as totals. Confirm that any pending retry is settled or cancelled before collecting again.</p>
  <p class="minor">CAD, before taxes. Group billing tests who receives an invoice independently from whether a collection is due. No live platform connection. ${s.custom?'Imported member data.':'Fictional association and members.'}</p>
  <div class="linebuttons">${btn('template','Staging template','download')}${btn('tests','All test results','download')}${btn('print','Print report','print')}</div></div></div>`
 }
@@ -132,7 +133,7 @@ function about(){
  </div><div class="modalend">${btn('close','Got it','','btn primary')}</div>`);
 }
 function exporter(){
- openDialog(`${heading('Export report',esc(s.org)+' · '+(s.evidence?'Imported outcomes':'Simulation'))}
+ openDialog(`${heading('Export report',esc(s.org)+' · '+(s.evidence?.example?'Simulated example':s.evidence?'Imported outcomes':'Simulation'))}
  ${[['print','print','Print or save PDF','Summary, current rules and review status'],['walk','list','Client walkthrough · CSV','Representative cases with steps and space for sign-off'],['tests','table','Test results · CSV','Every checkpoint, expected value and outcome'],['template','report','Staging template · CSV','Blank results to fill from your test workspace'],['fixture','layers','Example results · CSV','Try importing the current simulation as a test file'],['roster','users','Member roster · CSV','Download the current source records']].map(([id,icon,label,sub])=>`<button class="download" data-act="${id}">${ic(icon,22)}<span><b>${label}</b><small>${sub}</small></span>${ic('right',17)}</button>`).join('')}
  <p class="minor">Downloads contain member identifiers. Use de-identified records.</p>`)
 }
@@ -161,23 +162,24 @@ async function readFile(file){
   const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
   if(loading!==turn||!modal.open)return;
   importCache=obs?parseObserved(text,run):parseMembers(text);
-  msg.className='ok';msg.textContent=obs?plural(importCache.size,'outcome')+' ready to compare.':plural(importCache.length,'member')+' ready to import.';
+  if(obs&&/^day-five-simulated-example( *\(\d+\))?\.csv$/i.test(file.name))importCache.example=true;
+  msg.className='ok';msg.textContent=importCache.example?'Simulated example ready to compare.':obs?plural(importCache.size,'outcome')+' ready to compare.':plural(importCache.length,'member')+' ready to import.';
   b.disabled=false;
  }catch(err){if(loading===turn){msg.className='red';msg.textContent=err.message}}
 }
 function startImport(){
  if(!importCache)return;
- if(uploadType==='staging'){s.evidence=importCache;recalc();resetSelection();s.k=keys.find(k=>run.summary[k].issues)||'pricing';go('report')}
+ if(uploadType==='staging'){s.evidence=importCache;recalc();resetSelection();s.k=keys.find(k=>run.summary[k].mismatches)||keys.find(k=>run.summary[k].issues)||'pricing';go('report')}
  else{s={...initial(),rows:importCache,custom:true,org:'Imported roster'};recalc();go('rehearsal')}
  modal.close();importCache=null;notify('Import complete');
 }
 function reset(){
  openDialog(`${heading('Reset rehearsal?',s.custom?'Keep your imported roster and reset the rules, or load the original sample data. Staging results and changes will be cleared.':'Restore the original sample rules and clear this session’s changes and staging results.')}
- <div class="modalend">${btn('close','Cancel','','btn ghost')}${s.custom?btn('restore','Load sample'):''}${btn('reset-now','Reset rules','','btn primary')}</div>`);
+ <div class="modalend">${btn('close','Cancel','','btn ghost')}${s.log.length&&!s.evidence?btn('undo','Undo last rule'):''}${s.custom?btn('restore','Load sample'):''}${btn('reset-now','Reset rules','','btn primary')}</div>`);
 }
 function download(action){
- if(action==='walk'){saveFile('day-five-walkthrough.csv',scriptCSV(run,!!s.evidence));return}
- const file={template:'staging-template',fixture:'simulated-example',tests:s.evidence?'staging-results':'simulation-results',sample:'sample',roster:'roster'}[action];
+ if(action==='walk'){saveFile('day-five-walkthrough.csv',scriptCSV(run,!run.simulated));return}
+ const file={template:'staging-template',fixture:'simulated-example',tests:s.evidence?.example?'example-results':s.evidence?'staging-results':'simulation-results',sample:'sample',roster:'roster'}[action];
  const body=action==='sample'?membersCSV(sample()):action==='roster'?membersCSV(s.rows):action==='fixture'?exportTests(evaluate(s.rows,s.policy),'fixture'):exportTests(run,action==='template'?'blank':'report');
  saveFile('day-five-'+file+'.csv',body);
 }
@@ -197,7 +199,7 @@ document.addEventListener('click',e=>{
   render('tick');main.querySelector('.point[aria-pressed="true"]')?.focus({preventScroll:true});break}
  case 'apply':apply();break;
  case 'suggest':s.next=null;render();break;
- case 'undo':undo();break;
+ case 'undo':if(modal.open)modal.close();undo();break;
  case 'continue':{
   const order=keys.slice(keys.indexOf(s.k)+1).concat(keys.slice(0,keys.indexOf(s.k)+1));
   const next=order.find(k=>run.summary[k].issues);

@@ -24,7 +24,7 @@ Agree on the source rules first. Prepare a de-identified roster using **Import d
 
 Use **Export report → Client walkthrough** for a short manual acceptance session. It groups checks by workflow, condition, expected result, actual result and status. Each row gives one representative ID and the number of assertions represented. The sample reduces to 31 cases. A representative example never signs off other members automatically.
 
-For a full comparison, use **Staging template**. Enter independently observed results for the same check, ID and date. Reimport under **Import data → Staging results**. Missing values stay unknown. The example results download is generated locally for testing the import path. It is not independent evidence. Keep the right roster and results paired when switching files.
+For a full comparison, use **Staging template**. Enter independently observed results for the same check, ID and date. Reimport under **Import data → Staging results**. Missing values stay unknown. The example results download is generated locally for testing the import path. Its `simulated` column keeps the example visibly separate from the `actual` column used for staging observations. The tool cannot authenticate the source of a CSV. Keep the right roster and results paired when switching files.
 
 ### Roster
 

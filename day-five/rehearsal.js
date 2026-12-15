@@ -57,18 +57,19 @@ function visual(c,t,s){
    e=[money(t.expected),t.expected==null?'Verify payment':t.expected===16000?'Member rate':'Standard rate'];
    a=[money(t.actual),t.actual==null?'No result':t.actual===16000?'Member rate':t.actual===24000?'Standard rate':'Other price'];
    if(x&&!missing)delta=(x>0?'+':'−')+money(Math.abs(x));
-   const range=r.grace?`The ${r.grace}-day grace period keeps the member rate through ${datestr(day(r.due,r.grace-1),false)}.`:'The plan has no grace period.';
-   desc=r.legacy==='unknown'?'Confirm the legacy payment status to verify pricing after the grace period.':r.legacy==='paid'?'This member paid for the term and keeps the member price.':t.offset<0?'The plan is still active before its renewal date.':range;
-   if(!missing&&x&&t.offset>=0)desc=x>0&&t.expected===16000?
-     `The member rate should last through ${datestr(day(r.due,r.grace-1),false)}. This pass costs ${money(x)} too much.`:
-     x<0&&t.expected===24000?`Member pricing ended on ${datestr(day(r.due,r.grace-1),false)}. This pass costs ${money(-x)} too little.`:desc;
-   if(!missing&&!x&&r.legacy!=='paid'&&r.legacy!=='unknown'&&t.offset>=r.grace)desc=`The grace period is over. Standard pricing applies from ${datestr(day(r.due,r.grace),false)}.`;
-   if(!missing&&!x&&r.legacy==='paid') desc='This member already paid for the term and keeps the member price.';
+   desc=r.legacy==='paid'?'This member paid for the term and keeps the member rate.':
+     t.offset<0?'The plan is still active before its renewal date.':
+     t.offset<r.grace?`The member rate should last through ${datestr(day(r.due,r.grace-1),false)}.`:
+     r.legacy==='unknown'?'Confirm the legacy payment status to verify pricing after the grace period.':
+     `Standard pricing applies from ${datestr(day(r.due,r.grace),false)}.`;
+   if(!missing&&x)desc+=` This pass costs ${money(Math.abs(x))} too ${x>0?'much':'little'}.`;
  }else if(i==='billing'){
    e=groups(c,'expected');a=groups(c,'actual');
    desc=`Only ${esc(r.name)}, the coordinator, should receive the ${money(r.dues)} invoice.`;
    if(total(c,'actual')===r.dues&&c.status==='mismatch')desc='The total balances, but the recipients differ. '+desc;
-   if(total(c,'actual')==null)desc='Some recipient amounts are missing. '+desc;
+   const billed=total(c,'actual');
+   if(billed!=null&&billed!==r.dues)desc=`The invoices total ${money(billed)}. `+desc;
+   if(billed==null)desc='Some recipient amounts are missing. '+desc;
  }else if(i==='renewal'){
    e=[term(t.expected),t.expected==null?'Check legacy':money(r.dues)];a=[term(t.actual),t.actual==null?'No result':money(r.dues)];
    desc=({retry:'The old processor still has a retry pending. Collecting now risks a second payment for the same term.',paid:'The old system shows payment for this term. A second collection would charge the member twice.',unknown:'Payment history is missing. Confirm the status with the old processor before approving this account.',clear:'No payment or retry exists for this term. The new system should collect the dues.'})[r.legacy];
@@ -115,12 +116,13 @@ export function detail(s,run){
  const name=k==='billing'?r.group:r.name;
  const meta=k==='billing'?plural(c.people.length,'seat')+' · '+r.id:r.id+' · '+(r.role==='individual'?'Individual':r.role==='seat'?'Group seat':'Coordinator');
  const opts=check.options.map(([key,label])=>[key,key==='policy'&&new Set(s.rows.map(m=>m.grace)).size===1?`Plan grace (${r.grace} days)`:label]);
- const next=s.next??(pass?s.policy[k]:recommended[k]);
+ const sourceOnly=missing&&!d.mismatches;
+ const next=s.next??(pass||sourceOnly?s.policy[k]:recommended[k]);
  const changed=next!==s.policy[k];
  const cell=(label,data,extra)=>`<div class="metric"><span>${label}</span><div><b>${data[0]}</b>${extra?`<em class="delta">${extra}</em>`:''}</div><small>${data[1]}</small></div>`;
- const label=changed?(next===recommended[k]?'Suggested fix':'Test another rule'):missing&&s.policy[k]===recommended[k]?'Review source data':'Current rule';
+ const label=changed?(next===recommended[k]?'Suggested fix':'Test another rule'):sourceOnly?'Review source data':'Current rule';
  const action=changed?btn('apply','Apply & rerun','play','btn primary')
-  :d.issues&&s.policy[k]!==recommended[k]?btn('suggest','Suggest a fix','sliders','btn primary')
+  :d.mismatches&&s.policy[k]!==recommended[k]?btn('suggest','Suggest a fix','sliders','btn primary')
   :d.issues&&missing?btn('import','Import data','upload')
   :btn('continue',run.affected.length?'Next issue':'View report',run.affected.length?'list':'report','btn primary');
  return `<article class="box detail">
@@ -130,10 +132,10 @@ export function detail(s,run){
    ${art}
    ${k==='pricing'?`<div class="clockline" aria-label="Rehearsal dates">${c.tests.map((v,j)=>`<button data-act="date" data-index="${j}" class="point ${v.status}" aria-pressed="${v===t}" aria-label="${datestr(v.date)} · ${v.status}" title="${datestr(v.date)} · ${v.status}">${datestr(v.date,false)}</button>`).join('')}</div>`:''}
   </div>
-  <div class="compare">${cell('Expected',e)}<span class="vs">${ic('arrow',18)}</span>${cell(s.evidence?'Imported':'Proposed',a,delta)}
+  <div class="compare">${cell('Expected',e)}<span class="vs">${ic('arrow',18)}</span>${cell(s.evidence?.example?'Example':s.evidence?'Imported':'Proposed',a,delta)}
    <div class="reason"><p>${desc}</p>${btn('case-details',k==='pricing'?'View timeline':'View details',k==='pricing'?'clock':'list','link')}</div>
   </div>
-  ${s.evidence?`<div class="controls"><div><strong>Staging results</strong><p>${d.passed} of ${d.tests} tests match. ${d.unknown} unknown.</p></div>${btn('simulate','Back to simulation','reset')}</div>`:`<div class="controls">
+  ${s.evidence?`<div class="controls"><div><strong>${s.evidence.example?'Example results':'Staging results'}</strong><p>${d.passed} of ${d.tests} tests match. ${d.unknown} unknown.</p></div>${btn('simulate','Back to simulation','reset')}</div>`:`<div class="controls">
     <div class="rule"><label for="fix">${pass&&!changed?ic('check',17):ic('sliders',17)} ${label}</label>
     ${select('fix',opts,next,check.field)}</div>
     <div class="cta">${action}</div>
@@ -144,12 +146,12 @@ export function details(c,t,s){
  const m=c.row,k=c.k,price=k==='pricing',bill=k==='billing';
  const tests=c.tests.map((test,i)=>`<tr class="${test===t&&!bill?'focusrow':''}"><td>${price?datestr(test.date,false):bill?esc(c.people[i].name):datestr(test.date,false)}${price?`<small>${test.offset===-1?'Before renewal':test.offset===0?'Renewal day':'Day +'+test.offset}</small>`:bill?`<small>${c.people[i].role}</small>`:''}</td><td>${term(test.expected)}</td><td class="${test.status==='mismatch'?'red':''}">${term(test.actual)}</td><td>${tag(test.status)}</td></tr>`).join('');
  const explanation={
- pricing:`Member tickets are $160 CAD. Standard tickets are $240. A paid term keeps benefits. For an unpaid term, the due date starts day one of grace. The standard rate begins on day +${m.grace}.${m.legacy==='unknown'?' Unconfirmed payments leave prices after grace unknown.':''}`,
+ pricing:m.legacy==='paid'?'The member has paid for this term. The $160 CAD rate applies on every date shown, including after the grace period.':`Member tickets are $160 CAD. Standard tickets are $240. A paid term keeps benefits. For an unpaid term, the due date starts day one of grace. The standard rate begins on day +${m.grace}.${m.legacy==='unknown'?' Unconfirmed payments leave prices after grace unknown.':''}`,
  billing:'This test routes one hypothetical renewal invoice for the group. The renewal check separately decides whether to collect this term.',
  renewal:'A paid term or pending retry blocks collection. Unknown payment history requires manual confirmation, even when collection is on hold.',
  email:'Consent applies only to the sample newsletter. The check does not cover receipts or other transactional messages.'}[k];
- return `${heading(checks[k].label,esc(m.group&&bill?m.group:m.name)+' · '+esc(m.id))}<div class="factlist"><p>Renewal date <b>${datestr(m.due)}</b></p><p>${s.evidence?'Source':'Current rule'} <b>${s.evidence?'Staging CSV':optionName(k,s.policy[k])}</b></p><p>${price?'Plan grace period':bill?'Coordinator':k==='email'?'Consent':'Legacy status'} <b>${price?plural(m.grace,'day'):bill?esc(m.name):k==='email'?m.consent:legacy[m.legacy]}</b></p></div>
- <div class="scroller"><table class="smalltable"><thead><tr><th>${bill?'Recipient':'Date'}</th><th>Expected</th><th>${s.evidence?'Imported':'Proposed'}</th><th>Result</th></tr></thead><tbody>${tests}</tbody></table></div>
+ return `${heading(checks[k].label,esc(m.group&&bill?m.group:m.name)+' · '+esc(m.id))}<div class="factlist"><p>Renewal date <b>${datestr(m.due)}</b></p><p>${s.evidence?'Source':'Current rule'} <b>${s.evidence?.example?'Simulated CSV':s.evidence?'Staging CSV':optionName(k,s.policy[k])}</b></p><p>${price?'Plan grace period':bill?'Coordinator':k==='email'?'Consent':'Legacy status'} <b>${price?plural(m.grace,'day'):bill?esc(m.name):k==='email'?m.consent:legacy[m.legacy]}</b></p></div>
+ <div class="scroller"><table class="smalltable"><thead><tr><th>${bill?'Recipient':'Date'}</th><th>Expected</th><th>${s.evidence?.example?'Example':s.evidence?'Imported':'Proposed'}</th><th>Result</th></tr></thead><tbody>${tests}</tbody></table></div>
  <p class="hint">${explanation}</p><div class="modalend">${btn('close','Done','','btn primary')}</div>`;
 }
 export {tag,term,legacy};

@@ -93,27 +93,29 @@ export function evaluate(rows,policy,observed=null){
   }
   const summary={};
   for(const k of keys){
-    const a=results[k], bad=a.filter(i=>i.status!=='match'),tests=a.flatMap(i=>i.tests);
+    const a=results[k], bad=a.filter(i=>i.status==='mismatch').concat(a.filter(i=>i.status==='unknown')),tests=a.flatMap(i=>i.tests);
     summary[k]={total:a.length,issues:bad.length,bad,unknown:tests.filter(t=>t.status==='unknown').length,
       tests:tests.length,passed:tests.filter(t=>t.status==='match').length,
       mismatches:tests.filter(t=>t.status==='mismatch').length};
   }
-  return {results,summary,byMember,affected:rows.filter(r=>byMember.get(r.id).size>0),membership,
+  return {simulated:!observed||!!observed.example,results,summary,byMember,affected:rows.filter(r=>byMember.get(r.id).size>0),membership,
     pass:keys.filter(k=>summary[k].total&&summary[k].issues===0).length,
     count:keys.filter(k=>summary[k].total>0).length,all:keys.flatMap(k=>results[k])};
 }
 function rawValue(value,k){return value==null?'':k==='pricing'||k==='billing'?(value/100).toFixed(2):value}
 export function exportTests(run,type='report'){
   const report=type==='report';
-  const out=[['check','id','date',...(report?['expected','actual','result']:['actual'])]];
+  const out=[['check','id','date',...(report?['expected',run.simulated?'simulated':'actual','result']:[type==='blank'?'actual':'simulated'])]];
   for(const c of run.all)for(const t of c.tests)out.push([c.k,t.id,t.date,...(report?[rawValue(t.expected,c.k),rawValue(t.actual,c.k),t.status]:[type==='blank'?'':rawValue(t.actual,c.k)])]);
   return toCSV(out);
 }
 export function parseObserved(text,run){
   if(text.length>3000000||new TextEncoder().encode(text).length>3000000)throw Error('Use a CSV smaller than 3 MB.');
   const [h,...rest]=parseCSV(text);
-  if(!h||h.map(x=>x.trim().toLowerCase()).join(',')!=='check,id,date,actual'||h.length!==4)throw Error('Use the four columns in the staging template in order: check, id, date, actual.');
+  const header=h?.map(x=>x.trim().toLowerCase()).join(',');
+  if(h?.length!==4||!['check,id,date,actual','check,id,date,simulated'].includes(header))throw Error('Use the four columns in the staging template in order: check, id, date, actual.');
   const valid=new Set(run.all.flatMap(c=>c.tests.map(t=>t.ref))),seen=new Set(),out=new Map();
+  if(header==='check,id,date,simulated')out.example=true;
   for(const [ix,line] of rest.entries()){
     const [k,id,date,raw]=line.map(x=>x.trim()),ref=[k,id,date].join('|');
     const error=msg=>{throw Error('Row '+(ix+2)+' · '+msg)};
