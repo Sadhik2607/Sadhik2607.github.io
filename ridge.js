@@ -353,10 +353,10 @@ const stories={
  ['A change request records the release version and whether it is headed to testing or production.',
  'Power Automate routes the request for approval. A test approval only applies to that environment.',
  'The workflow links the approved version to its GitHub tag so reviewers can trace a release back to the request.']],
- roadmap:['UVic · Project delivery',['Process','Navigate','Handover'],
- ['I translated capital project process maps into 17 linked stages, from planning to closeout.',
- 'Select a stage to reveal its guidance, forms and templates. Staff can find the right document without searching the whole intranet.',
- 'I built the pages in SharePoint and wrote guides so department editors could maintain the content after my co-op.']],
+ roadmap:['UVic · Facilities Management',['Intranet','CDD','Handover'],
+ ['I designed one SharePoint home for Facilities Management. Each team had its own pages and a common way to find documents and tools.',
+ 'For CDD, I built a 17-stage project roadmap. Opening a stage brought its forms, templates and guidance together.',
+ 'I tested the intranet with staff and wrote guides for local editors, so teams could keep their own pages current.']],
  deploy:['Providence · Delivery',['Build','Deploy','Timing'],
  ['I automated the build in Azure Pipelines and published the Docker image to Azure Container Registry.',
  'The pipeline deployed container images to Azure Kubernetes Service and Azure Container Instances across 12 services.',
@@ -399,10 +399,20 @@ function diagram(key,k){
   +many(5,i=>{let x=84+118*i,c=i===0?green:k===1?orange:muted
    return show(dot(x,94,16,c)+rect(x-26,115,52,34,c,14)+text(x,193,k===1?'$190':i?'$0':'$950',26,c)+text(x,230,i?'Member':'Lead',21,muted),i*150,'pop')})
  }else if(key==='roadmap'){
-  art=many(17,i=>{let x=56+(i<9?i:17-i)*66,y=i<9?54:124,c=i===6&&k?orange:slate
-   return show(rect(x-28,y-25,56,50,c)+text(x,y+7,'A'+(i+1),20,c===orange?'#132535':white,true),i*42,'pop')})
-  if(!k)art+=text(320,217,'Planning   →   Construction   →   Closeout',25,blue)
-  else art+=show(line('M452 81V164H320V182',orange,3)+badge(320,207,525,k===1?'A7    /    Guidance    ·    Forms    ·    Templates':'SharePoint    →    Department editors',white),800)
+  if(k===0){
+   art=badge(320,38,340,'Facilities Management',white)
+    +show(line('M320 64V90M111 110V90H529V110M320 90V110',blue,2),150,'draw')
+    +many(6,i=>show(badge(111+209*(i%3),137+Math.floor(i/3)*68,196,['Finance','Maintenance','Grounds','Custodial','Health &amp; Safety','CDD'][i],i===5?orange:blue),240+i*110,'pop'))
+  }else if(k===1){
+   art=many(17,i=>{let x=56+(i<9?i:17-i)*66,y=i<9?54:124,c=i===6?orange:slate
+    return show(rect(x-28,y-25,56,50,c)+text(x,y+7,'A'+(i+1),20,c===orange?'#132535':white,true),i*42,'pop')})
+   art+=show(line('M452 81V164H320V182',orange,3)+badge(320,207,525,'A7    /    Guidance    ·    Forms    ·    Templates',white),800)
+  }else{
+   art=show(badge(118,112,198,'Staff testing',blue))+bridge(222,253,112,350)
+    +show(badge(330,112,138,'Guides',white),610)+bridge(405,438,112,920)
+    +show(badge(536,112,180,'Team editors',green),1190)
+    +show(text(320,200,'50+ daily users',30,green),1440)
+  }
  }else if(key==='town'){
   art=many(15,i=>{let x=43+i%5*49,y=48+Math.floor(i/5)*62
    return show(rect(x,y,43,55,i===7?orange:i%4===0?'#51788c':'#36546a',3),i*45,'pop')})

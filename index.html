@@ -16,12 +16,21 @@
 <link rel="preload" href="inter-bold.woff" as="font" type="font/woff" crossorigin>
 <meta property="og:image" content="https://sadhik.dev/summit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="ridge.css?v=4"><script src="ridge.js?v=4" defer></script><style>
+<link rel="stylesheet" href="ridge.css?v=4"><script src="ridge.js?v=5" defer></script><style>
 #experience summary strong{grid-column:1/-1;grid-row:4;margin-top:8px;max-width:55ch;font-size:clamp(18px,1.5vw,26px);font-weight:500;letter-spacing:-.032em;line-height:1.36}
 #experience p strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.035em}
 #experience .under{margin:0 0 28px;text-align:left;font-size:16px}
 #experience details[open] summary{padding-bottom:18px}
 @media(prefers-reduced-motion:no-preference){#experience details[open] p{animation:role-in .32s ease-out}@keyframes role-in{from{opacity:0;transform:translateY(5px)}}}
+#more-work{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 36px;border-top:1px solid var(--rule);margin-top:clamp(36px,4.6vw,80px);padding-top:clamp(22px,2.3vw,38px)}
+#more-work h3{font-size:clamp(25px,2.3vw,40px);letter-spacing:-.055em;display:flex;align-items:center;gap:12px}
+#more-work nav{position:static;display:flex;align-items:center;gap:12px 32px;flex-wrap:wrap;background:none;visibility:visible;opacity:1;transform:none;padding:0}
+#more-work a{font-size:clamp(16px,1.3vw,22px);padding-block:10px}
+#more-work a:first-child{border-bottom:1px solid currentColor}
+#more-work a:hover{color:#a6360e}
+#about .lead{max-width:24ch;text-wrap:balance}
+#about p:not(.lead){max-width:55ch;text-wrap:pretty}
+@media(max-width:560px){#more-work{gap:12px}#more-work nav{gap:2px 20px}#more-work a{font-size:16px}}
 </style></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -57,20 +66,28 @@
 <button class="project" aria-haspopup="dialog" data-id="boards"><span class="cover"><span aria-hidden="true" class="art a2"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>GitHub project automation</strong><small>Developer tools</small></span><span class="by">BC Pension · One board across 115+ repositories</span></button>
 <button class="project" aria-haspopup="dialog" data-id="sentry"><span class="cover"><span aria-hidden="true" class="art sentryArt"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>K8sSentry</strong><small>Kubernetes</small></span><span class="by">Comparing Git with a running cluster</span></button>
 <button class="project" aria-haspopup="dialog" data-id="town"><span class="cover"><span aria-hidden="true" class="art a3"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Ask Victoria 2050</strong><small>Civic data</small></span><span class="by">Planning rules for 15 properties</span></button></div>
+<div id="more-work">
+<h3><svg aria-hidden="true"><use href="#github"/></svg>More projects</h3>
+<nav aria-label="More projects on GitHub">
+<a href="https://github.com/Sadhik2607?tab=repositories">View all projects <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="https://github.com/Sadhik2607/daily-builds">Daily builds <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="https://github.com/Sadhik2607">Follow me on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</nav></div>
 </section>
-<section id="about" class="split"><h2>About me</h2><div><p class="lead">I’m Sadhik, a cloud and security engineer in Victoria, British Columbia.</p>
-<p>I like the moment a dashboard stops making sense. A build passes, but the image is missing. A GPU gets faster, but the bill goes up. That’s usually where my best work starts.</p>
-<p>At Absolute Security, I work on Azure infrastructure, Kubernetes and automation. On my own time I build tools for questions I can’t leave alone, including what the city might let someone build on my street.</p>
+<section id="about" class="split"><h2>About me</h2><div>
+<p class="lead">I started out testing software. Today I build and secure the infrastructure it runs on.</p>
+<p>I’m Sadhik, a cloud and security engineer in Victoria, BC. My work has grown from automating browser tests at Amazon to building release tools at BC Pension. Today I work at Absolute Security, where I help engineering teams deploy changes safely.</p>
+<p>Managing cloud costs at work got me curious about the price of speed. In a side project, I tested four ways to run the FLUX.2 image model on one GPU. The faster setup took longer to start, so I estimated how many images it would take to break even.</p>
 <p class="grad">BSc in Computer Science, University of Victoria · 2026</p>
 <a class="under" href="mailto:sadhik021@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Request résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
 <section id="experience" class="split"><h2>Experience</h2><div>
 <details open>
-<summary><b>Absolute Security</b><span>Cloud &amp; Security Engineer</span><time>Sep 2026 – Present</time><strong>I fixed a pipeline that reported success even when it failed to publish a VM image.</strong></summary>
+<summary><b>Absolute Security</b><span>Cloud &amp; Security Engineer</span><time>Sep 2026 – Present</time><strong>I’m responsible for keeping our development and QA environments secure, reliable and cost-effective across Azure and AWS.</strong></summary>
+<p><strong>Cloud operations and security</strong> I manage the lifecycle of Azure resources, investigate deployment failures and review who has access. I also plan Kubernetes upgrades with application teams, checking network routes and spare capacity before we move workloads.</p>
+<p><strong>Planning the Azure migration</strong> I’m mapping service dependencies and ownership across two Azure tenants. The goal is to move workloads in stages, with consistent naming, access rules and security settings in the destination tenant.</p>
+<p><strong>Cloud cost management</strong> I track spending by team and service and flag resources that may be oversized or idle. My goal is to reduce recurring QA costs while preserving capacity for test runs. I check traffic and dependencies with service owners before recommending retirement.</p>
 <div data-story="cost"></div>
-<p><strong>Image delivery</strong> An Azure CLI command could fail while PowerShell kept running. I upgraded two Azure Automation workers to PowerShell 7.4, made the job stop on CLI errors and rejected empty image versions. I verified that the next image replicated to five regions.</p>
-<p><strong>Infrastructure security</strong> I added host encryption to our Windows VM templates in Bicep, registered the Azure feature across 15 subscriptions and provisioned a test VM to verify the change.</p>
-<p><strong>Kubernetes upgrades</strong> I checked routing, load balancers and spare capacity before AKS upgrades. On one cluster, I replaced a Spot node pool that was no longer supported.</p>
-<p><strong>Migration planning</strong> I’m mapping dependencies across two Azure tenants to decide what should move. For resources that look idle, I compare bills with request logs and confirm usage with the team before recommending retirement.</p>
+<p><strong>Security built into deployment</strong> I added host encryption to the Bicep templates that create Windows VMs, registered the feature across 15 subscriptions and verified it by provisioning a test VM.</p>
 <button class="under" data-id="azure" aria-haspopup="dialog">Read the VM image case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
@@ -82,20 +99,20 @@
 <button class="under" data-id="boards" aria-haspopup="dialog">Read the GitHub automation case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
-<summary><b>University of Victoria</b><span>Intranet Developer Intern · Co-op</span><time>May – Aug 2025</time><strong>I turned a 17-stage capital project process into an interactive SharePoint roadmap for Facilities Management.</strong></summary>
+<summary><b>University of Victoria</b><span>Intranet Developer Intern · Co-op</span><time>May – Aug 2025</time><strong>As the sole developer, I designed and built the SharePoint intranet for UVic’s entire Facilities Management division. More than 50 staff used it daily.</strong></summary>
+<p><strong>One intranet for the division</strong> I planned the site structure and built department pages for Finance, Maintenance, Grounds, Custodial Services, Health &amp; Safety and other teams. I organized document libraries, calendars and dashboards around the tasks each team needed to do.</p>
 <div data-story="roadmap"></div>
-<p><strong>Project delivery</strong> I was the sole developer of the Facilities Management intranet. I turned process maps into a roadmap from planning through construction and closeout. Staff could expand any of the 17 stages, open its guidance and go straight to the forms and templates they needed.</p>
-<p><strong>Department sites</strong> I built role-based navigation, document libraries, dashboards and calendars for teams including Finance, Maintenance and Health &amp; Safety. More than 50 staff used the intranet daily.</p>
-<p><strong>Handover</strong> I ran user testing with staff and wrote guides for department editors so they could update their own pages after launch.</p>
+<p><strong>Capital project roadmap</strong> One of the largest pieces was the CDD project delivery roadmap. I turned process maps into 17 linked stages, from planning through construction and closeout. Staff could open a stage and find the guidance, forms and templates for that part of the project.</p>
+<p><strong>Launch and handover</strong> I tested the sites with staff and wrote guides so each department could maintain its own pages after launch.</p>
 </details>
 <details>
-<summary><b>Providence</b><span>Software Developer Intern</span><time>2024 – 2025</time><strong>I cut release time from 45 minutes to under 10 across 12 services.</strong></summary>
+<summary><b>Providence</b><span>Software Developer · Co-op</span><time>2024 – 2025</time><strong>I cut release time from 45 minutes to under 10 across 12 services.</strong></summary>
 <div data-story="deploy"></div>
 <p><strong>Deployment automation</strong> I built Azure Pipelines workflows to publish Docker images to Azure Container Registry and deploy them to AKS and Azure Container Instances. I used Terraform to provision development, staging and production environments.</p>
 <p><strong>Production support</strong> I configured more than 15 alerts for CPU, memory and error rates. When API performance dropped, I used Application Insights and Log Analytics to trace the slowdown and PowerShell and Azure CLI to apply fixes.</p>
 </details>
 <details>
-<summary><b>Amazon</b><span>Software Engineer in Test Intern</span><time>May – Aug 2019</time><strong>I automated browser tests with Java and Selenium so QA could rerun user flows without repeating every click by hand.</strong></summary>
+<summary><b>Amazon</b><span>Software Engineer in Test · Co-op</span><time>May – Aug 2019</time><strong>I automated browser tests with Java and Selenium so QA could rerun user flows without repeating every click by hand.</strong></summary>
 <div data-story="test"></div>
 <p><strong>Defect investigation</strong> I maintained functional, UI and regression tests. When a test failed, I narrowed the failure down to a sequence of browser actions a developer could repeat. After a fix, I reran the same steps and checked the result against the expected behaviour.</p>
 </details>
