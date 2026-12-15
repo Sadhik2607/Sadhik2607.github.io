@@ -388,27 +388,7 @@ const stories={
  sentry:['K8sSentry · Demo snapshot',['Git','Cluster','Readiness'],
  ['The manifest in Git asks Kubernetes to run three copies of the payments worker.',
  'The deployment requests two copies. Comparing the cluster with Git reveals a missing replica.',
- 'Only one of the two is available. The report also flags a restarting worker, so the next check is its previous logs.']],
- cost:['Absolute · Cost review (illustration)',['Spend','Traffic','Decision'],
- ['A resource keeps appearing on the bill. Low activity makes it worth checking, but the bill alone cannot show who needs it.',
- 'I traced the connected service and checked its request logs. A resource that looked idle was still serving traffic.',
- 'I kept the active service off the retirement list. For an idle candidate, I confirm ownership and dependencies before recommending removal.']],
- release:['BC Pension · Release approval',['Request','Review','Release'],
- ['A change request records the release version and whether it is headed to testing or production.',
- 'Power Automate routes the request for approval. A test approval only applies to that environment.',
- 'The workflow links the approved version to its GitHub tag so reviewers can trace a release back to the request.']],
- roadmap:['UVic · Facilities Management',['Intranet','CDD','Handover'],
- ['I designed one SharePoint home for Facilities Management. Each team had its own pages and a common way to find documents and tools.',
- 'For CDD, I built a 17-stage project roadmap. Opening a stage brought its forms, templates and guidance together.',
- 'I tested the intranet with staff and wrote guides for local editors, so teams could keep their own pages current.']],
- deploy:['Providence · Delivery',['Build','Deploy','Timing'],
- ['I automated the build in Azure Pipelines and published the Docker image to Azure Container Registry.',
- 'The pipeline deployed container images to Azure Kubernetes Service and Azure Container Instances across 12 services.',
- 'Release time dropped from 45 minutes to under 10. The short bar marks the 10-minute upper bound.']],
- test:['Amazon · Example test flow',['Automate','Reproduce','Verify'],
- ['I used Java and Selenium to replay user actions in a browser. In this example, a user saves a change.',
- 'The confirmation is missing. I isolated the sequence of steps so the developer could reproduce the failure.',
- 'After a fix, I reran the same flow and checked the expected result. The automated test can catch a repeat regression.']]
+ 'Only one of the two is available. The report also flags a restarting worker, so the next check is its previous logs.']]
 }
 const orange='#ff8756',white='#f3f7f9',blue='#9ac6ee',muted='#a5bdce',green='#78ddc2',slate='#213949'
 function diagram(key,k){
@@ -432,8 +412,12 @@ function diagram(key,k){
    art=many(2,i=>{let y=74+i*109,c=i?orange:blue
     return rect(39,y-22,i?66:44,44,c,4)+bridge(125,211,y,120,c)+show(badge(315,y,175,i?'Eager':'Compiled',c),400)+bridge(420,484,y,690,c)+show(check(530,y),1000)})
   }else art=text(320,40,'P95 latency',25,muted)+bar(111,'Eager',1,'7.07 s',blue)+bar(191,'Selective',4.53/7.07,'4.53 s',green)
- }else if(key==='deploy'&&k===2){
-  art=text(320,40,'Release time',25,muted)+bar(111,'Before',1,'45 min',blue)+bar(191,'After',10/45,'&lt;10 min',green)
+ }else if(key==='providence'&&k===0){
+  art=show(badge(108,40,168,'Docker',blue))+bridge(200,228,40,360)
+   +show(badge(320,40,166,'Registry'),700)+bridge(412,442,40,1090)
+   +show(badge(532,40,165,'AKS + ACI',green),1410)
+   +show(bar(132,'Before',1,'45 min',blue),1660)
+   +show(bar(205,'After',10/45,'&lt;10 min',green),2120)
  }else if(key==='sentry'){
   art=text(320,38,['3 requested in Git','2 configured in Kubernetes','1 available to serve'][k],28)
   +many(3,i=>{let x=145+i*175,missing=k>0&&i===2,failed=k===2&&i===1
@@ -442,15 +426,19 @@ function diagram(key,k){
   art=text(320,40,k===1?'5 × $190 = $950':'1 × $950',31)
   +many(5,i=>{let x=84+118*i,c=i===0?green:k===1?orange:muted
    return show(dot(x,94,16,c)+rect(x-26,115,52,34,c,14)+text(x,193,k===1?'$190':i?'$0':'$950',26,c)+text(x,230,i?'Member':'Lead',21,muted),i*150,'pop')})
- }else if(key==='roadmap'){
+ }else if(key==='uvic'){
   if(k===0){
    art=badge(320,38,340,'Facilities Management',white)
     +show(line('M320 64V90M111 110V90H529V110M320 90V110',blue,2),150,'draw')
     +many(6,i=>show(badge(111+209*(i%3),137+Math.floor(i/3)*68,196,['Finance','Maintenance','Grounds','Custodial','Health &amp; Safety','CDD'][i],i===5?orange:blue),240+i*110,'pop'))
-  }else if(k===1){
+  }else if(k===2){
    art=many(17,i=>{let x=56+(i<9?i:17-i)*66,y=i<9?54:124,c=i===6?orange:slate
     return show(rect(x-28,y-25,56,50,c)+text(x,y+7,'A'+(i+1),20,c===orange?'#132535':white,true),i*42,'pop')})
-   art+=show(line('M452 81V164H320V182',orange,3)+badge(320,207,525,'A7    /    Guidance    ·    Forms    ·    Templates',white),800)
+   art+=show(line('M452 80V89H485V166H320V180',orange,3)+badge(320,207,525,'A7    /    Guidance    ·    Forms    ·    Templates',white),800)
+  }else if(k===1){
+   art=rect(42,15,556,230,slate,16)+text(166,60,'Departments',24)
+   +many(3,i=>show(rect(60,78+i*52,202,44,i===1?blue:'#112635')+text(161,108+i*52,['Finance','Maintenance','Grounds'][i],22,i===1?'#0c2032':white),200*i))
+   +bridge(267,328,152,840)+many(3,i=>show(badge(458,72+i*57,230,['Documents','Calendar','Dashboard'][i],i===1?green:white),1180+240*i))
   }else{
    art=show(badge(118,112,198,'Staff testing',blue))+bridge(222,253,112,350)
     +show(badge(330,112,138,'Guides',white),610)+bridge(405,438,112,920)
@@ -468,96 +456,202 @@ function diagram(key,k){
   if(k===1)art+=show(text(491,123,'Webhook',27)+text(491,161,'GraphQL',25,blue),830)
   if(!k)art+=text(466,121,'115+ repos',32)+text(466,161,'Separate issues',22,muted)
   if(k===2)art+=bridge(353,412,131,800)+show(rect(430,30,162,154)+many(6,i=>rect(445+80*(i%2),45+Math.floor(i/2)*44,52,30,i%3?blue:orange,4))+text(510,225,'500+ linked',24),1110)
- }else if(key==='test'){
+ }else if(key==='amazon'&&k===1){
+  art=many(3,i=>show(badge(109+i*210,45,159,['Edit','Save','Confirm'][i],i===2?orange:blue),i*370)
+   +(i<2?bridge(194+i*210,232+i*210,45,210+370*i):''))
+   +show(text(139,132,'Expected',23,muted)+check(288,124)+text(445,132,'Saved message',24,green),1170)
+   +show(text(139,206,'Actual',23,muted)+cross(288,198)+text(445,206,'No message',24,orange),1990)
+ }else if(key==='amazon'&&k===2){
+  art=text(320,37,'Same steps, after the fix',24,muted)
+   +many(3,i=>show(dot(135+i*185,122,42,slate)+text(135+i*185,206,['Edit field','Save','Confirm'][i],23),i*170)
+    +show(check(135+i*185,122),i*680+490,'pop')
+    +(i<2?bridge(185+i*185,267+i*185,122,720+i*680,green):''))
+ }else if(key==='amazon'){
   art=rect(94,12,452,231,slate,13)+many(3,i=>dot(118+18*i,34,5,muted))+line('M95 54H545','#587386')
   +rect(130,80,380,43,'#0f2332')+show(rect(147,97,204,9,blue,4),60,'bar')
   +show(rect(130,152,124,58,blue)+text(192,189,'Save',25,'#0a2030'),210)
   +show(line('M200 184l9 32 6 -10 12 2Z',white,3),490,'pop')
-  if(k)art+=show((k===1?cross(304,181):check(304,181))+text(419,189,k===1?'No message':'Saved',23,k===1?orange:green),900)
- }else if(key==='cost'){
-  art=text(320,37,['Recurring spend','Request activity','Keep in service'][k],28)
-  +many(22,i=>{let h=k?[13,12,36,18,60,98,46,37,12,8,29,65,45,22,46,75,44,11,56,92,42,20][i]:68
-    return show(rect(63+i*24,171-h,16,h,k===2?green:k?blue:orange,3),i*40,'rise')})
-  +text(320,225,['Billing history','Connected service still active','Owner review before retirement'][k],23,muted)
+  art+=show(text(408,188,'Check result',23,blue),1400)
+
+ }else if(key==='absolute'){
+  if(k===0){
+   art=many(2,i=>{
+    const y=64+i*128
+    return show(badge(108,y,156,i?'AWS':'Azure',blue),i*260)+show(line('M188 '+y+' C245 '+y+' 235 128 290 128',blue,3),400+i*190,'draw')
+   })+show(cube(320,128,blue),950,'pop')+text(320,220,'Workload',22,muted)
+   +many(3,i=>{const y=55+73*i
+    return show(line('M362 128 Q395 '+y+' 430 '+y,green,2),1150+i*390,'draw')+show(badge(517,y,160,['Routes','Access','Logs'][i],green),1580+i*390)})
+  }else if(k===1){
+   art=text(320,34,'Map shared dependencies',25,white)
+   +many(2,i=>{let x=34+i*360
+    return rect(x,58,212,146,slate,14)+text(x+106,237,i?'Destination':'Source',23)
+     +many(3,n=>show(rect(x+22+n*58,88,46,67,i?'#365266':blue,6)+dot(x+45+n*58,169,6,i?muted:green),i*1720+n*235,'pop'))})
+   +show(line('M255 130H385m-14 -12 14 12 -14 12',orange,3),1040,'draw')
+   +show(text(320,104,'In stages',23,orange),1340)
+  }else if(k===2){
+   const activity=[4,8,4,10,25,32,20,5,8,16,54,20,11,5,6,13,25,53,29,15,10,4]
+   art=text(111,75,'Spend',25,muted)+text(111,164,'Requests',25,muted)
+    +many(22,i=>show(rect(205+i*17,50,11,29,blue,2),i*35,'bar'))
+    +many(22,i=>show(rect(205+i*17,176-activity[i],11,activity[i],orange,2),840+i*46,'pop'))
+    +show(text(320,230,'Traffic found · Keep running',25,green),2050)
+  }else if(k===3){
+   art=show(badge(107,121,160,'Bicep',blue))+text(107,202,'Encrypt',22,muted)+bridge(195,244,121,420)
+    +many(15,i=>show(rect(253+i%5*30,77+Math.floor(i/5)*32,23,24,green,5),680+i*85,'pop'))
+    +text(324,202,'15 subscriptions',22,muted)+bridge(409,478,121,2010)
+    +show(cube(533,121,blue)+check(568,145),2450,'pop')+text(533,202,'Test VM',22,muted)
+  }else{
+   art=many(2,i=>{let x=137+i*366
+    return rect(x-103,41,206,144,slate,15)+text(x,224,i?'New pool':'Old pool',24)+many(3,n=>show(cube(x+(n-1)*55,112+(n%2)*15,i?green:blue),i*1910+n*170,'pop'))})
+    +show(text(320,66,'Capacity',22,muted),630)+bridge(254,386,113,1250,orange)+show(text(320,168,'Routes',22,muted),940)
+  }
+ }else if(key==='pension'){
+  if(k===0){
+   art=many(3,i=>show(badge(110,52+i*76,158,'Repo '+['A','B','C'][i]),i*120)
+    +show(line('M190 '+(52+i*76)+'C250 '+(52+i*76)+' 247 128 298 128',blue,3),490+i*290,'draw'))
+    +show(dot(320,128,24,orange)+text(320,66,'Webhook',22)+text(320,195,'GraphQL',22),1380)
+    +bridge(354,414,128,1570)+show(rect(430,29,171,151),1810)
+    +many(6,i=>show(rect(447+i%2*76,43+Math.floor(i/2)*44,61,31,i%3?blue:orange),1950+i*145,'pop'))
+    +show(text(513,221,'500+ linked',24,green),2790)
+  }else if(k===1){
+   art=badge(115,128,182,'Request')+text(115,198,'Version tag',22,muted)
+    +many(2,i=>{let y=67+i*122
+     return show(line('M208 128Q246 '+y+' 303 '+y,blue,3),i*720,'draw')+show(badge(389,y,166,i?'Production':'Test',white),i*720+400)
+     +show(text(546,y+8,i?'Pending':'Approved',22,i?orange:green),i*720+990)})
+  }else if(k===2){
+   art=text(155,37,'Text keys',25)+text(480,37,'Numeric IDs',25)
+    +many(2,i=>show(badge(155,88+68*i,185,i?'ab7':'AB7',orange),i*250)
+     +bridge(258,375,88+68*i,810+i*360)+show(badge(480,88+68*i,177,i?'102':'101',green),1320+i*360))
+    +show(text(320,232,'4 tables · 3 stored procedures',24,blue),2200)
+  }else{
+   art=badge(116,63,186,'Issues')+badge(116,191,186,'Pull requests')
+    +show(line('M212 63Q257 63 257 128M212 191Q257 191 257 128H310',blue,3),290,'draw')
+    +show(dot(308,128,36,blue)+text(308,136,'SQL',22,'#10202a'),910,'pop')+bridge(348,384,128,1180)
+    +many(3,i=>show(badge(500,59+69*i,211,['Deploy frequency','Cycle time','Recovery time'][i],green),1650+350*i))
+  }
+ }else if(key==='providence'){
+  if(k===1){
+   art=show(badge(111,129,170,'Terraform',blue))+bridge(205,251,129,460)
+    +show(badge(319,129,126,'Plan'),810)+many(3,i=>{let y=53+i*76
+     return show(line('M386 129Q417 '+y+' 458 '+y,blue,2),1120+i*330,'draw')
+     +show(badge(538,y,151,['Dev','Staging','Production'][i],green),1480+i*330)})
+  }else{
+   art=text(166,44,'API response time',23,muted)
+    +line('M40 187H599','#527183')+show(line('M40 166L82 160 120 167 151 147 185 160 211 149 244 155 285 54 322 92 351 74 398 120',orange,4),50,'draw')
+    +show(dot(285,54,10,orange)+text(360,43,'Alert',23,orange),610)
+    +show(line('M398 120L430 152 463 165 512 151 559 164 600 161',green,4),1860,'draw')
+    +many(3,i=>show(text(111+208*i,231,['Detect','Trace logs','Apply fix'][i],24,[orange,white,green][i]),520+740*i))
+  }
  }else if(key==='azure'&&k===2){
   art=text(320,42,'Image replication',27)+many(5,i=>show(cube(94+i*113,124,blue)+check(94+i*113,203),i*185,'pop'))
  }else{
-  const path=({azure:[['CLI error','Job passed','No image'],['CLI error','Exit check','Stop run']],
-  release:[['Version','Request','Target'],['Test','Approved','Test only'],['Production','Approval','Git tag']],
-  deploy:[['Build','Docker','Registry'],['Registry','Deploy','AKS + ACI']]})[key][k]
+  const path=[['CLI error','Job passed','No image'],['CLI error','Exit check','Stop run']][k]
   art=many(3,i=>show(badge(106+i*214,129,172,path[i],i===2?(key==='azure'?orange:green):white),i*510)+(i<2?bridge(197+i*214,229+i*214,129,210+i*510):''))
   if(key==='azure')art+=show(k?check(533,207):cross(533,207),1320)
-  if(key==='deploy'&&k===1)art+=many(12,i=>show(rect(141+i*31,198,20,20,blue,4),1150+i*35,'pop'))
+
  }
  return '<svg aria-hidden="true" class="scene" viewBox="0 0 640 260">'+art+'</svg>'
 }
 // Each figure runs once in view. A step can also be inspected without animation.
 function makeStory(root){
- const key=root.dataset.story,[name,labels,captions]=stories[key]
- const dialog=root.closest('dialog')
+ const key=root.dataset.story,dialog=root.closest('dialog'),role=root.closest('details')
+ const copy=root.querySelector('.role-copy')
+ const items=copy?[...copy.querySelectorAll('p')]:[]
+ const [name,labels,captions]=role?[role.querySelector('summary b').textContent,items.map(p=>p.dataset.topic)]:stories[key]
+ const pad=n=>String(n).padStart(2,'0')
  root.setAttribute('role','group')
- root.setAttribute('aria-label',name)
- root.innerHTML='<div class="storytop"><span>'+name+'</span><button type="button"></button></div><div class="drawing"></div><div class="keys">'+labels.map(t=>'<button type="button"><i></i>'+t+'</button>').join('')+'</div><div class="explain"></div>'
- const control=root.querySelector('.storytop button'),pages=[...root.querySelectorAll('.keys button')],explain=root.querySelector('.explain'),drawing=root.querySelector('.drawing')
- let step=0,active=false,visible=false,held=false,complete=false,tracks=[],meter
+ root.setAttribute('aria-label',name+' walkthrough')
+ const buttons=labels.map(t=>'<button type="button"><i></i>'+t+'</button>').join('')
+ root.insertAdjacentHTML('afterbegin','<div class="storytop"><span></span><button type="button"></button></div><div class="drawing"></div><div class="keys">'+buttons+'</div>'+(role?'':'<div class="explain"></div>'))
+ const control=root.querySelector('.storytop button'),heading=root.querySelector('.storytop span'),pages=[...root.querySelectorAll('.keys button')],explain=root.querySelector('.explain'),drawing=root.querySelector('.drawing')
+ let step=0,visible=false,held=false,complete=false,reading=false,tracks=[],meter,more
+ const reduced=()=>still||!root.animate
+ const available=()=>visible&&!document.hidden&&(!role||role.open)&&(!dialog? !$('dialog[open]'):dialog.open)
+ if(role){
+  copy.classList.add('stack')
+  more=document.createElement('button')
+  more.type='button';more.className='read-role';more.textContent='Read all topics'
+  more.setAttribute('aria-expanded','false')
+  root.append(more)
+  more.onclick=()=>{
+   reading=!reading
+   more.setAttribute('aria-expanded',reading)
+   more.textContent=reading?'Back to walkthrough':'Read all topics'
+   root.classList.toggle('reading',reading)
+   copy.classList.toggle('stack',!reading)
+   sync()
+   if(!reading&&root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'instant'})
+  }
+ }
  function mount(n){
   step=n
+  if(meter)meter.onfinish=null
   tracks.forEach(a=>a.cancel())
-  tracks=[]
+  tracks=[];meter=null
   drawing.innerHTML=diagram(key,n)
-  explain.textContent=captions[n]
+  if(role){
+   heading.textContent=pad(n+1)+' / '+pad(labels.length)+(items[n].dataset.status?' · '+items[n].dataset.status:'')
+   items.forEach((p,i)=>p.classList.toggle('current',i===n))
+  }else{
+   heading.textContent=name
+   explain.textContent=captions[n]
+  }
   pages.forEach((b,j)=>{
-    b.setAttribute('aria-pressed',j===n)
-    b.firstChild.style.transform='scaleX('+(j<n?1:0)+')'
+   b.setAttribute('aria-pressed',String(j===n))
+   b.firstChild.style.transform='scaleX('+(j<n?1:0)+')'
   })
-  if(still||!root.animate){
+  if(reduced()){
    pages[n].firstChild.style.transform='scaleX(1)'
-   meter=null
    return
   }
-  meter=pages[n].firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:6500,fill:'both'})
+  const duration=role?Math.max(9500,items[n].textContent.split(/\s+/).length*300):6500
+  meter=pages[n].firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'both'})
   tracks.push(meter)
+  if(role){
+   tracks.push(drawing.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:340,fill:'both'}))
+   tracks.push(items[n].animate([{opacity:.25},{opacity:1}],{duration:330,fill:'both'}))
+  }
   drawing.querySelectorAll('[data-fx]').forEach(g=>{
+   const fx=g.dataset.fx,delay=Number(g.dataset.wait)
    g.style.transformBox='fill-box'
-   g.style.transformOrigin=g.dataset.fx==='bar'?'left':'center'
-   let frames=[{opacity:0,transform:({pop:'scale(.65)',bar:'scaleX(.01)',rise:'translateY(14px)'})[g.dataset.fx]||'none'},{opacity:1,transform:'none'}]
-   if(g.dataset.fx==='draw'){
-    let p=g.querySelector('path'),l=1;p.setAttribute('pathLength','1')
-    p.style.strokeDasharray=l
-    g=p;frames=[{strokeDashoffset:l},{strokeDashoffset:0}]
+   g.style.transformOrigin=fx==='bar'?'left':'center'
+   let frames=[{opacity:0,transform:({pop:'scale(.65)',bar:'scaleX(.01)',rise:'translateY(14px)'})[fx]||'none'},{opacity:1,transform:'none'}]
+   if(fx==='draw'){
+    const p=g.querySelector('path')
+    p.setAttribute('pathLength','1');p.style.strokeDasharray=1
+    g=p;frames=[{strokeDashoffset:1},{strokeDashoffset:0}]
    }
-   tracks.push(g.animate(frames,{duration:g.dataset.fx==='bar'?1050:590,delay:+g.dataset.wait||0,easing:'cubic-bezier(.18,.8,.18,1)',fill:'both'}))
+   tracks.push(g.animate(frames,{duration:fx==='bar'?1050:590,delay:role?delay*1.4:delay,easing:'cubic-bezier(.18,.8,.18,1)',fill:'both'}))
   })
   tracks.forEach(a=>a.pause())
   meter.onfinish=()=>{
-   if(!active)return
-   if(step===2){complete=true;sync()}
-   else {mount(step+1);sync()}
+   if(step===labels.length-1){complete=true;sync()}
+   else if(available()&&!held&&!reading&&!reduced())go(step+1)
   }
  }
  function sync(){
-  const canSee=visible&&!document.hidden&&(dialog?dialog.open:!$('dialog[open]'))
-  active=canSee&&!still&&!held&&!complete
-  control.hidden=still||!meter
+  const active=available()&&!reduced()&&!held&&!complete&&!reading
+  control.hidden=reduced()||reading
   control.dataset.action=complete?'restart':held?'resume':'pause'
   control.textContent=complete?'Replay':held?'Resume':'Pause'
+  if(active&&meter?.playState==='finished'&&step<labels.length-1){go(step+1);return}
   tracks.forEach(a=>{if(a.playState!=='finished')active?a.play():a.pause()})
  }
  function go(n){
-   held=false;complete=false
-   mount(n);sync()
+  held=false;complete=false
+  mount(n);sync()
  }
  pages.forEach((b,n)=>b.onclick=()=>go(n))
  control.onclick=()=>{if(complete)go(0);else{held=!held;sync()}}
  mount(0);sync()
  const io=new IntersectionObserver(entries=>{
-  visible=entries.at(-1).intersectionRatio>=.28
+  visible=entries[entries.length-1].isIntersecting
   sync()
- },{threshold:0.28})
- io.observe(root)
+ },{threshold:0})
+ io.observe(drawing)
  document.addEventListener('visibilitychange',sync)
+ if(role)role.addEventListener('toggle',sync)
  new MutationObserver(()=>{if(dialog?.open)go(0);else sync()}).observe(dialog||document.body,{attributes:true,subtree:!dialog,attributeFilter:['open']})
- new MutationObserver(()=>{mount(step);sync()}).observe(document.body,{attributes:true,attributeFilter:['class']})
+ new MutationObserver(()=>{complete=false;mount(step);sync()}).observe(document.body,{attributes:true,attributeFilter:['class']})
 }
 all('[data-story]').forEach(makeStory)
 

@@ -16,12 +16,12 @@
 <link rel="preload" href="inter-bold.woff" as="font" type="font/woff" crossorigin>
 <meta property="og:image" content="https://sadhik.dev/summit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="ridge.css?v=6"><script src="ridge.js?v=6" defer></script><style>
+<link rel="stylesheet" href="ridge.css?v=7"><script src="ridge.js?v=7" defer></script><style>
 #experience summary strong{grid-column:1/-1;grid-row:4;margin-top:8px;max-width:55ch;font-size:clamp(18px,1.5vw,26px);font-weight:500;letter-spacing:-.032em;line-height:1.36}
 #experience p strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.035em}
 #experience .under{margin:0 0 28px;text-align:left;font-size:16px}
 #experience details[open] summary{padding-bottom:18px}
-@media(prefers-reduced-motion:no-preference){#experience details[open] p{animation:role-in .32s ease-out}@keyframes role-in{from{opacity:0;transform:translateY(5px)}}}
+@media(prefers-reduced-motion:no-preference){#experience details[open] .role-copy:not(.stack) p{animation:role-in .32s ease-out}@keyframes role-in{from{opacity:0;transform:translateY(5px)}}}
 #more-work{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 36px;border-top:1px solid var(--rule);margin-top:clamp(36px,4.6vw,80px);padding-top:clamp(22px,2.3vw,38px)}
 #more-work h3{font-size:clamp(25px,2.3vw,40px);letter-spacing:-.055em;display:flex;align-items:center;gap:12px}
 #more-work nav{position:static;display:flex;align-items:center;gap:12px 32px;flex-wrap:wrap;background:none;visibility:visible;opacity:1;transform:none;padding:0}
@@ -84,38 +84,49 @@
 <section id="experience" class="split"><h2>Experience</h2><div>
 <details open>
 <summary><b>Absolute Security</b><span>Cloud &amp; Security Engineer</span><time>Sep 2026 – Present</time><strong>I’m responsible for keeping our development and QA environments secure, reliable and cost-effective across Azure and AWS.</strong></summary>
-<p><strong>Cloud operations and security</strong> I manage the lifecycle of Azure resources, investigate deployment failures and review who has access. I also plan Kubernetes upgrades with application teams, checking network routes and spare capacity before we move workloads.</p>
-<p><strong>Planning the Azure migration</strong> I’m mapping service dependencies and ownership across two Azure tenants. The goal is to move workloads in stages, with consistent naming, access rules and security settings in the destination tenant.</p>
-<p><strong>Cloud cost management</strong> I track spending by team and service and flag resources that may be oversized or idle. My goal is to reduce recurring QA costs while preserving capacity for test runs. I check traffic and dependencies with service owners before recommending retirement.</p>
-<div data-story="cost"></div>
-<p><strong>Security built into deployment</strong> I added host encryption to the Bicep templates that create Windows VMs, registered the feature across 15 subscriptions and verified it by provisioning a test VM.</p>
+<div class="work-story" data-story="absolute"><div class="role-copy">
+<p data-topic="Cloud" data-status=""><strong>Cloud operations</strong> I look after development and QA infrastructure in Azure and AWS. When a deployment fails, I trace the request through the network, check access permissions and review logs with the team that owns the service.</p>
+<p data-topic="Migration" data-status="Planning"><strong>Azure migration planning</strong> I’m mapping workload owners and dependencies across two Azure tenants. The plan is to move related services together, with naming, access and security rules in place before each move.</p>
+<p data-topic="Cost" data-status="Illustration"><strong>Cloud cost management</strong> I compare spending with traffic and check dependencies before recommending a shutdown. In one review, a connected service was still handling requests, so I kept the environment off the retirement list.</p>
+<p data-topic="Security" data-status=""><strong>Encryption by default</strong> I added host encryption to the Bicep templates for Windows VMs, registered the required Azure feature across 15 subscriptions and verified the change by provisioning a test VM.</p>
+<p data-topic="AKS" data-status="Illustration"><strong>Kubernetes upgrades</strong> Before an AKS upgrade, I check network routes, load balancers and spare capacity with the application team. On one cluster, I replaced an unsupported Spot node pool.</p>
+</div></div>
 <button class="under" data-id="azure" aria-haspopup="dialog">Read the VM image case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
 <summary><b>BC Pension Corporation</b><span>DevOps Developer Intern · Co-op</span><time>Sep 2025 – Apr 2026</time><strong>I built a GitHub App that linked over 500 issues across 115+ repositories to team project boards.</strong></summary>
-<div data-story="release"></div>
-<p><strong>Issue routing</strong> I deployed a Node.js app on Azure that listened for GitHub webhooks through Probot. It used GraphQL to add issues to the right project so teams could plan a release across repositories.</p>
-<p><strong>Release approvals</strong> I connected Power Apps, SharePoint and Power Automate to GitHub release tags. The workflow tracked which version a change request covered and routed test and production releases through separate approval steps.</p>
-<p><strong>Reporting accuracy</strong> Case-sensitive GitHub IDs caused mismatches in SQL Server. I migrated four tables and three stored procedures to numeric IDs, added foreign keys and validated the pull request and issue data behind our Power BI reports.</p>
+<div class="work-story" data-story="pension"><div class="role-copy">
+<p data-topic="GitHub" data-status=""><strong>Issue routing</strong> I built a Node.js app on Azure using Probot. GitHub sent issue events to the app through webhooks, and the app used GraphQL to link over 500 issues across 115+ repositories to team project boards.</p>
+<p data-topic="Approvals" data-status=""><strong>Release approvals</strong> I connected Power Apps, SharePoint and Power Automate to GitHub release tags. Each request identified a version and environment, so approving a test release didn’t approve that version for production.</p>
+<p data-topic="SQL" data-status="Example"><strong>Fixing reporting mismatches</strong> GitHub IDs that differed only by letter case caused mismatches in SQL Server. I switched four tables and three stored procedures to numeric IDs and added foreign keys to keep the records linked.</p>
+<p data-topic="Power BI" data-status=""><strong>Engineering analytics</strong> I joined pull requests to issues, checked the results in SQL and built Power BI dashboards. Teams could track deployment frequency, cycle time and how long it took to recover after a failure.</p>
+</div></div>
 <button class="under" data-id="boards" aria-haspopup="dialog">Read the GitHub automation case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
 <summary><b>University of Victoria</b><span>Intranet Developer Intern · Co-op</span><time>May – Aug 2025</time><strong>As the sole developer, I designed and built the SharePoint intranet for UVic’s entire Facilities Management division. More than 50 staff used it daily.</strong></summary>
-<p><strong>One intranet for the division</strong> I planned the site structure and built department pages for Finance, Maintenance, Grounds, Custodial Services, Health &amp; Safety and other teams. I organized document libraries, calendars and dashboards around the tasks each team needed to do.</p>
-<div data-story="roadmap"></div>
-<p><strong>Capital project roadmap</strong> One of the largest pieces was the CDD project delivery roadmap. I turned process maps into 17 linked stages, from planning through construction and closeout. Staff could open a stage and find the guidance, forms and templates for that part of the project.</p>
-<p><strong>Launch and handover</strong> I tested the sites with staff and wrote guides so each department could maintain its own pages after launch.</p>
+<div class="work-story" data-story="uvic"><div class="role-copy">
+<p data-topic="Intranet" data-status=""><strong>One home for Facilities Management</strong> I planned the site structure and built the SharePoint intranet across Facilities Management. Each department had its own pages, with common navigation so staff could move between teams.</p>
+<p data-topic="Navigation" data-status="Example"><strong>Finding the right tool</strong> I organized libraries, calendars and dashboards around the tasks people came to do. Staff could start with their department and go straight to a document or tool.</p>
+<p data-topic="Roadmap" data-status=""><strong>CDD project delivery</strong> I turned capital project process maps into 17 linked stages, from planning through construction and closeout. Each stage brought its guidance, forms and templates together.</p>
+<p data-topic="Handover" data-status=""><strong>Testing and handover</strong> I tested the intranet with staff, incorporated their feedback and wrote guides for department editors. They could maintain their own pages after launch. More than 50 staff used the intranet daily.</p>
+</div></div>
 </details>
 <details>
 <summary><b>Providence</b><span>Software Developer · Co-op</span><time>2024 – 2025</time><strong>I cut release time from 45 minutes to under 10 across 12 services.</strong></summary>
-<div data-story="deploy"></div>
-<p><strong>Deployment automation</strong> I built Azure Pipelines workflows to publish Docker images to Azure Container Registry and deploy them to AKS and Azure Container Instances. I used Terraform to provision development, staging and production environments.</p>
-<p><strong>Production support</strong> I configured more than 15 alerts for CPU, memory and error rates. When API performance dropped, I used Application Insights and Log Analytics to trace the slowdown and PowerShell and Azure CLI to apply fixes.</p>
+<div class="work-story" data-story="providence"><div class="role-copy">
+<p data-topic="Delivery" data-status=""><strong>Release automation</strong> I used Azure Pipelines to publish Docker images to Azure Container Registry and deploy them to AKS and Azure Container Instances. Release time fell from 45 minutes to under 10 across 12 services.</p>
+<p data-topic="Terraform" data-status=""><strong>Repeatable environments</strong> I defined cloud infrastructure in Terraform for development, staging and production. The same provisioning workflow let me review planned changes before applying them to each environment.</p>
+<p data-topic="Monitoring" data-status="Illustration"><strong>Production monitoring</strong> I configured more than 15 alerts for CPU, memory and error rates. When APIs slowed down, I traced requests in Application Insights and Log Analytics and used PowerShell and Azure CLI to apply fixes.</p>
+</div></div>
 </details>
 <details>
 <summary><b>Amazon</b><span>Software Engineer in Test · Co-op</span><time>May – Aug 2019</time><strong>I automated browser tests with Java and Selenium so QA could rerun user flows without repeating every click by hand.</strong></summary>
-<div data-story="test"></div>
-<p><strong>Defect investigation</strong> I maintained functional, UI and regression tests. When a test failed, I narrowed the failure down to a sequence of browser actions a developer could repeat. After a fix, I reran the same steps and checked the result against the expected behaviour.</p>
+<div class="work-story" data-story="amazon"><div class="role-copy">
+<p data-topic="Selenium" data-status="Example"><strong>Browser automation</strong> I wrote Java and Selenium tests that replayed user actions. In this example, the test edits a field, saves the change and checks for a confirmation message.</p>
+<p data-topic="Regression" data-status="Example"><strong>Reproducing a regression</strong> I ran functional, UI and regression tests. When a flow failed, I isolated the steps, compared the expected and actual results and shared a reproducible bug report with developers.</p>
+<p data-topic="Validation" data-status="Example"><strong>Verifying the fix</strong> I reran the same browser steps after a fix and checked the result with the development and QA teams. Keeping the test in the suite meant we could catch the same failure in a later release.</p>
+</div></div>
 </details>
 </div></section></main>
 <div class="bottom"><section id="contact">
