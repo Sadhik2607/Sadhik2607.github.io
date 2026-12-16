@@ -1,0 +1,36 @@
+<!doctype html><html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Permit Clock — Canadian housing approvals</title>
+<meta name="description" content="Explore city-reported permit times, test whether two measures belong together and audit a local file of application dates.">
+<meta property="og:image" content="https://sadhik.dev/permit-clock/social.png">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script><script defer src="audit.js"></script></head>
+<body><header><div class="wrap"><a class="brand" href="#explore"><img src="mark.svg" width="34" height="34" alt="">Permit Clock</a>
+<nav><a href="#explore">Explore</a><a href="#compare">Compare</a><a href="#audit">Analyse CSV</a><a href="#method">Methods</a></nav><a class="by" href="https://sadhik.dev">Sadhik Ahamed ↗</a></div></header>
+<main class="wrap">
+<section id="explore">
+<div class="hero"><div class="copy"><small>Canada &nbsp; / &nbsp; Housing approvals</small><h1>How long does<br>a permit <em>take?</em></h1>
+<p>Explore the time it takes to get a housing permit. Check what each city measures before comparing the numbers.</p>
+<a class="btn" href="#compare/infill/green">Compare permits <span>→</span></a> <button class="quiet" id="export">Download data ↓</button></div><img class="sky" alt="" src="block.svg"></div>
+<div class="title"><h2>City reports</h2><span id="coverage"></span></div>
+<div class="filters"><div id="cities" role="group" aria-label="Filter by city"></div><div class="search"><input id="q" aria-label="Search reports" placeholder="Search permits…" type="search"><select id="sort" aria-label="Sort reports"><option value="default">Report order</option><option value="share">Lowest target hit rate</option><option value="name">Permit A–Z</option></select></div></div>
+<div class="grid"><div><div class="head row"><span>Permit / city</span><span>Time reported</span><span>Within target</span></div><div id="rows"></div></div><aside id="detail"></aside></div>
+</section>
+<section id="compare" hidden><small>02 &nbsp; / &nbsp; Comparison desk</small><h1>Compare <em>permits.</em></h1><p>Check whether two figures support the same claim. Every brief carries its definitions and source links.</p>
+<div class="examples"><button data-pair="infill/green">Infill vs greenfield</button><button data-pair="start-infill/infill">Start vs issuance</button><button data-pair="infill/ed-infill">Calgary vs Edmonton</button></div>
+<div id="pair"></div><div id="verdict" aria-live="polite"></div>
+<div class="actions"><button id="brief" class="btn">Copy brief</button><button class="share">Copy link</button><button id="graphic">Save graphic ↓</button><button id="print">Print / PDF</button></div></section>
+<section id="audit" hidden><small>03 &nbsp; / &nbsp; Local analysis</small><h1>Measure <em>your file.</em></h1>
+<p>Use one permit type and one jurisdiction. Calculate calendar days from a complete application to a decision. Files stay in your browser.</p>
+<div class="grid"><div><label class="drop">Open a CSV file<input type="file" id="file" accept=".csv,text/csv"><span>Up to 2 MB · anonymised IDs only</span></label>
+<div class="actions"><button id="example">Try fictional records</button><button id="sample">Sample CSV ↓</button><button id="clear">Clear</button></div>
+<div class="fields"><label>Target · calendar days<input type="number" min="1" max="9999" id="goal" value="30"></label><label>As of<input type="date" id="cutoff"></label></div>
+<label>Or paste CSV<textarea rows="7" id="raw" spellcheck="false" placeholder="id,complete,decision&#10;P1,2025-01-01,2025-02-01"></textarea></label><button class="btn" id="run">Analyse records →</button></div>
+<aside><h3>Before you import</h3><p>Use exactly three columns in any order. Dates must use YYYY-MM-DD.</p><dl><dt>id</dt><dd>Unique permit ID</dd><dt>complete</dt><dd>File complete</dd><dt>decision</dt><dd>Blank if pending</dd></dl><p>Both copies of a duplicate are excluded. Pending cases show age at cutoff and stay outside the completed sample. No automatic upload or storage.</p><a href="#method">Calculation notes ↗</a></aside></div><div id="results" aria-live="polite"></div></section>
+<section id="method" hidden><small>04 &nbsp; / &nbsp; Research notes</small><h1>What counts as <em>time?</em></h1><article>
+<p>Counting permits tells us how much activity took place. Measuring elapsed time tells us how long applicants waited between two events. This independent project was inspired by <a href="https://www.buildcanada.com/tracker/commitments/2477">Build Canada’s Outcomes Tracker #2477 ↗</a>. It does not represent any government or organisation, or establish whether a federal commitment has been met.</p>
+<h2>Read the clock</h2><p>Intake, development review, permission to start and final issuance can describe different parts of one application. Adding their averages assumes the same files and no overlap. This tool never adds them. A city’s percentage within target is a separate measure from its average. Targets vary.</p>
+<h2>Comparison rules</h2><p>Compare two different categories in one table only when period, permit type, milestone, unit and known statistic agree. Different reports, unknown definitions or different endpoints suppress the gap. Even an allowed gap only describes the published groups. It cannot isolate the effect of policy, workload or complexity. No weighted national estimate is possible here.</p>
+<h2>Source register</h2><p>Fixed research edition · 16 December 2026. Selected municipal figures transcribed from the linked reports. These pages can change. Dates below identify the observation window. Vancouver’s earlier figures are baselines from the same fact sheet. A dash indicates an unpublished field.</p><div id="register"></div>
+<h2>Local file calculations</h2><p>Dates are converted to UTC day numbers and subtracted, so same-day decisions count as zero. The median averages the two centre values for even samples. P90 is the value at position ceil(0.9 × n) in the sorted durations. Decisions on the target count as within it. Negative intervals, invalid dates, records after the cutoff and duplicate IDs are excluded. The cutoff validates a snapshot, it does not reconstruct a historical queue. Open files can bias the completed sample towards shorter waits.</p>
+<p><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/permit-clock">Source code, data and tests ↗</a></p></article></section>
+</main><footer class="wrap">Permit Clock &nbsp; / &nbsp; Independent research by <a href="/">Sadhik Ahamed</a><a href="#method">Sources & methods ↗</a></footer><div id="toast" role="status"></div></body></html>

@@ -31,7 +31,7 @@
 #about .lead{max-width:24ch;text-wrap:balance}
 #about p:not(.lead){max-width:55ch;text-wrap:pretty}
 @media(max-width:560px){#more-work{gap:12px}#more-work nav{gap:2px 20px}#more-work a{font-size:16px}}
-</style></head><body id="top">
+</style><style>@media(prefers-reduced-motion:no-preference){#clock[open] .clockBar{animation:clockGrow .75s ease both}@keyframes clockGrow{from{transform:scaleX(0)}}}</style></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol viewBox="0 0 54 34" id="logo"><path fill="currentColor" d="M35 2H17C10 2 6 7 6 13c0 4 3 7 8 7h7l-4 6H4l-4 6h21l12-18H15c-4 0-3-6 3-6h13zM24 32 44 2l10 30H37l4-6h4l-3-10-10 16Z"/></symbol>
@@ -59,8 +59,9 @@
 <div class="clock"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4.5" ry="9"/><path d="M2 11h18"/></svg>Victoria, BC <time id="time"></time></div>
 <div class="opts"><button id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button><button id="motion" aria-label="Pause motion" title="Pause motion"><i></i></button></div></div></div>
 <main id="main">
-<section id="work"><div class="heading"><h2>Selected work<sup>06</sup></h2><div class="views"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg></button><button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button></div></div>
+<section id="work"><div class="heading"><h2>Selected work<sup>07</sup></h2><div class="views"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg></button><button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button></div></div>
 <div id="projects"><button class="project" aria-haspopup="dialog" data-id="study"><span class="cover"><span aria-hidden="true" class="art a0"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>FLUX.2 inference lab</strong><small>GPU performance</small></span><span class="by">36% lower P95 latency on one GPU</span></button>
+<button class="project" aria-haspopup="dialog" data-id="clock"><span class="cover"><span aria-hidden="true" class="art" style="background:#edf4ff url(/permit-clock/block.svg) center/95% auto no-repeat"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Permit Clock</strong><small>Civic data</small></span><span class="by">Which housing approval times can you compare?</span></button>
 <button class="project" aria-haspopup="dialog" data-id="azure"><span class="cover"><span aria-hidden="true" class="art a1"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Azure image pipeline</strong><small>Cloud infrastructure</small></span><span class="by">Absolute Security · Image delivery to five regions</span></button>
 <button class="project" aria-haspopup="dialog" data-id="billing"><span class="cover"><span aria-hidden="true" class="art coast"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Day Five</strong><small>Data migration</small></span><span class="by">Catching billing errors before a migration</span></button>
 <button class="project" aria-haspopup="dialog" data-id="boards"><span class="cover"><span aria-hidden="true" class="art a2"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>GitHub project automation</strong><small>Developer tools</small></span><span class="by">BC Pension · One board across 115+ repositories</span></button>
@@ -190,7 +191,7 @@
 <h3>What I’d use</h3>
 <p>I’d keep short-lived workers eager. For a busy worker with a predictable mix of sizes, I’d test selective compilation over longer runs. The short trials put the break-even point at roughly 492 images per worker.</p>
 <div class="actions"><a class="pill" href="https://github.com/Sadhik2607/flux-infra-alpha/blob/main/results/compiler-study.md">Benchmark report</a><a class="pill ghost" href="https://github.com/Sadhik2607/flux-infra-alpha">Source code</a></div>
-<button class="next" data-id="azure">Next project <b>Azure image pipeline <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<button class="next" data-id="clock">Next project <b>Permit Clock <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 
 
 <dialog id="town" aria-labelledby="town-title"><form method="dialog"><button class="close" aria-label="Close"></button></form><article>
@@ -215,4 +216,13 @@
 <h3>Beyond billing</h3><p>The sample runs 928 checks across 120 fictional members, including renewal retries, event discounts and email preferences. A separate import lets a team compare staging results with agreed rules before switching systems.</p>
 <div class="actions"><a href="/day-five/#billing">Try the billing rehearsal ↗</a><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/day-five">Source code ↗</a></div>
 <button class="next" data-id="boards">Next project <b>GitHub project automation <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<dialog id="clock" aria-labelledby="clock-title"><form method="dialog"><button class="close" aria-label="Close"></button></form><article>
+<p class="label">Civic data · Housing</p><h2 id="clock-title">When does the permit clock stop?</h2>
+<div class="actions"><a href="/permit-clock/">Explore Permit Clock ↗</a><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/permit-clock">Source code ↗</a></div>
+<p>Calgary reported two averages for infill homes in Q3 2026. Permission to start took 12 calendar days. Permit issuance took 18. Comparing those figures as if they meant the same thing would tell the wrong story.</p>
+<div style="background:#eef4ff;color:#153268;padding:24px;border-radius:14px;font-size:16px">Permission to start · 12 days<div style="width:66.67%;height:12px;background:#164ed5;margin:10px 0 22px;transform-origin:left" class="clockBar"></div>Permit issued · 18 days<div style="height:12px;background:#153268;margin:10px 0;transform-origin:left" class="clockBar"></div></div>
+<h3>Check before comparing</h3><p>I collected 26 measures across four Canadian cities. The comparison tool checks the milestone, reporting period and units before calculating a gap. Each brief links back to the municipal reports.</p>
+<h3>Bring your own data</h3><p>I also built a local CSV analyser that separates open applications and invalid rows before calculating median and 90th percentile decision times.</p>
+<div class="actions"><a href="/permit-clock/#compare/start-infill/infill">Check the two clocks ↗</a><a href="/permit-clock/#audit">Analyse a file ↗</a></div>
+<button class="next" data-id="azure">Next project <b>Azure image pipeline <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 </body></html>
