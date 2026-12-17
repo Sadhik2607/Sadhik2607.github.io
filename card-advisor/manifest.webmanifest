@@ -1,0 +1,17 @@
+{
+  "name": "Card Advisor Canada",
+  "short_name": "Card Advisor",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b0f",
+  "theme_color": "#080b0f",
+  "description": "A clear Canadian credit-card purchase advisor.",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
