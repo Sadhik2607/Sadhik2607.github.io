@@ -19,6 +19,10 @@ async function suite(){
  for(const w of [320,390,1280]){
  await run(w,'./',(el,d,fit)=>{
  const click=id=>el(id).click()
+ click('tests')
+ check(el('lab').open && el('summary').textContent.startsWith('10 / 10') && el('trials').children.length===10,'checker replay')
+ check(el('lab').scrollWidth<=el('lab').clientWidth+1,'check width')
+ el('lab').close()
  check(el('review').innerText.includes('18 calendar days'),'correction')
  click('accept');fit();check(el('accept').hidden,'hold')
  click('omit');fit();click('accept');click('accept')

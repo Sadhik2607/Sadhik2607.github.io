@@ -52,3 +52,20 @@ textarea,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;width:100
  h2{margin-top:12px}.why{font-size:15px}.number{font-size:23px}
  dialog{padding:16px}nav{gap:9px}nav a{font-size:13px}
 }
+
+#lab{max-height:90vh;overflow:auto}
+#lab h2{margin-top:8px}
+#lab p,#lab a{font-size:14px;line-height:1.5}
+#lab p{color:var(--m)}
+#summary{font-weight:700;padding:10px 12px;background:var(--p);border-radius:8px}
+#trials details{border-bottom:1px solid var(--l);background:none;padding:0;margin:0;border-radius:0}
+#trials summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:12px 0;color:var(--n);font-size:14px}
+#trials summary:before{content:'+';color:var(--b)}
+#trials details[open] summary:before{content:'−'}
+#trials summary b{margin-right:auto}
+#trials summary span{font-size:12px;text-align:right}
+#trials p{margin:0 0 8px}
+#trials a{display:inline-block;margin:0 16px 10px 0}
+#trials summary .match{color:#006652}
+#trials summary .hold{color:#b22e29}
+#trials summary .edit{color:#924a08}

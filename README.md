@@ -14,6 +14,8 @@ Calgary reported both 12 and 18 days for infill homes in the same quarter. One f
 
 [Read the implementation](permit-clock/desk/) · [Inspect the rules](permit-clock/desk/check.js) · [Run the tests](permit-clock/desk/test.cjs) · [See the municipal sources](https://sadhik.dev/permit-clock/#method)
 
+[Run the evidence checks](https://sadhik.dev/permit-clock/desk/#checks) · [TypeScript extraction and evaluation](permit-clock/desk/evaluate.mts) · [Evaluation protocol](permit-clock/desk/#model-evaluation)
+
 ## Other questions I’ve worked on
 
 | Question | Try it | Code |

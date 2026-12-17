@@ -100,3 +100,41 @@ sample=[
   {"measure":"infill","metric":"gap","against":"green","value":16,"unit":"calendar days","period":"Q3 2026"}
 ]
 load(sample,'Sample draft')
+
+function runChecks(){
+ const box=$('trials')
+ box.replaceChildren()
+ let passed=0
+ function insert(parent,tag,txt){
+   const el=document.createElement(tag)
+   el.textContent=txt
+   parent.append(el)
+   return el
+ }
+ const samples=deskCases.filter(t=>t.claim)
+ for(const t of samples){
+   const row=insert(box,'details','')
+   const head=insert(row,'summary','')
+   insert(head,'b',t.title)
+   try{
+     const r=checker.check(t.claim)
+     const ok=r.status===t.status && r.correct===t.corrected
+     if(ok) passed++
+     insert(head,'span',ok?statusName[r.status]:'Failed').className=ok?r.status:'hold'
+     insert(row,'p','Sample draft · '+t.draft)
+     insert(row,'p',r.reasons.join(' ') || 'The value, period and unit agree with the selected row.')
+     if(r.text) insert(row,'p',r.text)
+     for(const url of r.sources){
+       const item=r.rows.find(x=>x.url===url)
+       const a=insert(row,'a',item.city+' · '+item.period+' ↗')
+       a.href=url;a.target='_blank';a.rel='noopener'
+     }
+   }catch{insert(head,'span','Failed').className='hold'}
+ }
+ $('summary').textContent=passed+' / '+samples.length+' checks passed'
+ box.firstElementChild.open=true
+ $('lab').showModal()
+ $('lab').scrollTop=0
+}
+$('tests').onclick=runChecks
+if(location.hash==='#checks')runChecks()

@@ -16,7 +16,7 @@
 <link rel="preload" href="inter-bold.woff" as="font" type="font/woff" crossorigin>
 <meta property="og:image" content="https://sadhik.dev/summit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="ridge.css?v=7"><script src="ridge.js?v=7" defer></script><style>
+<link rel="stylesheet" href="ridge.css?v=7"><script src="ridge.js?v=8" defer></script><style>
 #experience summary strong{grid-column:1/-1;grid-row:4;margin-top:8px;max-width:55ch;font-size:clamp(18px,1.5vw,26px);font-weight:500;letter-spacing:-.032em;line-height:1.36}
 #experience p strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.035em}
 #experience .under{margin:0 0 28px;text-align:left;font-size:16px}
@@ -95,7 +95,7 @@
 <div id="projects"><button class="project" aria-haspopup="dialog" data-id="study"><span class="cover"><span aria-hidden="true" class="art a0"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>FLUX.2 inference lab</strong><small>GPU performance</small></span><span class="by">36% lower P95 latency on one GPU</span></button>
 <button class="project" aria-haspopup="dialog" data-id="azure"><span class="cover"><span aria-hidden="true" class="art a1"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Azure image pipeline</strong><small>Cloud infrastructure</small></span><span class="by">Absolute Security · Image delivery to five regions</span></button>
 <button class="project" aria-haspopup="dialog" data-id="billing"><span class="cover"><span aria-hidden="true" class="art coast"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Day Five</strong><small>Data migration</small></span><span class="by">Catching billing errors before a migration</span></button>
-<button class="project" aria-haspopup="dialog" data-id="boards"><span class="cover"><span aria-hidden="true" class="art a2"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>GitHub project automation</strong><small>Developer tools</small></span><span class="by">BC Pension · One board across 115+ repositories</span></button>
+<button class="project" aria-haspopup="dialog" data-id="boards"><span class="cover"><span aria-hidden="true" class="art a2"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>GitHub project automation</strong><small>Developer tools</small></span><span class="by">BC Pension · Issue routing across 15 repositories</span></button>
 <button class="project" aria-haspopup="dialog" data-id="sentry"><span class="cover"><span aria-hidden="true" class="art sentryArt"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>K8sSentry</strong><small>Kubernetes</small></span><span class="by">Comparing Git with a running cluster</span></button>
 <button class="project" aria-haspopup="dialog" data-id="town"><span class="cover"><span aria-hidden="true" class="art a3"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Ask Victoria 2050</strong><small>Civic data</small></span><span class="by">Planning rules for 15 properties</span></button></div>
 <div id="more-work">
@@ -126,17 +126,17 @@
 <button class="under" data-id="azure" aria-haspopup="dialog">Read the VM image case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
-<summary><b>BC Pension Corporation</b><span>DevOps Developer Intern · Co-op</span><time>Sep 2025 – Apr 2026</time><strong>I built a GitHub App that linked over 500 issues across 115+ repositories to team project boards.</strong></summary>
+<summary><b>BC Pension Corporation</b><span>DevOps Developer Co-op</span><time>Sep 2025 – Apr 2026</time><strong>I built a GitHub App that kept project boards in sync with issue labels across 15 repositories.</strong></summary>
 <div class="work-story" data-story="pension"><div class="role-copy">
-<p data-topic="GitHub" data-status=""><strong>Issue routing</strong> I built a Node.js app on Azure using Probot. GitHub sent issue events to the app through webhooks, and the app used GraphQL to link over 500 issues across 115+ repositories to team project boards.</p>
+<p data-topic="GitHub" data-status=""><strong>Issue routing</strong> My Node.js app used Probot to handle 200+ webhook events a week across 15 repositories. When someone added or removed a label, the app updated the right project board through GraphQL.</p>
 <p data-topic="Approvals" data-status=""><strong>Release approvals</strong> I connected Power Apps, SharePoint and Power Automate to GitHub release tags. Each request identified a version and environment, so approving a test release didn’t approve that version for production.</p>
-<p data-topic="SQL" data-status="Example"><strong>Fixing reporting mismatches</strong> GitHub IDs that differed only by letter case caused mismatches in SQL Server. I switched four tables and three stored procedures to numeric IDs and added foreign keys to keep the records linked.</p>
-<p data-topic="Power BI" data-status=""><strong>Engineering analytics</strong> I joined pull requests to issues, checked the results in SQL and built Power BI dashboards. Teams could track deployment frequency, cycle time and how long it took to recover after a failure.</p>
+<p data-topic="SQL" data-status="Example"><strong>Fixing reporting mismatches</strong> Power BI treated GitHub IDs that differed only by case as duplicates. I switched four SQL Server tables and three stored procedures to numeric IDs and updated the foreign keys.</p>
+<p data-topic="Power BI" data-status=""><strong>Engineering analytics</strong> I joined GitHub issues and pull requests in SQL Server and built Power BI dashboards for three teams to track deployment frequency, lead time and defect rates.</p>
 </div></div>
 <button class="under" data-id="boards" aria-haspopup="dialog">Read the GitHub automation case study <svg aria-hidden="true"><use href="#right"/></svg></button>
 </details>
 <details>
-<summary><b>University of Victoria</b><span>Intranet Developer Intern · Co-op</span><time>May – Aug 2025</time><strong>As the sole developer, I designed and built the SharePoint intranet for UVic’s entire Facilities Management division. More than 50 staff used it daily.</strong></summary>
+<summary><b>University of Victoria</b><span>Intranet Developer Co-op</span><time>May – Aug 2025</time><strong>As the sole developer, I designed and built the SharePoint intranet for UVic’s entire Facilities Management division. More than 50 staff used it daily.</strong></summary>
 <div class="work-story" data-story="uvic"><div class="role-copy">
 <p data-topic="Intranet" data-status=""><strong>One home for Facilities Management</strong> I planned the site structure and built the SharePoint intranet across Facilities Management. Each department had its own pages, with common navigation so staff could move between teams.</p>
 <p data-topic="Navigation" data-status="Example"><strong>Finding the right tool</strong> I organized libraries, calendars and dashboards around the tasks people came to do. Staff could start with their department and go straight to a document or tool.</p>
@@ -145,11 +145,11 @@
 </div></div>
 </details>
 <details>
-<summary><b>Providence</b><span>Software Developer · Co-op</span><time>2024 – 2025</time><strong>I cut release time from 45 minutes to under 10 across 12 services.</strong></summary>
+<summary><b>Providence</b><span>Software Developer · Co-op</span><time>2024</time><strong>I helped automate service deployments and tested APIs before release.</strong></summary>
 <div class="work-story" data-story="providence"><div class="role-copy">
-<p data-topic="Delivery" data-status=""><strong>Release automation</strong> I used Azure Pipelines to publish Docker images to Azure Container Registry and deploy them to AKS and Azure Container Instances. Release time fell from 45 minutes to under 10 across 12 services.</p>
+<p data-topic="Delivery" data-status=""><strong>Release automation</strong> I worked on Azure Pipelines for containerized services, investigated failed builds and tested API responses before deployment.</p>
 <p data-topic="Terraform" data-status=""><strong>Repeatable environments</strong> I defined cloud infrastructure in Terraform for development, staging and production. The same provisioning workflow let me review planned changes before applying them to each environment.</p>
-<p data-topic="Monitoring" data-status="Illustration"><strong>Production monitoring</strong> I configured more than 15 alerts for CPU, memory and error rates. When APIs slowed down, I traced requests in Application Insights and Log Analytics and used PowerShell and Azure CLI to apply fixes.</p>
+<p data-topic="Monitoring" data-status="Illustration"><strong>Production monitoring</strong> I used Application Insights and Log Analytics to trace slow API requests and investigate failures.</p>
 </div></div>
 </details>
 <details>
@@ -178,9 +178,10 @@
 <div data-story="boards"></div>
 <p>A team can own several services. Someone planning a release needs to see the work across all of them, even when the issues live in different repositories.</p>
 <h3>Bring issues to the board</h3>
-<p>I built a GitHub App with Node.js and Probot. It used GitHub’s GraphQL API to connect issues to project boards. The app linked over 500 issues from more than 115 repositories.</p>
-<h3>Follow a change into production</h3>
-<p>In a separate set of release workflows, I automated checks and audit evidence collection across more than 20 repositories with Python and Bash. I also built Power BI dashboards so teams could follow deployment frequency, cycle time and recovery time.</p>
+<p>I deployed a Node.js and Probot app on Azure App Service. It handled 200+ webhook events a week across 15 repositories. Adding a label put the issue on the right board. Removing it took the issue off.</p>
+<h3>Reporting and release checks</h3>
+<p>A separate Python pipeline collected GitHub data from 115+ repositories through the REST API and logged each batch. I also built Power BI dashboards tracking deployment frequency, lead time and defect rates for three teams.</p>
+<p>For releases, I wrote a PowerShell tool that checked tags from 20+ repositories against existing approvals. It imported only missing tags, so rerunning it didn’t create duplicates.</p>
 <button class="next" data-id="sentry">Next project <b>K8sSentry <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 <dialog id="azure" aria-labelledby="azure-title">
 <form method="dialog"><button class="close" aria-label="Close"></button></form><article>
@@ -254,7 +255,8 @@
 <div style="background:#eef4ff;color:#153268;padding:24px;border-radius:14px;font-size:16px">Permission to start · 12 days<div style="width:66.67%;height:12px;background:#164ed5;margin:10px 0 22px;transform-origin:left" class="clockBar"></div>Permit issued · 18 days<div style="height:12px;background:#153268;margin:10px 0;transform-origin:left" class="clockBar"></div></div>
 <h3>Check before comparing</h3><p>I collected 26 measures across four Canadian cities. The comparison tool checks the milestone, reporting period and units before calculating a gap. Each brief links back to the municipal reports.</p>
 <h3>Review a draft</h3><p>A writer or an AI assistant can propose a set of claims. I use the same checks in the browser and on the command line to flag mismatched values and block comparisons that don’t hold up. The reviewer chooses what goes into the brief and can download a record of those decisions.</p>
-<div class="actions"><a href="/permit-clock/desk/">Try the briefing desk ↗</a><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/permit-clock/desk">Inspect the checks ↗</a></div>
+<p>Did the model read the draft correctly? Does the source back it up? My TypeScript tool scores those questions separately on 12 examples. You can try ten of the source checks here without calling a model.</p>
+<div class="actions"><a href="/permit-clock/desk/">Try the briefing desk ↗</a><a href="/permit-clock/desk/#checks">Run 10 checks ↗</a><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/permit-clock/desk">Inspect the checks ↗</a></div>
 <h3>Bring your own data</h3><p>I also built a local CSV analyser that separates open applications and invalid rows before calculating median and 90th percentile decision times.</p>
 <div class="actions"><a href="/permit-clock/#compare/start-infill/infill">Check the two clocks ↗</a><a href="/permit-clock/#audit">Analyse a file ↗</a></div>
 <button class="next" data-id="azure">Next project <b>Azure image pipeline <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>

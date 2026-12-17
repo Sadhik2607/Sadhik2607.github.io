@@ -376,7 +376,7 @@ const stories={
  boards:['GitHub · Issue routing',['Repositories','Webhook','Project'],
  ['One release can involve several repositories. Issues stay with the code, scattered across teams.',
  'A webhook tells my app about an issue. The app uses GraphQL to link it to the right project.',
- 'The project board brings those issues together. The app linked over 500 issues across more than 115 repositories.']],
+ 'The app handled 200+ webhook events a week across 15 repositories. Removing a label also removed the issue from the board.']],
  town:['Victoria · Example parcel',['Choose','Match','Check'],
  ['Select a property. Two homes on the same street can fall under different planning rules.',
  'The prototype matches the parcel to its zoning and planning designation, then looks up the relevant rules.',
@@ -413,11 +413,10 @@ function diagram(key,k){
     return rect(39,y-22,i?66:44,44,c,4)+bridge(125,211,y,120,c)+show(badge(315,y,175,i?'Eager':'Compiled',c),400)+bridge(420,484,y,690,c)+show(check(530,y),1000)})
   }else art=text(320,40,'P95 latency',25,muted)+bar(111,'Eager',1,'7.07 s',blue)+bar(191,'Selective',4.53/7.07,'4.53 s',green)
  }else if(key==='providence'&&k===0){
-  art=show(badge(108,40,168,'Docker',blue))+bridge(200,228,40,360)
-   +show(badge(320,40,166,'Registry'),700)+bridge(412,442,40,1090)
-   +show(badge(532,40,165,'AKS + ACI',green),1410)
-   +show(bar(132,'Before',1,'45 min',blue),1660)
-   +show(bar(205,'After',10/45,'&lt;10 min',green),2120)
+  art=show(badge(110,122,170,'Build',blue))+bridge(202,238,122,400)
+   +show(badge(320,122,154,'Test API'),770)+bridge(404,446,122,1230)
+   +show(badge(532,122,154,'Deploy',green),1570)
+   +show(text(320,206,'Azure Pipelines',24,muted),1810)
  }else if(key==='sentry'){
   art=text(320,38,['3 requested in Git','2 configured in Kubernetes','1 available to serve'][k],28)
   +many(3,i=>{let x=145+i*175,missing=k>0&&i===2,failed=k===2&&i===1
@@ -454,8 +453,8 @@ function diagram(key,k){
    return show(badge(115,y,158,'Repo '+['A','B','C'][i]),i*110)+ (k?show(line('M200 '+y+'C275 '+y+' 225 131 310 131',blue,3),250+i*120,'draw'):show(dot(240,y,10,orange)+dot(278,y,10,blue),320+i*110))})
   if(k)art+=show(dot(320,131,19,orange)+text(320,187,'App',22),600)
   if(k===1)art+=show(text(491,123,'Webhook',27)+text(491,161,'GraphQL',25,blue),830)
-  if(!k)art+=text(466,121,'115+ repos',32)+text(466,161,'Separate issues',22,muted)
-  if(k===2)art+=bridge(353,412,131,800)+show(rect(430,30,162,154)+many(6,i=>rect(445+80*(i%2),45+Math.floor(i/2)*44,52,30,i%3?blue:orange,4))+text(510,225,'500+ linked',24),1110)
+  if(!k)art+=text(466,121,'15 repos',32)+text(466,161,'Separate issues',22,muted)
+  if(k===2)art+=bridge(353,412,131,800)+show(rect(430,30,162,154)+many(6,i=>rect(445+80*(i%2),45+Math.floor(i/2)*44,52,30,i%3?blue:orange,4))+text(510,225,'Board synced',24),1110)
  }else if(key==='amazon'&&k===1){
   art=many(3,i=>show(badge(109+i*210,45,159,['Edit','Save','Confirm'][i],i===2?orange:blue),i*370)
    +(i<2?bridge(194+i*210,232+i*210,45,210+370*i):''))
@@ -511,7 +510,7 @@ function diagram(key,k){
     +show(dot(320,128,24,orange)+text(320,66,'Webhook',22)+text(320,195,'GraphQL',22),1380)
     +bridge(354,414,128,1570)+show(rect(430,29,171,151),1810)
     +many(6,i=>show(rect(447+i%2*76,43+Math.floor(i/2)*44,61,31,i%3?blue:orange),1950+i*145,'pop'))
-    +show(text(513,221,'500+ linked',24,green),2790)
+    +show(text(513,221,'Board synced',24,green),2790)
   }else if(k===1){
    art=badge(115,128,182,'Request')+text(115,198,'Version tag',22,muted)
     +many(2,i=>{let y=67+i*122
@@ -526,7 +525,7 @@ function diagram(key,k){
    art=badge(116,63,186,'Issues')+badge(116,191,186,'Pull requests')
     +show(line('M212 63Q257 63 257 128M212 191Q257 191 257 128H310',blue,3),290,'draw')
     +show(dot(308,128,36,blue)+text(308,136,'SQL',22,'#10202a'),910,'pop')+bridge(348,384,128,1180)
-    +many(3,i=>show(badge(500,59+69*i,211,['Deploy frequency','Cycle time','Recovery time'][i],green),1650+350*i))
+    +many(3,i=>show(badge(500,59+69*i,211,['Deploy frequency','Lead time','Defect rate'][i],green),1650+350*i))
   }
  }else if(key==='providence'){
   if(k===1){

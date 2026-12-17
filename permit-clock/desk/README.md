@@ -39,3 +39,37 @@ The input is an array of 1–50 objects. Each needs a measure ID, metric (mean, 
 - A match means agreement with a fixed transcription dated 16 December 2026. Reopen the original report to check revisions, rounding and definitions. The desk does not fetch live changes.
 - No automatic policy judgments, causality, inferred sample sizes or national rankings. The audit is a downloadable working record, not a signed attestation.
 - The test suite covers all 676 ordered pairs, including self-comparisons, along with invalid inputs and mutations of period, value and unit. Those cases test the rules, not real-world extraction accuracy.
+
+## Model evaluation
+
+[Run ten source checks in your browser](https://sadhik.dev/permit-clock/desk/#checks). Expand each case to see its draft, expected correction and municipal source. The samples deliberately include wrong numbers. No credentials or model calls are involved in these checks.
+
+There are two independent questions. Did extraction preserve what the draft actually said? Does the cited public record support it? The model sees a register of measure IDs, places, categories and milestones. It never receives the expected answers, numeric values or per-case labels in its instructions. The checker resolves source URLs locally. It cannot verify facts outside this snapshot.
+
+From this directory, use Node 24 or later. No package installation is needed.
+
+```sh
+node --test evaluate.test.mts
+node evaluate.mts replay
+```
+
+Replay checks ten prepared structured inputs against hand-labelled outcomes. It bypasses extraction. The transport tests use simulated responses. Two additional cases in live mode require abstention for an unknown city and a missing period.
+
+### Optional provider calls
+
+Set OPENAI_API_KEY privately in your terminal and set MODEL to a Responses API model that supports strict structured output. Never put a key in the website, a browser request or a committed file. The following commands send text to OpenAI and can incur charges. Use public text only.
+
+```sh
+# Twelve independent requests to the selected model
+node evaluate.mts live "$MODEL" > results.json
+
+# One request for a short public draft
+node evaluate.mts extract "$MODEL" draft.txt > claims.json
+node check.js claims.json
+```
+
+In the desk, use **Import claims** to review a nonempty claims array. An empty array means no claims were extracted. It does not endorse the text. A reviewer must still check for omissions. Never publish a model result automatically.
+
+Compare each model on the same cases. The JSON reports exact field matches, correct measure IDs, checker decisions, elapsed milliseconds and token counts. A correct decision with a wrong source or value fails. Source selection checks IDs, not the truth of the original report. Optionally set INPUT_USD_PER_MILLION and OUTPUT_USD_PER_MILLION to estimate cost using flat token rates. Missing pricing produces null. Discounts, caching and other fees are excluded.
+
+Exit codes are 0 for a successful run, 1 for evaluation mismatches, 2 for setup, transport or schema errors. Live evaluation stops on a provider error. No automatic retries. The 12 examples are a small regression suite, not a production accuracy estimate.
