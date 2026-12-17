@@ -19,7 +19,7 @@ function select(i){
   return '<button aria-pressed="'+(i===j)+'" data-i="'+j+'"><span class="tag '+state+'">'+statusName[state]+'</span><b>'+r.rows[0].name+(r.rows.length===2&&claims[j].metric==='gap'?' · '+(r.rows[0].city===r.rows[1].city?r.rows[1].name:r.rows[1].city):'')+'</b><span>'+r.rows[0].city+' / '+r.label+' · '+(decisions[j]==='included'?r.correct:r.draft)+'</span></button>'
  }).join('')
  const r=results[i],state=decisions[i]||r.status
- const max=Math.max(...r.rows.map(x=>Math.max(x.value,x.target||0)),1)
+ const max=Math.max(...r.rows.map(x=>claims[i].metric==='target'?x.target:x.value),1)
  const chart=r.rows.map((x,j)=>{
   const same=r.rows.length>1&&x.stage===r.rows[1-j].stage
   const name=same?(x.city===r.rows[1-j].city?x.name:x.city):x.stage
@@ -71,7 +71,10 @@ function openBrief(){
  const items=results.filter((r,i)=>decisions[i]==='included')
  const stats=items.length+' included · '+decisions.filter(d=>d==='excluded').length+' excluded · '+decisions.filter(d=>!d).length+' pending'
  $('stats').textContent=stats
- $('preview').textContent=items.length?'# Housing approvals — research notes\n\nPermit Clock · 16 Dec 2026 snapshot · '+origin+'\n'+stats+'\n\n'+items.map((r,i)=>'## '+(i+1)+'. '+r.text+'\n'+r.rows.map(x=>'- '+x.city+' / '+x.section+' ('+x.period+'), '+x.name+' — '+x.stage+'. '+x.note).join('\n')+'\n'+r.sources.join('\n')).join('\n\n')+'\n\nSelected municipal figures only. Check the original definitions and observation windows before publication.':'Include a finding to start your brief. The audit log records all decisions.'
+ const refs=[...new Map(items.flatMap(r=>r.rows.map(x=>[x.url,x]))).values()]
+ const notes=items.map(r=>'- '+r.text+' '+r.sources.map(url=>'['+(refs.findIndex(x=>x.url===url)+1)+']').join(' ')).join('\n\n')
+ const citations=refs.map((x,i)=>'['+(i+1)+'] '+x.city+' / '+x.section+' ('+x.period+'). '+x.note+'\n'+x.url).join('\n\n')
+ $('preview').textContent=items.length?'# Housing approvals — research notes\n\nPermit Clock · 16 Dec 2026 snapshot · '+origin+'\n'+stats+'\n\n'+notes+'\n\n## Sources and definitions\n\n'+citations+'\n\nSelected municipal figures only. Check the original definitions and observation windows before publication.':'Include a finding to start your brief. The audit log records all decisions.'
  $('copy').disabled=$('md').disabled=!items.length
  modal(true)
 }

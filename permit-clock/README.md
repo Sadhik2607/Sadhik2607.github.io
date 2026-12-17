@@ -6,6 +6,12 @@
 
 How much time passes before a housing permit is issued? Counting units alone cannot answer that. This independent project was inspired by the distinction in [Build Canada's public tracker, commitment 2477](https://www.buildcanada.com/tracker/commitments/2477). No affiliation or claim about the current status of that commitment.
 
+## Review before publishing
+
+[Try the briefing desk](https://sadhik.dev/permit-clock/desk/) · [Run the checker from the command line](desk/README.md)
+
+A draft cites the right report but uses permission to start as the time to issuance. The desk surfaces both rows, proposes a correction, then catches a cross-city comparison that cannot be repaired by changing a number. Work through the draft and export the resulting brief and JSON audit. The checker uses the snapshot below and makes no network requests to an AI provider.
+
 ## A minute with the product
 
 1. Start with [two Calgary building permit groups](https://sadhik.dev/permit-clock/#compare/infill/green). In Q3 2026, the city's average was 18 calendar days for infill and 2 for greenfield. The 16-day gap is descriptive. The records do not identify its cause.

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Permit Clock · Browser checks</title>
+<style>body{font:16px/1.5 system-ui;margin:4vw;color:#101e3a}iframe{border:0;height:810px;transform:scale(.55);transform-origin:top left}pre{white-space:pre-wrap}</style>
+<h1>Browser checks</h1><p>Runs the sample workflow at three viewport widths. All decisions stay inside the test frame.</p>
+<pre role="status" id="log"></pre><iframe title="Sample review"></iframe>
+<script>
+const frame=document.querySelector('iframe')
+const log=s=>document.getElementById('log').textContent+=s+'\n'
+function check(ok,s){if(!ok)throw Error(s)}
+async function run(w,url,fn){
+ frame.style.width=w+'px'
+ await new Promise(resolve=>{frame.onload=resolve;frame.src=url})
+ const d=frame.contentDocument
+ const el=id=>d.getElementById(id)
+ const fit=()=>check(d.documentElement.scrollWidth<=w+1,'width '+d.documentElement.scrollWidth)
+ try{fit();fn(el,d,fit);log('PASS  '+w+'px  '+url)}
+ catch(e){log('FAIL  '+w+'px  '+url+'  '+e.message)}
+}
+async function suite(){
+ for(const w of [320,390,1280]){
+ await run(w,'./',(el,d,fit)=>{
+ const click=id=>el(id).click()
+ check(el('review').innerText.includes('18 calendar days'),'correction')
+ click('accept');fit();check(el('accept').hidden,'hold')
+ click('omit');fit();click('accept');click('accept')
+ const brief=el('preview').textContent
+ check(el('modal').open&&brief.includes('3 included')&&brief.includes('18 calendar days')&&brief.includes('47%')&&!brief.includes('19 calendar days')&&brief.includes('www.calgary.ca'),'brief')
+ el('modal').close();click('undo');click('import')
+ el('input').value='[{}]';click('load');check(el('err').textContent,'invalid JSON structure')
+ el('input').value=JSON.stringify([{measure:'green',metric:'mean',value:2,unit:'calendar days',period:'Q3 2026'}])
+ click('load');check(el('progress').textContent==='0 / 1 reviewed','import')
+ })
+ await run(w,'../',(el,d)=>check(d.querySelector('[data-rec]'),'city reports'))
+ await run(w,'../../#housing',(el,d)=>{
+ check(d.querySelector('#housing a').pathname.endsWith('/desk/'),'demo link')
+ d.querySelector('#housing button').click();check(el('clock').open,'case study')
+ })
+ }
+ for(const w of [390,1280]){
+ await run(w,'../../catchment/',el=>{
+ const before=el('outAdded').textContent
+ el('inHomes').value='10';el('inHomes').dispatchEvent(new Event('input',{bubbles:true}))
+ check(before!==el('outAdded').textContent,'calculator')
+ })
+ await run(w,'../../ask-victoria/',(el,d)=>{
+ d.querySelector('[data-try]').click()
+ check(el('askinput').value&&el('answer').textContent.trim().length>30,'parcel question')
+ })
+ }
+ log('Complete')
+}
+suite().catch(e=>log('ERROR '+e.message))
+</script></html>

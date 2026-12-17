@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sadhik Ahamed — Cloud &amp; Security Engineer</title>
-<meta name="description" content="Sadhik Ahamed, Cloud &amp; Security Engineer at Absolute Security in Victoria, BC. Case studies in Azure automation, Kubernetes, GPU inference and developer tools.">
+<meta name="description" content="Sadhik Ahamed, Cloud &amp; Security Engineer at Absolute Security in Victoria, BC. I build tools for public data, cloud infrastructure and GPU inference.">
 <meta name="theme-color" content="#102436">
 <meta property="og:title" content="Sadhik Ahamed — Cloud &amp; Security Engineer">
-<meta property="og:description" content="Engineering work from Azure image pipelines to FLUX inference on a single GPU.">
+<meta property="og:description" content="Try Permit Clock, explore a GPU benchmark or see how I automate software releases.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sadhik.dev/">
 <link rel="canonical" href="https://sadhik.dev/">
@@ -31,6 +31,28 @@
 #about .lead{max-width:24ch;text-wrap:balance}
 #about p:not(.lead){max-width:55ch;text-wrap:pretty}
 @media(max-width:560px){#more-work{gap:12px}#more-work nav{gap:2px 20px}#more-work a{font-size:16px}}
+
+
+#housing{display:grid;grid-template-columns:1fr 1.07fr;background:#e7eefb;color:#102958;border-radius:16px;overflow:hidden;margin-bottom:4vw;position:relative;isolation:isolate;scroll-margin-top:24px}
+#housing .story{padding:clamp(25px,4vw,76px);padding-right:0;align-self:center}
+#housing small{color:#144cbe;text-transform:uppercase;font-size:12px;letter-spacing:.075em}
+#housing h3{font-size:clamp(38px,4.6vw,83px);letter-spacing:-.07em;line-height:1.01;margin:22px 0}
+#housing p{font-size:clamp(17px,1.4vw,24px);line-height:1.5;max-width:42ch}
+#housing .links{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;margin-top:28px}
+#housing a,#housing button{font-weight:600;font-size:16px;gap:12px}
+#housing a{background:#124acb;color:white;padding:14px 20px;border-radius:40px;transition:background .3s}
+#housing a:hover{background:#102958}
+#housing button{border-bottom:1px solid currentColor;padding:6px 0}
+#housing figure{display:grid;align-content:center;min-width:0;position:relative;padding:2vw}
+#housing img{width:100%;mix-blend-mode:multiply;transition:transform .7s var(--ease)}
+#housing:hover img{transform:translateY(-5px)}
+#housing figcaption{display:flex;align-items:center;gap:10px 20px;justify-content:center;flex-wrap:wrap;font:13px ui-monospace,monospace}
+#housing b{color:#1044b6}
+#housing figcaption span:after{content:"";display:block;height:3px;background:#174ed3;margin-top:7px;transform-origin:left}
+#housing figcaption span:first-child:after{width:66.66%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){#housing figcaption span:after{animation:ink linear both;animation-timeline:view();animation-range:entry 0% cover 24%}}}
+@keyframes ink{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:800px){#housing{grid-template-columns:1fr;margin-bottom:34px}#housing .story{padding:24px 22px 0}#housing h3{margin:15px 0}#housing figure{padding:10px 10px 22px}#housing figcaption{font-size:11px;gap:10px}#housing .links{gap:10px 16px;margin-top:20px}#housing a,#housing button{font-size:14px}#housing a{padding:12px 15px}}
 </style><style>@media(prefers-reduced-motion:no-preference){#clock[open] .clockBar{animation:clockGrow .75s ease both}@keyframes clockGrow{from{transform:scaleX(0)}}}</style></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -60,8 +82,17 @@
 <div class="opts"><button id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button><button id="motion" aria-label="Pause motion" title="Pause motion"><i></i></button></div></div></div>
 <main id="main">
 <section id="work"><div class="heading"><h2>Selected work<sup>07</sup></h2><div class="views"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg></button><button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button></div></div>
+<div id="housing">
+<div class="story"><small>Featured project &nbsp; / &nbsp; Permit Clock</small>
+<h3>12 days or 18?</h3>
+<p>Both numbers come from the same Calgary report. One tells you when construction can start. The other tells you when a permit is issued.</p>
+<p style="margin-top:.8em">I built a tool that catches the mix-up before it lands in a briefing. Try it on four sample claims.</p>
+<div class="links"><a href="/permit-clock/desk/">Review a draft <svg aria-hidden="true"><use href="#arrow"/></svg></a><button aria-haspopup="dialog" data-id="clock">Case study</button></div></div>
+<figure><img src="/permit-clock/block.svg" width="610" height="340" style="height:auto" alt="Architectural drawing of a neighbourhood under construction"><figcaption><span>Start allowed · <b>12d</b></span><span>Permit issued · <b>18d</b></span></figcaption><div style="font-size:12px;text-align:center;margin-top:10px">Calgary infill homes · Q3 2026 averages in calendar days</div></figure>
+</div>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin:-1.5vw 0 4vw;padding-bottom:24px;border-bottom:1px solid var(--rule)">
+<small>More civic tools</small><a href="/ask-victoria/">Ask Victoria 2050 &nbsp; ↗</a><a href="/catchment/">Catchment Change Watch &nbsp; ↗</a><a href="/permit-clock/">Permit data explorer &nbsp; ↗</a></div>
 <div id="projects"><button class="project" aria-haspopup="dialog" data-id="study"><span class="cover"><span aria-hidden="true" class="art a0"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>FLUX.2 inference lab</strong><small>GPU performance</small></span><span class="by">36% lower P95 latency on one GPU</span></button>
-<button class="project" aria-haspopup="dialog" data-id="clock"><span class="cover"><span aria-hidden="true" class="art" style="background:#edf4ff url(/permit-clock/block.svg) center/95% auto no-repeat"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Permit Clock</strong><small>Civic data</small></span><span class="by">Which housing approval times can you compare?</span></button>
 <button class="project" aria-haspopup="dialog" data-id="azure"><span class="cover"><span aria-hidden="true" class="art a1"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Azure image pipeline</strong><small>Cloud infrastructure</small></span><span class="by">Absolute Security · Image delivery to five regions</span></button>
 <button class="project" aria-haspopup="dialog" data-id="billing"><span class="cover"><span aria-hidden="true" class="art coast"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>Day Five</strong><small>Data migration</small></span><span class="by">Catching billing errors before a migration</span></button>
 <button class="project" aria-haspopup="dialog" data-id="boards"><span class="cover"><span aria-hidden="true" class="art a2"></span><span class="jump"><svg aria-hidden="true"><use href="#arrow"/></svg></span></span><span class="cap"><strong>GitHub project automation</strong><small>Developer tools</small></span><span class="by">BC Pension · One board across 115+ repositories</span></button>
@@ -199,7 +230,7 @@
 <div data-story="town"></div>
 <p>Two houses on Gladstone Avenue can have different planning designations. I wanted to know why the answer changes when you move a few doors down.</p>
 <h3>Start with a parcel</h3><p>I mapped 15 parcels in Fernwood and James Bay and connected them to Victoria’s planning documents. Each answer points back to a source page so you can check the wording yourself.</p>
-<h3>Know the limits</h3><p>I checked the rule-based prototype against 20 questions. Its answers cover only those parcels and don’t establish permission to build. The model here illustrates how to pick out an individual property.</p><div class="actions"><a href="https://github.com/Sadhik2607/Ask-Victoria-2050">Explore the repository ↗</a></div><button class="next" data-id="study">Next project <b>FLUX.2 inference lab <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
+<h3>Know the limits</h3><p>I checked the rule-based prototype against 20 questions. Its answers cover only those parcels and don’t establish permission to build. The model here illustrates how to pick out an individual property.</p><div class="actions"><a href="/ask-victoria/">Try a parcel ↗</a><a href="https://github.com/Sadhik2607/Ask-Victoria-2050">Explore the repository ↗</a></div><button class="next" data-id="study">Next project <b>FLUX.2 inference lab <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>
 <dialog id="sentry" aria-labelledby="sentry-title">
 <form method="dialog"><button class="close" aria-label="Close"></button></form><article>
 <p class="label">Independent project · Kubernetes</p><h2 id="sentry-title">How many copies are actually running?</h2>
@@ -222,6 +253,8 @@
 <p>Calgary reported two averages for infill homes in Q3 2026. Permission to start took 12 calendar days. Permit issuance took 18. Comparing those figures as if they meant the same thing would tell the wrong story.</p>
 <div style="background:#eef4ff;color:#153268;padding:24px;border-radius:14px;font-size:16px">Permission to start · 12 days<div style="width:66.67%;height:12px;background:#164ed5;margin:10px 0 22px;transform-origin:left" class="clockBar"></div>Permit issued · 18 days<div style="height:12px;background:#153268;margin:10px 0;transform-origin:left" class="clockBar"></div></div>
 <h3>Check before comparing</h3><p>I collected 26 measures across four Canadian cities. The comparison tool checks the milestone, reporting period and units before calculating a gap. Each brief links back to the municipal reports.</p>
+<h3>Review a draft</h3><p>A writer or an AI assistant can propose a set of claims. I use the same checks in the browser and on the command line to flag mismatched values and block comparisons that don’t hold up. The reviewer chooses what goes into the brief and can download a record of those decisions.</p>
+<div class="actions"><a href="/permit-clock/desk/">Try the briefing desk ↗</a><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/permit-clock/desk">Inspect the checks ↗</a></div>
 <h3>Bring your own data</h3><p>I also built a local CSV analyser that separates open applications and invalid rows before calculating median and 90th percentile decision times.</p>
 <div class="actions"><a href="/permit-clock/#compare/start-infill/infill">Check the two clocks ↗</a><a href="/permit-clock/#audit">Analyse a file ↗</a></div>
 <button class="next" data-id="azure">Next project <b>Azure image pipeline <svg aria-hidden="true"><use href="#right"/></svg></b></button></article></dialog>

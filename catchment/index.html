@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Catchment Change Watch — Housing → Schools forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --bg2:#f1efe9; --card:#ffffff; --ink:#101613; --muted:#5c6862; --line:#e2ded2;
+  --teal:#0b4f43; --teal-bright:#0e6b5a; --teal2:#e6f0ec; --gold:#9a6d12; --gold-bg:#fdf6e3; --red:#b42318; --red-bg:#fdf0ee;
+  --radius:16px; --shadow:0 12px 32px rgba(16,22,19,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1210; --bg2:#171d1a; --card:#18201c; --ink:#edf2ee; --muted:#a3b3ab; --line:#2b3530; --teal:#5fd1b8; --teal-bright:#5fd1b8; --teal2:#162e29; --gold:#e9b954; --gold-bg:#2c2310; --red:#ff9a8f; --red-bg:#331c1a; --shadow:none; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;overflow-x:hidden}
+a{color:var(--teal-bright)} button{font:inherit;min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:10px}
+h3{font-size:1.15rem}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.82rem}.muted{color:var(--muted)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.src{font-size:.74rem;color:var(--muted);font-family:"IBM Plex Mono",monospace;line-height:1.5;display:block;overflow-wrap:anywhere}
+.hero{padding:40px 0 30px}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.4rem);font-weight:900;margin:0 0 14px;max-width:22ch}
+.hero h1 em{font-style:normal;color:var(--teal-bright);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.lede{font-size:1.18rem;color:var(--muted);max-width:60ch;margin:0}.lede strong{color:var(--ink)}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.principle{border-left:4px solid var(--teal-bright);padding:6px 0 6px 18px;margin:22px 0;font-size:1.05rem}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0;box-shadow:var(--shadow);margin-top:14px;overflow:hidden}
+.case>summary{list-style:none;cursor:pointer;padding:20px 22px;font-size:1.02rem;line-height:1.5;min-height:44px}
+.case>summary::-webkit-details-marker{display:none}
+.case>summary strong{font-family:"Fraunces",serif;font-size:1.2rem;display:block;margin-bottom:2px}
+.case-body{padding:0 22px 22px;border-top:1px solid var(--line)}
+.case-body ul{margin:10px 0 0;padding-left:18px}
+.case-body li{margin:5px 0}
+.statgrid{display:grid;gap:12px;margin-top:14px}@media(min-width:760px){.statgrid{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--bg2);border-radius:12px;padding:14px}.stat strong{font-size:1.45rem;font-family:"Fraunces",serif;display:block;line-height:1.15}
+.stat span{font-size:.88rem;color:var(--muted)}
+.callout{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.97rem}
+.callout.gold{background:var(--gold-bg)} .callout.red{background:var(--red-bg)} .callout.teal{background:var(--teal2)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:99px;margin:2px 4px 2px 0}.tag.over{background:var(--red-bg);color:var(--red)}.tag.proj{background:var(--gold-bg);color:var(--gold)}.tag.scen{background:var(--teal2);color:var(--teal-bright)}.tag.unver{background:var(--bg2);color:var(--muted)}
+.flabel{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.76rem;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:12px;line-height:1.5;overflow-wrap:anywhere}
+/* calculator */
+.calc-grid{display:grid;gap:20px;margin-top:18px}@media(min-width:760px){.calc-grid{grid-template-columns:1fr 1fr}}
+.field label{font-weight:700;display:block;margin-bottom:6px;font-size:1rem}
+.field input,.field select{width:100%;min-height:56px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.08rem}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pbtn{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:.9rem;text-align:left}
+.pbtn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme: dark){.pbtn[aria-pressed="true"]{color:#0e1210}}
+.calc-out{background:var(--teal2);border-radius:14px;padding:20px}
+.verdict{font-family:"Fraunces",serif;font-size:clamp(1.9rem,4.5vw,2.6rem);font-weight:900;line-height:1.05;margin:0}
+.verdict.over{color:var(--red)}
+.verdict.ok{color:var(--teal-bright)}
+.calc-out .big{font-family:"Fraunces",serif;font-size:2rem;font-weight:900;line-height:1.1}
+.calc-out table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}.calc-out td{padding:8px 4px;border-bottom:1px solid var(--line)}.calc-out td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.live-line{background:var(--teal2);border-radius:10px;padding:14px 16px;font-weight:600;font-size:1.02rem;margin:16px 0 0}
+.mrow{display:grid;grid-template-columns:96px 1fr 62px;gap:10px;align-items:center;margin-top:10px;font-size:.88rem;font-weight:600}
+.mrow .mv{text-align:right;font-variant-numeric:tabular-nums}
+.mtrack{height:16px;background:var(--bg);border-radius:99px;overflow:hidden}
+.mfill{height:100%;border-radius:99px;background:var(--teal-bright);transition:width .18s ease}
+.mfill.hot{background:var(--red)}
+@media (prefers-reduced-motion: reduce){.mfill{transition:none} html{scroll-behavior:auto}}
+.yield{width:100%;border-collapse:collapse;margin-top:14px;font-size:.93rem}.yield th,.yield td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}.yield th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.yield td.num,.yield th.num{text-align:right;font-variant-numeric:tabular-nums}
+.data{width:100%;border-collapse:collapse;margin-top:14px;font-size:.93rem}.data th,.data td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}.data th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.data td.num,.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.yield,.data{font-size:.8rem}.yield th,.yield td,.data th,.data td{padding:7px 5px}}
+.clock{display:grid;gap:12px;margin-top:14px}@media(min-width:760px){.clock{grid-template-columns:repeat(4,1fr)}}
+.tl{list-style:none;margin:18px 0 0;padding:0}.tl li{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.tl .when{font-family:"IBM Plex Mono",monospace;font-size:.84rem;font-weight:600;color:var(--teal-bright)}.tl li.now .when{color:var(--red)}.badge-now{font-size:.7rem;background:var(--red);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+@media(max-width:560px){.tl li{grid-template-columns:1fr;gap:4px}}
+.conflict-grid{display:grid;gap:14px;margin-top:16px}@media(min-width:900px){.conflict-grid{grid-template-columns:repeat(3,1fr)}}
+.conflict-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.conflict-card h3{font-size:1.12rem;line-height:1.25;margin-bottom:12px}
+.cf-row{border-top:1px solid var(--line);padding:10px 0}
+.cf-row:first-of-type{border-top:none;padding-top:2px}
+.cf-label{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-bright);font-weight:600;margin-bottom:3px}
+.cf-row p{margin:0;font-size:.94rem;line-height:1.55}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-top:16px}
+.rules ul{margin:10px 0 0;padding-left:18px}
+.rules li{margin:6px 0;font-size:.96rem;line-height:1.55}
+.verdict-strip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 22px;margin:0 0 6px}
+.verdict-strip div{padding:11px 0;font-weight:700;font-size:1.02rem;line-height:1.45;border-top:1px solid var(--line)}
+.verdict-strip div:first-child{border-top:none}
+.case>summary .src{margin-top:5px}
+.cf-rec{background:var(--teal2);border-radius:10px;padding:12px 14px;margin-bottom:6px;border-top:none}
+.cf-rec p{font-size:1rem;line-height:1.5}
+.known{display:grid;gap:14px;margin-top:16px}@media(min-width:760px){.known{grid-template-columns:1fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.panel ul{margin:10px 0 0;padding-left:18px;font-size:.95rem}
+.how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.how>summary{list-style:none;cursor:pointer;padding:22px;font-family:"Fraunces",serif;font-size:1.6rem;font-weight:900;min-height:44px}
+.how>summary::-webkit-details-marker{display:none}
+.how-body{padding:0 22px 22px}
+.sub{border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden;background:var(--bg)}
+.sub>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;font-size:1.02rem;min-height:44px;background:var(--card)}
+.sub>summary::-webkit-details-marker{display:none}
+.sub-body{padding:4px 18px 18px}
+.sub-body .case{box-shadow:none}
+footer{padding:38px 0 60px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div style="font-size:.92rem;margin-bottom:1.4rem"><a style="color:inherit" href="https://sadhik.dev/#housing">← Sadhik Ahamed</a> &nbsp; / &nbsp; Catchment Change Watch &nbsp; · &nbsp; <a style="color:inherit" href="https://github.com/Sadhik2607/Catchment-Change-Watch">Source code ↗</a></div>
+  <h1>How many more students <em>could this school fit?</em></h1>
+  <p class="lede">Change the number and type of homes to see how estimated enrolment shifts against school capacity. These are illustrative scenarios using a November 22, 2026 snapshot. School assignments and future enrolment remain uncertain.</p>
+</header>
+
+<div class="verdict-strip" aria-label="Headline verdicts">
+  <div>SD62 district projection · Above 120% by 2027.</div>
+  <div>Queen Alexandra scenario · Model the effect of 1,082 homes.</div>
+  <div>Kingsway proposal · Which school would serve the new homes?</div>
+</div>
+
+<!-- 2. THE TOOL -->
+<section id="calculator" style="border-top:none;padding-top:10px" aria-labelledby="calc-h">
+  <h2 id="calc-h" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Yield calculator</h2>
+  <div class="chart-box">
+    <div class="field"><label for="inSchool">School</label>
+      <select id="inSchool">
+        <option value="queen" data-e="142" data-cap="262" selected>Queen Alexandra Elementary — 142 enrolled / 262 operating capacity</option>
+        <option value="millstream" data-e="335" data-cap="199">Millstream Elementary — 335 enrolled / 199 operating capacity</option>
+        <option value="belmont" data-e="1705" data-cap="1200">Belmont Secondary — 1,705 enrolled / 1,200 operating capacity</option>
+        <option value="royalbay" data-e="1725" data-cap="1400">Royal Bay Secondary — 1,725 enrolled / 1,400 operating capacity</option>
+        <option value="cunningham" data-e="428" data-cap="598">Cunningham — 428 enrolled / 598 operating capacity</option>
+        <option value="weir" data-e="379" data-cap="421">Weir — 379 enrolled / 421 operating capacity</option>
+        <option value="maccorkindale" data-e="294" data-cap="444">MacCorkindale — 294 enrolled / 444 operating capacity</option>
+      </select>
+    </div>
+    <div class="calc-grid">
+      <div>
+        <div class="field"><label for="inType">Housing type</label>
+          <select id="inType">
+            <option value="0.05" selected>High-rise apartment — 0.05 students / home</option>
+            <option value="0.08">Walk-up / low-rise apartment — 0.08 (range 0.07–0.09)</option>
+            <option value="0.18">Townhouse — 0.18 students / home</option>
+            <option value="0.28">Rowhouse — 0.28 students / home</option>
+            <option value="0.28">Co-op &amp; non-profit — 0.28 students / home</option>
+            <option value="0.31">Duplex — 0.31 students / home</option>
+            <option value="0.37">Single family — 0.37 students / home</option>
+          </select>
+        </div>
+        <div class="field" style="margin-top:14px"><label for="inHomes">Number of homes</label><input type="number" id="inHomes" min="0" step="1" value="1082" inputmode="numeric"></div>
+        <div class="field" style="margin-top:14px"><label for="inEnrol">School enrolment today (students)</label><input type="number" id="inEnrol" min="0" step="1" value="142" inputmode="numeric"></div>
+        <div class="field" style="margin-top:14px"><label for="inCap">School operating capacity (seats)</label><input type="number" id="inCap" min="1" step="1" value="262" inputmode="numeric"></div>
+        <p class="live-line" id="liveLine" aria-live="polite">1,082 high-rise homes add ≈54 students → 196 students · 74.8% of capacity · does not tip over</p>
+        <div class="presets" role="group" aria-label="Load a preset scenario">
+          <button class="pbtn" type="button" data-preset="kingsway" aria-pressed="true">Kingsway — 1,082 high-rise homes → ≈54 students</button>
+          <button class="pbtn" type="button" data-preset="broadway" aria-pressed="false">1780 E Broadway — 1,044 high-rise homes → ≈52 students</button>
+          <button class="pbtn" type="button" data-preset="vcc" aria-pressed="false">VCC — 3,300 high-rise homes → ≈165 students, tips Queen Alexandra over</button>
+          <button class="pbtn" type="button" data-preset="millstream" aria-pressed="false">Millstream today — no new homes, already 168%</button>
+        </div>
+        <p class="muted" style="font-size:.88rem;margin:12px 0 0">Presets are <strong>illustrative applications of the published factor, not district forecasts</strong>. The Broadway and VCC presets pair the homes with Queen Alexandra's published enrolment and capacity as a scenario only; their catchments are not verified. Preset sources differ in strength: Kingsway homes as reported by Daily Hive, Nov 19, 2026 (news reporting, as summarised by voche.me); 1780 E Broadway homes from City of Vancouver, Shape Your City (official city document); VCC homes from Vancouver Community College's own announcement, Jul 24, 2023 — the college's own proposal, not yet rezoned. Yield rates: Vancouver School Board, Enrolment Update Report 2025, Jun 16, 2025, Figure 23.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="verdict ok" id="outVerdict">Does not tip over</p>
+        <p style="margin:8px 0 0;font-weight:600" id="calcTitle">Kingsway — 1,082 high-rise homes vs. Queen Alexandra</p>
+        <div class="big" style="margin-top:10px">+<span id="outAdded">54</span> <span style="font-size:1rem;font-weight:600">students added</span></div>
+        <div class="mrow"><span>Today</span><div class="mtrack"><div class="mfill" id="barNow" style="width:54.2%"></div></div><span class="mv" id="barNowVal">54.2%</span></div>
+        <div class="mrow"><span>With homes</span><div class="mtrack"><div class="mfill" id="barNew" style="width:74.8%"></div></div><span class="mv" id="barNewVal">74.8%</span></div>
+        <table>
+          <tr><td>Students added (homes × yield)</td><td id="outAdded2">≈54</td></tr>
+          <tr><td>New enrolment</td><td id="outNewEnrol">196</td></tr>
+          <tr><td>New utilisation</td><td id="outNewPct">74.8%</td></tr>
+          <tr><td>Tips over 100%?</td><td id="outTip">No — 66 seats to spare</td></tr>
+        </table>
+        <p style="margin:12px 0 0;font-size:.9rem">Change any number — homes, type, enrolment, capacity — and every figure above updates as you type.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THREE CASES -->
+<section id="cases" aria-labelledby="cases-h">
+  <h2 id="cases-h">Three cases</h2>
+
+  <details class="case">
+    <summary><strong>SD62 district</strong>Already 117% full — over 120% by 2027.<span class="src">Sources: SD62 enrolment &amp; capacity, Nov 2026 · SD62 Financial Plan, as summarised by trustee Jeff Bateman, Nov 2025</span></summary>
+    <div class="case-body">
+      <p style="margin:14px 0 0">SD62 already runs at <strong>14,543 students, 117% of operating capacity</strong>, with <strong>19 of 26 schools</strong> that have capacity figures sitting over capacity. The projection in the SD62 Financial Plan, as summarised by trustee Jeff Bateman — a secondary summary, not a direct quote from the plan, and not a forecast of this page — has utilisation passing <strong>120% by 2027</strong> and <strong>130% by 2032</strong>, on roughly <strong>4.3% annual growth, about 400 new students per year</strong>, requiring <strong>50+ additional portables</strong>.</p>
+      <p style="margin:12px 0 0"><strong>Inside the district:</strong> Millstream Elementary is already at <strong>168%</strong> (335 students / 199 operating capacity); Belmont Secondary is at <strong>142%</strong> (1,705 / 1,200) and Royal Bay Secondary at <strong>123%</strong> (1,725 / 1,400), with the 2027–2030 gap years before the new Langford secondary opens in Fall 2030.</p>
+      <div class="statgrid">
+        <div class="stat"><strong>14,543</strong><span>students district-wide · 117% of operating capacity</span></div>
+        <div class="stat"><strong>~400 / yr</strong><span>projected new students · ~4.3% annual growth (SD62 Financial Plan, as summarised by trustee Jeff Bateman)</span></div>
+        <div class="stat"><strong>130%+</strong><span>projected utilisation by 2032 · 50+ more portables (SD62 Financial Plan, as summarised by trustee Jeff Bateman)</span></div>
+      </div>
+      <div class="statgrid">
+        <div class="stat"><strong>168%</strong><span>Millstream Elementary — 335 students / 199 operating capacity · facility condition: Critical</span></div>
+        <div class="stat"><strong>155%</strong><span>Ruth King Elementary — 452 students / 291 capacity</span></div>
+        <div class="stat"><strong>151%</strong><span>Sangster Elementary — 306 students / 203 capacity</span></div>
+      </div>
+      <div class="statgrid">
+        <div class="stat"><strong>142%</strong><span>Belmont Secondary — 1,705 students / 1,200 capacity</span></div>
+        <div class="stat"><strong>123%</strong><span>Royal Bay Secondary — 1,725 students / 1,400 capacity</span></div>
+        <div class="stat"><strong>Fall 2030</strong><span>new Langford secondary opens — 2,000 students, 2460 Gateway Road</span></div>
+      </div>
+      <p style="margin:14px 0 0"><strong>The housing behind it:</strong></p>
+      <ul>
+        <li><strong>Royal Bay, Colwood</strong> — developer states a master-planned community of <strong>3,400 residences for 10,000 people</strong>, with two schools, and a <strong>7-acre site reserved for a future 500-student elementary</strong> (developer's own master-plan figure, as announced by the developer — not a verified count).</li>
+        <li><strong>Royal Beach, Colwood</strong> — as announced by the developer, <strong>2,850 homes</strong>, a $1.2B, 15-year buildout (developer's own master-plan figure — not a verified count).</li>
+        <li><strong>Langford</strong> — Statistics Canada 2021 Census: built <strong>5,062 new homes between 2016 and 2021</strong>; population grew <strong>31.8%</strong> over the same census period.</li>
+      </ul>
+      <div class="callout gold"><strong>Reading:</strong> the growth is not a surprise arriving later — the homes are already approved and building. The SD62 Financial Plan, as summarised by trustee Jeff Bateman, says the system passes 120% in 2027. The open question is which individual schools tip first, and that is a per-school, housing-by-housing question.</div>
+      <span class="flabel">Forecast label — End year: 2032 · Source: SD62 Financial Plan, as summarised by trustee Jeff Bateman (updated Nov 2025)</span>
+      <span class="src" style="margin-top:12px">Sources: SD62 district enrolment &amp; capacity figures, Nov 2026 · SD62 Financial Plan, as summarised by trustee Jeff Bateman, updated Nov 2025 · BC Government news release, Oct 1, 2025 (new Langford secondary, 2,000 students, Fall 2030, 2460 Gateway Road) · Royal Bay 3,400 residences / Royal Beach 2,850 homes — developer states / as announced by the developer (GableCraft Homes / Seacliff + Reliance press release via Citified, Jan 24, 2022); developer's own master-plan figures, not verified counts · Statistics Canada 2021 Census (Langford homes &amp; population) — primary source · SD62 school enrolment, capacity &amp; facility-condition figures, Nov 2026</span>
+    </div>
+  </details>
+
+  <details class="case">
+    <summary><strong>Queen Alexandra</strong>1,082 new homes → still 74.8% full, does not tip over.<span class="src">Sources: Vancouver School Board figures, 2024/25 · VSB Enrolment Update Report 2025, Jun 16, 2025, Figure 23</span></summary>
+    <div class="case-body">
+      <div class="statgrid">
+        <div class="stat"><strong>54%</strong><span>142 enrolled / 262 capacity · seismic risk H1 · 136 enrolled in 2023/24</span></div>
+        <div class="stat"><strong>112</strong><span>VSB's own enrolment forecast for this school by 2031 — falling, not rising</span></div>
+        <div class="stat"><strong>1,044</strong><span>purpose-built rental homes in 3 towers approved at 1780 E Broadway (City of Vancouver, Shape Your City, Jun 10, 2025)</span></div>
+      </div>
+      <p style="margin:14px 0 0">Queen Alexandra is the opposite problem: a school at <strong>54% of capacity</strong>, seismic risk <strong>H1</strong>, with the district forecasting enrolment to <em>fall</em> to 112 by 2031. Around it, major housing is moving: <strong>1,044 rental homes approved</strong> at 1780 E Broadway (City of Vancouver, Shape Your City — official city document), and <strong>Vancouver Community College's own announcement</strong> (July 24, 2023) <strong>proposing 3,300+ homes</strong> in a VCC Broadway campus redevelopment — the college's own proposal, <strong>not yet rezoned or approved</strong> — and the <strong>Broadway Subway opening in 2027</strong>.</p>
+      <div class="callout red"><strong>Catchment not verified — stated plainly:</strong> this page does <strong>not</strong> assert that the homes above fall inside Queen Alexandra's catchment. No published source checked for this page assigns them to it. What the calculator shows is only a labelled scenario: <em>if</em> homes of that scale landed in a catchment like this one, at the published yield rate, this is the enrolment they would add.</div>
+      <ul>
+        <li><strong>Scenario:</strong> 1,044 high-rise homes × 0.05 students per unit ≈ <strong>52 students</strong> — against 120 spare seats, absorbable on its own.</li>
+        <li><strong>Scenario:</strong> 3,300 high-rise homes × 0.05 ≈ <strong>165 students</strong> — more than the school's 120 spare seats, <em>if</em> they were all in this catchment, which is not established.</li>
+      </ul>
+      <span class="flabel">Forecast label — End year: 2031 · Producer: Vancouver School Board · Produced: May 2022 (Downtown East Family of Schools Strategy, enrolment forecast to 112)</span>
+      <span class="src" style="margin-top:12px">Sources: Vancouver School Board figures, 2024/25 (142 enrolled, 262 capacity, seismic H1) · VSB May 2022 Downtown East Family of Schools Strategy (enrolment forecast to 112 by 2031; 136 enrolled 2023/24) · City of Vancouver, Shape Your City — 1780 E Broadway approval, Council Jun 10, 2025 (primary source) · Vancouver Community College's own announcement, Jul 24, 2023 — college's own proposal, not yet rezoned · Yield rate: VSB Enrolment Update Report 2025, Jun 16, 2025, Figure 23</span>
+    </div>
+  </details>
+
+  <details class="case">
+    <summary><strong>Collingwood Kingsway</strong>1,082 homes next to a closed school — no catchment answer published yet.<span class="src">Sources: As reported by Daily Hive, Nov 19, 2026 · Vancouver School Board (Sir Guy Carleton closure)</span></summary>
+    <div class="case-body">
+      <p style="margin:14px 0 0">At <strong>3410–3436 Kingsway</strong> (the Safeway site), a rezoning application proposes <strong>1,082 purpose-built secured rental homes in five towers of 19–29 storeys</strong> — as reported by Daily Hive, Nov 19, 2026. The application is <strong>under review — not approved</strong>. Council voted on Nov 17, 2026 only to expand the consultation list; <strong>no public-hearing date has been set</strong>.</p>
+      <p style="margin:12px 0 0">The nearest elementary, <strong>Sir Guy Carleton (3250 Kingsway)</strong>, is <strong>closed</strong> — fire in August 2016, and a Vancouver School Board closure bylaw in December 2025.</p>
+      <div class="callout teal"><strong>Open question.</strong> At the published illustrative rate of 0.05 students per high-rise home, 1,082 homes would add roughly 54 students. The sources reviewed here do not establish which schools would serve those students.</div>
+      <span class="src" style="margin-top:12px">Sources: As reported by Daily Hive, Nov 19, 2026, as summarised by voche.me (application under review; Council vote Nov 17, 2026; no hearing date) · Vancouver School Board (Sir Guy Carleton closure; fire Aug 2016; closure bylaw Dec 2025) · Yield rate: VSB Enrolment Update Report 2025, Jun 16, 2025, Figure 23</span>
+    </div>
+  </details>
+</section>
+
+<!-- 4. WHEN SOURCES DISAGREE -->
+<section id="disagreements" aria-labelledby="disagree-h" style="padding-top:10px">
+  <details class="how">
+    <summary id="disagree-h">When sources disagree — 3 conflicts, with the recommendation for each</summary>
+    <div class="how-body">
+  <p style="font-size:1.05rem;max-width:72ch;margin:0"><strong>A list of numbers is a snapshot, but choosing between two conflicting numbers — in the open, with the rule shown — is the judgement a realtor or a district actually pays for.</strong></p>
+
+  <div class="rules">
+    <h3>The rules we apply</h3>
+    <p class="muted" style="margin:6px 0 0;font-size:.95rem">First, the source hierarchy already used on this page — then the conflict rules that decide between two figures for the same thing.</p>
+    <ul>
+      <li><strong>Source hierarchy:</strong> official district / ministry / city documents first, then official social media posts (an organisation's own verified account — an announcement, not a published document, above news reporting), then the organisation's own announcements, then news reporting, then secondary summaries — a figure is never presented as stronger than its source.</li>
+      <li><strong>Exact beats rounded</strong> — an exact count beats a rounded “more than” figure.</li>
+      <li><strong>Primary beats secondary</strong> — a primary enrolment file beats a press summary of it.</li>
+      <li><strong>Newest beats oldest when the method is the same</strong> — the more recent set wins over an older one.</li>
+      <li><strong>The district's own preferred model beats a regional one</strong> — for short- and medium-term planning, the model the district itself prefers takes precedence.</li>
+      <li><strong>A single unverified source loses to “unknown”</strong> — if only one unverified source states a figure and no independent source confirms it, the figure is shown as not verified, not published as fact.</li>
+      <li><strong>When no rule settles it, the conflict is flagged as unresolved</strong> — the page does not pick a winner.</li>
+    </ul>
+  </div>
+
+  <div class="conflict-grid">
+    <article class="conflict-card">
+      <h3>Belmont &amp; Royal Bay enrolment</h3>
+      <div class="cf-row cf-rec"><span class="cf-label">Recommendation</span><p><strong>Use the exact counts: Belmont 1,705 / 1,200 and Royal Bay 1,725 / 1,400.</strong></p></div>
+      <div class="cf-row"><span class="cf-label">What disagrees</span><p>District table: Belmont 1,705 / 1,200; Royal Bay 1,725 / 1,400 — exact, Nov 2026.<br>SD62 announcement, Oct 2025, via summary: “more than 1,800 each” — rounded.</p></div>
+      <div class="cf-row"><span class="cf-label">Rule applied</span><p>Exact beats rounded.<br>Primary beats secondary summary.</p></div>
+      <div class="cf-row"><span class="cf-label">Not used — still shown</span><p>“1,800+ students each” — shown here only.<br>Not used in the cases or calculator.</p></div>
+    </article>
+
+    <article class="conflict-card">
+      <h3>Which projection set to use</h3>
+      <div class="cf-row cf-rec"><span class="cf-label">Recommendation</span><p><strong>Use Baragar with Local Knowledge Added, April 2025.</strong><br>Caveat: no record states which set governs — a recommendation, not a ruling.</p></div>
+      <div class="cf-row"><span class="cf-label">What disagrees</span><p>Metro Vancouver, March 2024 — regional, about 15 months old at the report.<br>Baragar + Local Knowledge, April 2025 — about 2 months old, district's preferred model.</p></div>
+      <div class="cf-row"><span class="cf-label">Rule applied</span><p>Newest beats oldest.<br>District's preferred model beats a regional one.</p></div>
+      <div class="cf-row"><span class="cf-label">Not used — still shown</span><p>Metro Vancouver, March 2024 — shown here and in the projection table.<br>Not recommended as the set to plan from.</p></div>
+    </article>
+
+    <article class="conflict-card">
+      <h3>The “400 family-sized homes” at Kingsway</h3>
+      <div class="cf-row cf-rec"><span class="cf-label">Recommendation</span><p><strong>Do not publish the 400 figure — show it as “announced on social media, not yet confirmed.”</strong></p></div>
+      <div class="cf-row"><span class="cf-label">What disagrees</span><p>One official Instagram infographic (Oct 22, 2026): 400 of the 1,082 homes have two or three bedrooms (about 37%).<br>It is an official announcement, not a rumour.<br>No published document or second source confirms it.<br>The 1,082 total stays — as reported by Daily Hive, Nov 19, 2026.</p></div>
+      <div class="cf-row"><span class="cf-label">Rule applied</span><p>An official post counts as an announcement, but a single announcement without a second source loses to 'unknown'.</p></div>
+      <div class="cf-row"><span class="cf-label">Not used — still shown</span><p>400 family-sized homes (about 37% of 1,082) — announced on social media, not yet confirmed.<br>Shown here only; the bedroom mix is treated as unknown.</p></div>
+    </article>
+  </div>
+    </div>
+  </details>
+</section>
+
+<!-- 5. HOW WE KNOW THIS -->
+<section aria-labelledby="how-h" style="padding-top:10px">
+  <details class="how">
+    <summary id="how-h">How we know this</summary>
+    <div class="how-body">
+      <p class="muted" style="margin:6px 0 0;max-width:72ch">All supporting material, collapsed by part. Nothing in this section is visible until you open it. Snapshot: Nov 22, 2026. Every forecast is a labelled scenario — not a prediction. Proposed is never shown as decided, and no catchment boundary is asserted until a district publishes it.</p>
+
+      <details class="sub">
+        <summary>SD62 review timeline — survey Nov 23–Dec 4, 2026; decision Spring 2027; new school Fall 2030.</summary>
+        <div class="sub-body">
+          <p class="muted" style="max-width:72ch">The forecast lands inside a live decision process. SD62's catchment review decides boundaries and pathways while the growth in the cases is already underway — and its relief school does not open until 2030.</p>
+          <ol class="tl">
+            <li class="now"><span class="when">Nov 23 – Dec 4, 2026<span class="badge-now">OPENS NOV 23</span></span><span><strong>Phase 2 survey.</strong> Public consultation on SD62 catchment &amp; pathway options. 12 days.</span></li>
+            <li><span class="when">Jan 25 &amp; 28, 2027</span><span><strong>Open houses.</strong> In-person sessions on the review proposals.</span></li>
+            <li><span class="when">Spring 2027</span><span><strong>Board decision.</strong> Until this date, everything in the review is <em>proposed</em> — and is labelled that way on this page.</span></li>
+            <li><span class="when">Fall 2030</span><span><strong>New Langford secondary opens</strong> — 2,000 students at 2460 Gateway Road, relieving Belmont and Royal Bay after the 2027–2030 gap years.</span></li>
+          </ol>
+          <span class="src" style="margin-top:10px">Sources: SD62 Catchment &amp; Pathway Review schedule, 2026 · BC Government news release, Oct 1, 2025 (new Langford secondary)</span>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Five projection sets &amp; horizons — five sets in one report; no set stated to govern.</summary>
+        <div class="sub-body">
+          <p style="max-width:72ch">Before asking what a forecast says, ask which forecast it is. A single Vancouver School Board committee report carries <strong>five enrolment projection sets from four producers, produced across a 13-month span</strong> — and no record read for this page states which set governs which determination. <strong>Every set gets a column naming the determination it governs, and a base-date line per producer.</strong> Where the record is silent, the column says so — it is not filled in by guesswork.</p>
+          <h3 style="margin-top:18px">Five sets, one report</h3>
+          <p class="muted" style="margin:6px 0 0;font-size:.95rem">VSB Facilities Planning Committee report, 16 June 2025. <strong>No numeric values are shown for these sets</strong> — the sets were never published against a common base date, so placing their numbers side by side would manufacture a comparison that does not exist.</p>
+          <table class="data">
+            <thead><tr><th>Projection set</th><th>Producer</th><th>Produced</th><th class="num">Age at report</th><th>Determination it governs</th><th>Base date</th></tr></thead>
+            <tbody>
+              <tr><td>Regional projection set</td><td>Metro Vancouver</td><td>Mar 2024</td><td class="num">~15 months</td><td>Not stated in any record read</td><td>Not stated</td></tr>
+              <tr><td>Baseline</td><td>Baragar</td><td>Nov 2024</td><td class="num">~7 months</td><td>Not stated in any record read</td><td>Not stated</td></tr>
+              <tr><td>Ministry projection set</td><td>MECC (Ministry of Education and Child Care)</td><td>Dec 2024</td><td class="num">~6 months</td><td>Not stated in any record read</td><td>Not stated</td></tr>
+              <tr><td>Provincial statistics set</td><td>BC Stats</td><td>Feb 2025</td><td class="num">~4 months</td><td>Not stated in any record read</td><td>Not stated</td></tr>
+              <tr><td>With Local Knowledge Added</td><td>Baragar</td><td>Apr 2025</td><td class="num">~2 months</td><td>Not stated in any record read</td><td>Not stated</td></tr>
+            </tbody>
+          </table>
+          <div class="callout gold"><strong>Stated plainly:</strong> no record read states which set governs which determination — a <strong>capital request</strong>, a <strong>closure</strong>, a <strong>catchment change</strong>, or a <strong>surplus finding</strong>. There is <strong>no reconciliation between the five sets</strong> and <strong>no common base date</strong>. Five sets, four producers, 13 months apart, one report.</div>
+          <span class="src" style="margin-top:12px">Source: VSB Facilities Planning Committee report, 16 Jun 2025 (authors Jessie Gresley-Jones and James de Hoop), as analysed in "Five projection sets, thirteen months apart," Nov 18, 2026 · As of Nov 22, 2026</span>
+
+          <h3 style="margin-top:30px">One district, four horizons</h3>
+          <p class="muted" style="max-width:72ch">The same district also runs several forecast horizons at once. The ministry floor is a 10-year timeframe — everything above it is a local choice, and no record states who chose it or why.</p>
+          <ol class="tl">
+            <li><span class="when">Apr 2019</span><span><strong>The ministry floor.</strong> A Long Range Facilities Plan is expected to cover a <strong>10-year timeframe at a minimum</strong>. Every horizon longer than 10 years is an unrecorded local choice.</span></li>
+            <li><span class="when">25 Jan 2021</span><span><strong>LRFP approved.</strong> The published Long Range Facilities Plan (2020 plan, approved 25 Jan 2021; 2021 Update May 2022) runs to <strong>2031</strong>.</span></li>
+            <li><span class="when">To 2036</span><span><strong>Some district projections</strong> run further, to <strong>2036</strong>.</span></li>
+            <li><span class="when">16 Jun 2025</span><span><strong>Three horizons at once.</strong> The June 2025 committee report runs a short term (next 3 years), a medium term (10–15 years) and a long term (15–30 years) simultaneously, with charts to <strong>2050</strong>.</span></li>
+            <li><span class="when">Dec 2025</span><span><strong>The closure decision</strong> used a projection set running to <strong>2039</strong> — see the forward view below.</span></li>
+          </ol>
+          <span class="flabel">Horizon labels — LRFP: end year 2031 · Producer: Vancouver School Board · Approved 25 Jan 2021, updated May 2022 &nbsp;|&nbsp; Closure set: end year 2039 · Producer: Baragar Plus Local Knowledge · Used Dec 2025</span>
+          <span class="src" style="margin-top:10px">Sources: LRFP Guidelines, Apr 2019 (10-year minimum) · VSB Long Range Facilities Plan (2020 plan, approved 25 Jan 2021; 2021 Update May 2022) · VSB Facilities Planning Committee report, 16 Jun 2025 · As analysed in "One district, four horizons," Oct 26, 2026 · As of Nov 22, 2026</span>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>The 2039 forward view — Cunningham, Weir and MacCorkindale all projected to fall by 2039.</summary>
+        <div class="sub-body">
+          <p style="max-width:72ch">This is <strong>the district's published projection</strong> — the Baragar Plus Local Knowledge model, which projects to 2039 only — presented as published. It is <strong>not a forecast of this page</strong>. The utilisation percentages in the last two columns are different: they are <strong>computed from the published figures, not published</strong>, and are labelled that way.</p>
+          <table class="data">
+            <thead><tr><th>School</th><th class="num">Enrolled 2024–25</th><th class="num">Projected 2039</th><th class="num">Change</th><th class="num">2039 utilisation — operating*</th><th class="num">2039 utilisation — nominal*</th></tr></thead>
+            <tbody>
+              <tr><td>Cunningham</td><td class="num">428</td><td class="num">408</td><td class="num">−20</td><td class="num">68.2% (408/598)</td><td class="num">61.8% (408/660)</td></tr>
+              <tr><td>Weir</td><td class="num">379</td><td class="num">318</td><td class="num">−61</td><td class="num">75.5% (318/421)</td><td class="num">68.4% (318/465)</td></tr>
+              <tr><td>MacCorkindale</td><td class="num">294</td><td class="num">284</td><td class="num">−10</td><td class="num">64.0% (284/444)</td><td class="num">58.0% (284/490)</td></tr>
+              <tr><td><strong>Three schools combined</strong></td><td class="num"><strong>1,101</strong></td><td class="num"><strong>1,010</strong></td><td class="num"><strong>−91 (−8.3% over 14 years)</strong></td><td class="num" colspan="2"><strong>69.0% of combined operating capacity 1,463</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="muted" style="font-size:.9rem;margin:12px 0 0">* Forward utilisation is <strong>computed from the published figures, not published</strong> by the district. Enrolment and projection figures are the district's, as published.</p>
+          <span class="flabel">Forecast label — End year: 2039 · Producer: Baragar Plus Local Knowledge model (district's published projection) · Presented at info session, 28 Oct 2025</span>
+          <div class="callout red"><strong>The finding — an unpublished model behind published inputs:</strong> the participation rate behind this model is <em>named</em> — a "Population-Based Participation Rate Model" — but <strong>its value appears nowhere</strong>. The "local knowledge" adjustment is stated to be applied, but not <strong>what it changed, at which school, or in which direction</strong>. A second analyst holding all three named input series <strong>cannot reproduce the 2039 figures</strong>. That irreproducibility is the finding — not a flaw to smooth over.</div>
+          <span class="src" style="margin-top:12px">Sources: "Published inputs, an unpublished model, and one number," Oct 7, 2026 · Info session slides, 28 Oct 2025 · Baragar Plus Local Knowledge model, projections to 2039 only · As of Nov 22, 2026</span>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>The money layer — Richmond's $60M site and Carleton's nine-year holding cost.</summary>
+        <div class="sub-body">
+          <p class="muted" style="max-width:72ch">Forecasts are not abstract. When a district runs out of room — or holds a building it cannot use — the miss lands in dollars. Two published ledgers, stated exactly as published.</p>
+          <h3 style="margin-top:18px">Richmond: a $60 million school site, 90% paid for by selling another school</h3>
+          <p style="margin:10px 0 0">On <strong>23 June 2025</strong> the Richmond Board of Education announced the purchase of the site and building at <strong>8671 Odlin Crescent</strong> (a school opened in 1962) for a new <strong>City Centre Elementary</strong>, with an opening target as early as <strong>September 2026</strong>. The enrolment case behind it: enrolment up <strong>42% over four years</strong>, in schools built for <strong>1,641 students</strong> now serving <strong>over 2,000</strong> — at least <strong>359 students over</strong>, roughly <strong>122% of the built figure</strong>.</p>
+          <div class="statgrid">
+            <div class="stat"><strong>$60M</strong><span>purchase price — site + building, 8671 Odlin Crescent</span></div>
+            <div class="stat"><strong>$6M / $54M</strong><span>province $6M · district $54M (calculation: $60M − $6M), from proceeds of the Steveston Secondary sale</span></div>
+            <div class="stat"><strong>$59.5M vs $6M</strong><span>with the $5.5M renovation (local capital project), district outlay is ~10:1 against the province — district 90%, province 10%</span></div>
+          </div>
+          <div class="callout gold"><strong>The proceeds rule:</strong> under <em>Allocation of Proceeds from the Disposition of Capital Assets</em> (issued 18 Feb 2004, last revised 18 Dec 2025), where the split of sale proceeds is undetermined the default is <strong>25% local / 75% minister-restricted</strong>. Applied to $54M for illustration only, that is <strong>$13.5M at district discretion / $40.5M requiring minister approval</strong>. Whether the Steveston proceeds fell to that default <strong>stays open</strong> — it is not stated in the records read.</div>
+          <span class="src" style="margin-top:12px">Sources: Richmond Board of Education announcement, 23 Jun 2025 · District share calculated as $60M − $6M, as in "Ninety per cent of the price came from a school sale," Nov 16, 2026 · Allocation of Proceeds from the Disposition of Capital Assets, issued 18 Feb 2004, last revised 18 Dec 2025 · As of Nov 22, 2026</span>
+
+          <h3 style="margin-top:26px">Carleton: nine years of holding a school that stopped enrolling in 2016</h3>
+          <p style="margin:10px 0 0"><strong>Sir Guy Carleton Elementary, Vancouver</strong> (the closed school in the Collingwood case) caught fire in <strong>August 2016</strong> and stopped enrolling students that year. The closure bylaw passed third reading on <strong>18 Dec 2025</strong>, by a <strong>5–3 vote</strong> — <strong>9 years 4 months</strong> after the fire. For all of that time, the building sat out of use and the holding cost ran.</p>
+          <div class="clock">
+            <div class="stat"><strong>Aug 2016</strong><span>clock starts — fire; school stops enrolling students</span></div>
+            <div class="stat"><strong>~$65,000 / yr</strong><span>annual holding cost, paid from operating funds</span></div>
+            <div class="stat"><strong>$650,000</strong><span>holding cost to date (closure report, 17 Dec 2025)</span></div>
+            <div class="stat"><strong>$8–10M</strong><span>repair estimate (Facilities Planning Committee, 7 Jun 2023) — 12.3–15.4× the holding total to date</span></div>
+          </div>
+          <div class="callout red"><strong>The number the board never controlled:</strong> the district "has been denied multiple funding requests to repair and seismically upgrade the school" — so the $8–10M repair was <strong>never spendable</strong>. The only number the board actually controlled was the holding cost, paid year after year from operating funds.</div>
+          <span class="src" style="margin-top:12px">Sources: VSB closure report, 17 Dec 2025, p. 3 · Info-session slides, 28 Oct 2025 · Facilities Planning Committee, 7 Jun 2023 (repair estimate) · As analysed in "The price that never had to be argued," Oct 12, 2026 · As of Nov 22, 2026</span>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Per-home school charges — Redmond charges $7,277; BC figures are ceilings only.</summary>
+        <div class="sub-body">
+          <p style="max-width:72ch">Some jurisdictions charge each new home a set amount toward school capacity. Comparing them honestly means keeping one distinction straight: <strong>an amount actually charged is not the same kind of number as a regulatory ceiling.</strong></p>
+          <div class="known">
+            <div class="panel">
+              <h3>City of Redmond, WA — amounts actually charged</h3>
+              <table class="data">
+                <thead><tr><th>Per dwelling unit</th><th class="num">1 Jan 2025</th><th class="num">1 Jan 2026</th></tr></thead>
+                <tbody>
+                  <tr><td>School impact fee — single-family</td><td class="num">$5,972</td><td class="num">$7,277</td></tr>
+                  <tr><td>School impact fee — multi-family</td><td class="num">nil</td><td class="num">$170</td></tr>
+                  <tr><td>School administration fee</td><td class="num">—</td><td class="num">$65</td></tr>
+                  <tr><td><strong>Single-family total</strong></td><td class="num">—</td><td class="num"><strong>$7,342</strong></td></tr>
+                </tbody>
+              </table>
+              <p style="font-size:.95rem">The single-family fee rose <strong>$1,305 in one year — +21.9%</strong>. The fee is collected by the city on behalf of the <strong>Lake Washington School District</strong>.</p>
+              <span class="src">Source: City of Redmond 2026 Impact Fees Schedule, Ordinance 3240, effective 1 Jan 2026 · As of Nov 22, 2026</span>
+            </div>
+            <div class="panel">
+              <h3>British Columbia — regulatory ceilings, not rates in force</h3>
+              <table class="data">
+                <thead><tr><th>Density</th><th class="num">Ceiling per dwelling unit</th></tr></thead>
+                <tbody>
+                  <tr><td>Low density</td><td class="num">$1,000</td></tr>
+                  <tr><td>Medium-low</td><td class="num">$900</td></tr>
+                  <tr><td>Medium</td><td class="num">$800</td></tr>
+                  <tr><td>Medium-high</td><td class="num">$700</td></tr>
+                  <tr><td>High density</td><td class="num">$600</td></tr>
+                </tbody>
+              </table>
+              <p style="font-size:.95rem">The <strong>School Site Acquisition Charge</strong> is charged per dwelling unit and collected by local government for boards of education, to fund new school sites, under the <em>Local Government Act</em>. These figures are the <strong>maximums a regulation permits</strong> — the rate actually in force in any given municipality requires a per-municipality lookup, which was not read, and no ceiling here is presented as a rate in force.</p>
+              <span class="src">Source: B.C. Reg. 17/2000 (School Site Acquisition Charge ceilings) · Local Government Act · As of Nov 22, 2026</span>
+            </div>
+          </div>
+          <div class="callout teal"><strong>A design difference, not a shortfall:</strong> Redmond's $7,277 is an amount actually charged per single-family home; the BC figures are ceilings. The charged fee is <strong>7.3× the BC low-density maximum</strong> and <strong>12.1× the high-density maximum</strong> — that gap describes two differently designed systems, not money BC failed to collect.</div>
+          <div class="principle"><strong>The plan comes before the fee.</strong> In Washington, an impact fee may only fund system improvements set out in a capital facilities plan (Growth Management Act, RCW 36.70A.070(3)). In BC, an Eligible School Sites Proposal must rest on a district long-term facilities plan of <strong>at least 10 years</strong>. No plan, no fee — which is why the horizons in the provenance section above matter in dollars, not just in years.</div>
+          <span class="src">Sources: "The plan comes before the fee," Oct 28, 2026 · City of Redmond 2026 Impact Fees Schedule, Ordinance 3240 · B.C. Reg. 17/2000 · Growth Management Act RCW 36.70A.070(3) · As of Nov 22, 2026</span>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Method note — published yields, Baragar modelling, source hierarchy and what cannot be forecast yet.</summary>
+        <div class="sub-body">
+          <p style="max-width:72ch">Districts do not guess enrolment. They forecast with <strong>Baragar Systems cohort-survival modelling</strong> — tracking each grade cohort as it moves through the system — combined with <strong>local knowledge: municipal development data and yield assumptions</strong> about how many students new housing will produce. The Vancouver School Board's June 2025 enrolment update, for example, compares <strong>five scenarios</strong> and publishes a <strong>2039 utilisation map</strong> — inside a board agenda PDF.</p>
+          <span class="flabel">Forecast label — End year: 2039 · Producer: Vancouver School Board · Produced: 16 Jun 2025 (Enrolment Update Report 2025)</span>
+          <p style="max-width:72ch;margin-top:14px">The yield calculator carries its own label: <strong>no end year</strong> — it is a scenario tool, not a dated forecast. Its yield rates were <strong>produced by the Vancouver School Board on 16 Jun 2025</strong> (Enrolment Update Report 2025, Figure 23).</p>
+          <div class="principle"><strong>There is no single provincial yield factor.</strong> Districts publish ranges and scenarios, not one number — so every forecast on this page, including everything the calculator produces, is a <strong>scenario, not a prediction</strong>.</div>
+          <p style="max-width:72ch;margin-top:14px"><strong>Source hierarchy:</strong> official district / ministry / city published documents first, then official social media posts (an organisation's own verified account) count as the organisation's own announcement — but an announcement, not a published document, so they rank below published documents and above news reporting; a figure that exists only in one social post is 'announced, not yet confirmed' until a second source confirms it. Then the organisation's other own announcements, then news reporting, then secondary summaries — a figure is never presented as stronger than its source.</p>
+          <h3 style="margin-top:18px">Published yield rates used here</h3>
+          <table class="yield">
+            <thead><tr><th>Housing type</th><th class="num">Students per home</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>High-rise apartment</td><td class="num">0.05</td><td>0.03 elementary + 0.02 secondary</td></tr>
+              <tr><td>Walk-up / low-rise apartment</td><td class="num">0.07–0.09</td><td>Calculator uses 0.08, the middle of the published range</td></tr>
+              <tr><td>Townhouse</td><td class="num">0.18</td><td>—</td></tr>
+              <tr><td>Rowhouse</td><td class="num">0.28</td><td>—</td></tr>
+              <tr><td>Co-op &amp; non-profit</td><td class="num">0.28</td><td>—</td></tr>
+              <tr><td>Duplex</td><td class="num">0.31</td><td>—</td></tr>
+              <tr><td>Single family</td><td class="num">0.37</td><td>Highest yield — ground-oriented homes house the most students</td></tr>
+            </tbody>
+          </table>
+          <span class="src" style="margin-top:10px">Source: Vancouver School Board, Enrolment Update Report 2025, Jun 16, 2025, Figure 23 (student yield table)</span>
+          <p style="max-width:72ch;margin-top:16px">That is the gap. The modelling exists, but it lives in agenda packages and financial plans. <strong>Nobody publishes a live, per-school, housing-driven "tips over in year X" list in one public place.</strong> This page is a prototype of that list: real housing pipeline figures, joined to real school capacity figures, run through published yield rates, with every step sourced and dated.</p>
+          <div class="known">
+            <div class="panel"><h3>Rules this page follows</h3><ul><li>Every figure carries a source and an as-of date.</li><li>Proposed is never shown as decided; under review is labelled under review.</li><li>District projections are labelled as the district's — not presented as this page's forecast.</li><li>No boundary is drawn, and no catchment asserted, until a district publishes it.</li></ul></div>
+            <div class="panel"><h3>What a scenario is — and is not</h3><ul><li>A scenario applies a published yield rate to a published homes figure. The arithmetic is exact; the outcome is not a prediction.</li><li>Actual enrolment depends on who moves in, when homes complete, and which catchment a district assigns — none of which a yield rate can know.</li><li>Scenarios are for asking better questions earlier — while a rezoning is still under review, not after the portables arrive.</li></ul></div>
+          </div>
+          <h3 style="margin-top:24px">What we cannot forecast yet</h3>
+          <p class="muted" style="max-width:72ch">A forecast needs a housing number. Where no number has been published, this page attaches none — an honest blank, not a guess.</p>
+          <div class="known">
+            <div class="panel">
+              <h3>Tillicum / Saanich — no unit count published</h3>
+              <ul>
+                <li>The <strong>Tillicum Burnside Plan</strong> has <strong>no published housing unit count</strong> — there is no homes figure to run through any yield rate.</li>
+                <li>The <strong>18-storey tower proposed at 3468 Tillicum Road</strong> has an <strong>unspecified rental count</strong> (Saanich first reading Nov 23, 2026).</li>
+                <li>So no student number is attached to Tillicum on this page. When a unit count is published, the calculator above can run it the same day.</li>
+              </ul>
+              <span class="src" style="margin-top:12px">Sources: Tillicum Burnside Plan materials · District of Saanich council materials, first reading Nov 23, 2026 · Checked Nov 22, 2026</span>
+            </div>
+            <div class="panel">
+              <h3>The general rule</h3>
+              <ul>
+                <li><strong>Approved</strong> homes can be run as scenarios with the status stated.</li>
+                <li><strong>Proposed</strong> homes are labelled proposed — never counted as decided.</li>
+                <li><strong>Unquantified</strong> plans get no number at all. A missing figure is reported as missing, not estimated.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </details>
+</section>
+
+<footer>
+  <p><strong>Catchment Change Watch</strong> — a housing → schools forecast prototype. Sources: SD62 district and school enrolment, capacity &amp; facility figures (Nov 2026); SD62 2025–2028 Financial Plan, as summarised by trustee Jeff Bateman (updated Nov 2025); SD62 Catchment &amp; Pathway Review schedule (2026); BC Government news release (Oct 1, 2025); Vancouver School Board figures (2024/25), May 2022 Downtown East Family of Schools Strategy, and Enrolment Update Report 2025 (Jun 16, 2025, Figure 23); City of Vancouver, Shape Your City (Jun 10, 2025); Vancouver Community College's own announcement (Jul 24, 2023) — college's own proposal, not yet rezoned; Statistics Canada 2021 Census; Royal Bay / Royal Beach — as announced by the developer, GableCraft Homes / Seacliff + Reliance press release via Citified (Jan 24, 2022); as reported by Daily Hive (Nov 19, 2026), as summarised by voche.me; District of Saanich council materials (Nov 23, 2026); VSB Facilities Planning Committee report (Jun 16, 2025), LRFP Guidelines (Apr 2019), VSB Long Range Facilities Plan (approved Jan 25, 2021; 2021 Update May 2022), VSB closure report (Dec 17, 2025) and info-session slides (Oct 28, 2025); Richmond Board of Education announcement (Jun 23, 2025); Allocation of Proceeds from the Disposition of Capital Assets (issued Feb 18, 2004; last revised Dec 18, 2025); City of Redmond 2026 Impact Fees Schedule, Ordinance 3240 (effective Jan 1, 2026); B.C. Reg. 17/2000; Growth Management Act RCW 36.70A.070(3). Snapshot date Nov 22, 2026. All calculator outputs are scenarios applying published yield rates — not predictions, and not district forecasts.</p>
+  <p>Not affiliated with any school district. District and school names are used only to identify the public records this watch tracks.</p>
+</footer>
+</div>
+<script>
+(function(){
+  function on(el, ev, fn){ if(el) el.addEventListener(ev, fn, false); }
+  function onAll(el, evs, fn){ for(var i=0;i<evs.length;i++) on(el, evs[i], fn); }
+  var EDIT=['input','change','keyup'];
+
+  var inSchool=document.getElementById('inSchool'),
+      inType=document.getElementById('inType'), inHomes=document.getElementById('inHomes'),
+      inE=document.getElementById('inEnrol'), inCap=document.getElementById('inCap');
+  var liveLine=document.getElementById('liveLine'), calcTitle=document.getElementById('calcTitle'),
+      outVerdict=document.getElementById('outVerdict'),
+      outAdded=document.getElementById('outAdded'), outAdded2=document.getElementById('outAdded2'),
+      outNewEnrol=document.getElementById('outNewEnrol'), outNewPct=document.getElementById('outNewPct'),
+      outTip=document.getElementById('outTip'),
+      barNow=document.getElementById('barNow'), barNew=document.getElementById('barNew'),
+      barNowVal=document.getElementById('barNowVal'), barNewVal=document.getElementById('barNewVal');
+  var pbtns=document.querySelectorAll('.pbtn');
+
+  var presets={
+    kingsway:{t:'Kingsway — 1,082 high-rise homes vs. Queen Alexandra', type:'0.05', homes:1082, e:142, cap:262, school:'queen', label:'high-rise'},
+    broadway:{t:'1780 E Broadway — 1,044 high-rise homes vs. Queen Alexandra (scenario)', type:'0.05', homes:1044, e:142, cap:262, school:'queen', label:'high-rise'},
+    vcc:{t:'VCC Broadway — 3,300 high-rise homes vs. Queen Alexandra (scenario)', type:'0.05', homes:3300, e:142, cap:262, school:'queen', label:'high-rise'},
+    millstream:{t:'Millstream Elementary today — 335 students / 199 seats', type:'0.05', homes:0, e:335, cap:199, school:'millstream', label:'high-rise'}
+  };
+  var typeLabels={'0.05':'high-rise','0.08':'walk-up / low-rise','0.18':'townhouse','0.28':'rowhouse / co-op','0.31':'duplex','0.37':'single-family'};
+
+  function pct(x){ return (Math.round(x*10)/10).toFixed(1)+'%'; }
+  function fmt(x){ return Math.round(x).toLocaleString('en-CA'); }
+  function setBar(bar, valEl, p){
+    if(bar){ bar.style.width=Math.min(Math.max(p,0),100)+'%'; if(p>100) bar.classList.add('hot'); else bar.classList.remove('hot'); }
+    if(valEl) valEl.textContent=pct(p);
+  }
+  function calc(){
+    var y=parseFloat(inType.value), homes=parseFloat(inHomes.value),
+        e=parseFloat(inE.value), cap=parseFloat(inCap.value);
+    if(!(y>0)||!(homes>=0)||!(e>=0)||!(cap>0)){
+      outAdded.textContent='—'; outAdded2.textContent='—'; outNewEnrol.textContent='—'; outNewPct.textContent='—';
+      outTip.textContent='Enter homes, enrolment and a capacity above zero.';
+      if(outVerdict){ outVerdict.textContent='Does not tip over'; outVerdict.className='verdict ok'; }
+      if(liveLine) liveLine.textContent='Enter a housing type, a number of homes, an enrolment and a capacity — the result updates as you type.';
+      setBar(barNow,barNowVal,0); setBar(barNew,barNewVal,0); return;
+    }
+    var added=homes*y, newE=e+added;
+    var pNow=e/cap*100, pNew=newE/cap*100;
+    var label=typeLabels[inType.value]||'selected';
+    outAdded.textContent=fmt(added); outAdded2.textContent='≈'+fmt(added);
+    outNewEnrol.textContent=fmt(newE); outNewPct.textContent=pct(pNew);
+    var spare=Math.round(cap-newE), tips=pNew>100;
+    outTip.textContent = tips ? 'YES — tips over, '+fmt(-spare)+' students over capacity' : 'No — '+fmt(spare)+' seats to spare';
+    if(outVerdict){
+      outVerdict.textContent = tips ? 'TIPS OVER 100%' : 'Does not tip over — '+fmt(spare)+' seats to spare';
+      outVerdict.className = 'verdict '+(tips?'over':'ok');
+    }
+    setBar(barNow,barNowVal,pNow); setBar(barNew,barNewVal,pNew);
+    if(liveLine) liveLine.textContent=fmt(homes)+' '+label+' homes add ≈'+fmt(added)+' students → '+fmt(newE)+' students · '+pct(pNew)+' of capacity · '+(tips?'TIPS OVER 100%':'does not tip over');
+  }
+  function custom(){
+    if(calcTitle) calcTitle.textContent='Your scenario';
+    for(var i=0;i<pbtns.length;i++) pbtns[i].setAttribute('aria-pressed','false');
+    calc();
+  }
+  function schoolChanged(){
+    var opt=inSchool.options[inSchool.selectedIndex];
+    if(opt){
+      var e=opt.getAttribute('data-e'), cap=opt.getAttribute('data-cap');
+      if(e!==null) inE.value=e;
+      if(cap!==null) inCap.value=cap;
+    }
+    if(calcTitle) calcTitle.textContent='Your scenario';
+    for(var i=0;i<pbtns.length;i++) pbtns[i].setAttribute('aria-pressed','false');
+    calc();
+  }
+  onAll(inType, EDIT, custom); onAll(inHomes, EDIT, custom); onAll(inE, EDIT, custom); onAll(inCap, EDIT, custom);
+  onAll(inSchool, EDIT, schoolChanged);
+  for(var k=0;k<pbtns.length;k++)(function(btn){ on(btn,'click',function(){
+      var p=presets[btn.getAttribute('data-preset')]; if(!p) return;
+      inType.value=p.type; inHomes.value=p.homes;
+      if(typeof p.e==='number') inE.value=p.e;
+      if(typeof p.cap==='number') inCap.value=p.cap;
+      if(p.school) inSchool.value=p.school;
+      if(calcTitle) calcTitle.textContent=p.t;
+      for(var i=0;i<pbtns.length;i++) pbtns[i].setAttribute('aria-pressed',pbtns[i]===btn?'true':'false');
+      calc();
+  }); })(pbtns[k]);
+  calc();
+})();
+</script>
+</body>
+</html>

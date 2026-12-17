@@ -3,14 +3,19 @@
 <meta name="description" content="Explore city-reported permit times, test whether two measures belong together and audit a local file of application dates.">
 <meta property="og:image" content="https://sadhik.dev/permit-clock/social.png">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script><script defer src="audit.js"></script></head>
+<script defer src="data.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script><script defer src="audit.js"></script><style>
+@media(max-width:760px){nav a{font-size:clamp(11px,3vw,14px)}nav{gap:5px}}
+.reviewlink{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#e9f0ff;border-radius:10px;margin:22px 0;padding:20px 24px}
+.reviewlink a{font-weight:bold}
+</style></head>
 <body><header><div class="wrap"><a class="brand" href="#explore"><img src="mark.svg" width="34" height="34" alt="">Permit Clock</a>
-<nav><a href="#explore">Explore</a><a href="#compare">Compare</a><a href="#audit">Analyse CSV</a><a href="#method">Methods</a></nav><a class="by" href="https://sadhik.dev">Sadhik Ahamed ↗</a></div></header>
+<nav><a href="#explore">Explore</a><a href="#compare">Compare</a><a href="#audit">Analyse CSV</a><a href="desk/">Briefing desk</a><a href="#method">Methods</a></nav><a class="by" href="https://sadhik.dev">Sadhik Ahamed ↗</a></div></header>
 <main class="wrap">
 <section id="explore">
 <div class="hero"><div class="copy"><small>Canada &nbsp; / &nbsp; Housing approvals</small><h1>How long does<br>a permit <em>take?</em></h1>
 <p>Explore the time it takes to get a housing permit. Check what each city measures before comparing the numbers.</p>
 <a class="btn" href="#compare/infill/green">Compare permits <span>→</span></a> <button class="quiet" id="export">Download data ↓</button></div><img class="sky" alt="" src="block.svg"></div>
+<div class="reviewlink"><div><strong>Can you spot the wrong number?</strong><p>Review four sample claims and export a brief with sources.</p></div><a href="desk/">Open briefing desk →</a></div>
 <div class="title"><h2>City reports</h2><span id="coverage"></span></div>
 <div class="filters"><div id="cities" role="group" aria-label="Filter by city"></div><div class="search"><input id="q" aria-label="Search reports" placeholder="Search permits…" type="search"><select id="sort" aria-label="Sort reports"><option value="default">Report order</option><option value="share">Lowest target hit rate</option><option value="name">Permit A–Z</option></select></div></div>
 <div class="grid"><div><div class="head row"><span>Permit / city</span><span>Time reported</span><span>Within target</span></div><div id="rows"></div></div><aside id="detail"></aside></div>

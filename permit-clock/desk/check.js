@@ -52,6 +52,13 @@ function build(records,compare){
     text='In '+a.period+', '+context+prefix+time+' for '+describe(a)+'.'
    }
   }
+  if(!blocked&&c.metric==='mean'&&a.s==='cb'&&['Permit issued','Start permission'].includes(a.stage)){
+   text='In '+a.period+', Calgary reported an average of '+fmt(value,unit)+(a.stage==='Permit issued'?' to issue building permits':' to grant permission to start construction')+' for '+a.name.toLowerCase()+'.'
+  }
+  if(!blocked&&c.metric==='within'&&a.id==='apt')text='In '+a.period+', Calgary met its target of '+fmt(a.target,a.unit)+' for '+value+'% of apartment building safety decisions.'
+  if(!blocked&&gap&&a.stage==='Permit issued'&&a.s==='cb'){
+   text='In '+a.period+', Calgary issued building permits in an average of '+fmt(a.value,unit)+' for '+a.name.toLowerCase()+' and '+fmt(b.value,unit)+' for '+b.name.toLowerCase()+'. The figures alone cannot explain the difference of '+fmt(value,unit)+'.'
+  }
   return {status,subject,label,draft:fmt(c.value,c.unit),correct:blocked?null:fmt(value,unit),expected,reasons,text,sources:[...new Set([a.url,b?.url].filter(Boolean))],rows:[a,b||alt].filter(Boolean)}
  }
  function batch(list){
