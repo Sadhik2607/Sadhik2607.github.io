@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {extract, score, validate} from './evaluate.mts'
 const require=createRequire(import.meta.url)
-const samples=require('./cases.js')
+const samples: Parameters<typeof score>[0][] = require('./cases.js')
 const raw={...samples[0].claim,against:null}
 test('only exact fields and known IDs reach the checker',()=>{
   for(const c of [{...raw,measure:'unknown'},{...raw,against:'green'},{...raw,metric:'gap'},
@@ -15,13 +15,13 @@ test('only exact fields and known IDs reach the checker',()=>{
   assert.deepEqual(validate({claims:[]}),[])
 })
 test('measures extraction separately from checker decisions',()=>{
-  const c=samples[0].claim
+  const c=samples[0].claim!
   assert.equal(score(samples[0],[c]).pass,true)
   assert.equal(score(samples[0],[{...c,value:14}]).pass,false)
   assert.equal(score(samples[0],[{...c,measure:'green'}]).idsCorrect,false)
   assert.equal(score(samples[0],[c,c]).pass,false)
-  assert.equal(score(samples.at(-1),[]).pass,true)
-  assert.equal(score(samples.at(-1),[c]).pass,false)
+  assert.equal(score(samples.at(-1)!,[]).pass,true)
+  assert.equal(score(samples.at(-1)!,[c]).pass,false)
 })
 test('mock transport, no API call or real key',async t=>{
   const old=process.env.OPENAI_API_KEY
@@ -42,4 +42,11 @@ test('mock transport, no API call or real key',async t=>{
   }
   delete process.env.OPENAI_API_KEY
   await assert.rejects(extract('draft','mock'),/No request sent/)
+})
+
+test('every labelled case has an explicit expected outcome',()=>{
+  const outcomes=samples.map(item=>score(item,item.claim?[item.claim]:[]))
+  assert.equal(outcomes.length,12)
+  assert.equal(outcomes.filter(item=>item.decision==='abstain').length,2)
+  assert.ok(outcomes.every(item=>item.pass))
 })

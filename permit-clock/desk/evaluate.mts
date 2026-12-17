@@ -77,11 +77,13 @@ async function main(){
   }
   if(!['replay','live'].includes(mode)) throw Error('Use replay, live MODEL, or extract MODEL FILE')
   const live=mode==='live'
-  const results=[]
+  type Metrics = {ms:number|null, inputTokens:number|null, outputTokens:number|null}
+  const results:Array<Metrics & ReturnType<typeof score>>=[]
   for (const t of cases){
     if(!live && !t.claim) continue // A checker cannot reject prose that was never extracted.
     const result=live?await extract(t.draft,model):{claims:[t.claim!],ms:null,inputTokens:null,outputTokens:null}
-    results.push({...result,...score(t,result.claims)})
+    const {claims,...metrics}=result
+    results.push({...metrics,...score(t,claims)})
   }
   const tokens=(k:'inputTokens'|'outputTokens')=>results.every(r=>r[k]!==null)?results.reduce((sum,r)=>sum+(r[k]??0),0):null
   const input=tokens('inputTokens'),output=tokens('outputTokens')

@@ -1,0 +1,39 @@
+name: Permit Clock checks
+on:
+  push:
+    paths: ['permit-clock/**', '.github/workflows/permit-clock.yml']
+  pull_request:
+    paths: ['permit-clock/**', '.github/workflows/permit-clock.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: permit-clock
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check comparison rules, CSV parsing and source validation
+        run: |
+          node test.cjs
+          node desk/test.cjs
+      - name: Replay labelled examples and simulate provider failures
+        run: |
+          node --test desk/evaluate.test.mts
+          node desk/evaluate.mts replay
+      - name: Type-check the CLI and tests
+        working-directory: permit-clock/desk
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts --package-lock=false typescript@5.9.3 @types/node@24.10.1
+          ./node_modules/.bin/tsc --project tsconfig.json
