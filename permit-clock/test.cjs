@@ -10,7 +10,17 @@ for(const a of records){
  if(gap!==null){assert(a.s===b.s&&a.id!==b.id&&a.type===b.type&&a.stage===b.stage&&a.stat==='Mean'&&a.unit===b.unit);valid++}
  else assert(reasons.length)
  }}
-assert.equal(compare(records[0],records[1]).gap,16);
+// Keep the published coverage and the six independent comparison rules in sync.
+assert.deepEqual([...new Set(records.map(r=>r.city))].sort(),['Calgary','Edmonton','Vancouver','Winnipeg']);
+assert.equal(records.length*(records.length-1)/2,325);
+assert.equal(valid/2,31);
+const [left,right]=records;
+assert.equal(compare(left,right).gap,16);
+for (const field of ['s','period','type','stage','unit','stat']){
+  const changed={...right,[field]:'different'};
+  assert.equal(compare(left,changed).gap,null,'Must withhold when only '+field+' differs');
+}
+assert.equal(compare({...left,stat:'Reported'},{...right,stat:'Reported'}).gap,null);
 assert.equal(compare(records[0],records[2]).gap,null);
 assert.equal(compare(records[0],records[13]).gap,null);
 let run=s=>audit('id,complete,decision\n'+s,30,'2024-04-01');
