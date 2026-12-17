@@ -55,7 +55,7 @@ let origin
 all('[data-id]').forEach(b=>b.onclick=()=>{
  const d=$('#'+b.dataset.id),old=b.closest('dialog')
  if(old)old.close();else origin=b
- d.showModal();d.scrollTop=0
+ d.showModal();d.scrollTop=0;placeSoundControl()
  if(!still){
  const r=d.getBoundingClientRect(),q=b.getBoundingClientRect()
  const x=old?0:q.x+q.width/2-r.x-r.width/2,y=old?28:q.y+q.height/2-r.y-r.height/2
@@ -64,7 +64,7 @@ all('[data-id]').forEach(b=>b.onclick=()=>{
 })
 all('dialog').forEach(d=>{
  d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}
- d.onclose=()=>{if(!$('dialog[open]'))origin?.focus({preventScroll:true})}
+ d.onclose=()=>{if(!$('dialog[open]')){placeSoundControl();origin?.focus({preventScroll:true})}}
 })
 if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -250,21 +250,56 @@ function draw(ctx,t){
  }
  ctx.restore()
 }
-const sound=$('#sound')
-let engine,bus,ambient=false,nextBeat=0,ambientStart=0
+// Request the soundtrack on entry. Only show it as playing once Web Audio is running.
+const sound=$('#sound'),dock=sound.cloneNode(true)
+dock.id='soundDock'
+dock.type='button'
+dock.lastElementChild.remove()
+dock.hidden=true
+document.body.append(dock)
+let heroControlVisible=true,played=false
+function placeSoundControl(){
+ const modal=$('dialog[open]')
+ const host=modal||document.body
+ if(dock.parentElement!==host)host.append(dock)
+ dock.hidden=!played||(!modal&&heroControlVisible)
+}
+new IntersectionObserver(entries=>{
+ heroControlVisible=entries[entries.length-1].isIntersecting
+ placeSoundControl()
+}).observe(sound)
+let engine,bus,ambient=true,nextBeat=0,ambientStart=0
+try{ambient=sessionStorage.getItem('sadhik:muted')!=='yes'}catch{}
 function silence(){
  if(!bus)return
  const old=bus;bus=null;old.gain.setTargetAtTime(0,engine.currentTime,.017);setTimeout(()=>old.disconnect(),165)
 }
-function prepare(){
- silence()
+function syncSound(){
+ const live=ambient&&!document.hidden&&engine?.state==='running'
+ if(!live)silence()
+ else if(!bus){
+  bus=engine.createGain();bus.gain.value=.45;bus.connect(engine.destination)
+  ambientStart=engine.currentTime+.02
+  nextBeat=0;played=true;musicTick()
+ }
+ for(const b of [sound,dock]){
+  b.setAttribute('aria-pressed',live?'true':'false')
+  b.setAttribute('aria-label','Sound')
+  b.title=live?'Mute sound':'Turn sound on'
+ }
+ sound.lastElementChild.textContent=live?'Sound on':'Sound off'
+ placeSoundControl()
+}
+function startSound(){
+ if(!ambient||document.hidden){syncSound();return}
  try{
- engine??=new (window.AudioContext||window.webkitAudioContext)()
- engine.resume().catch(()=>{})
- bus=engine.createGain();bus.gain.value=.45;bus.connect(engine.destination)
- ambientStart=engine.currentTime+.02
- nextBeat=0
- }catch{bus=null}
+  if(!engine||engine.state==='closed'){
+   engine=new (window.AudioContext||window.webkitAudioContext)()
+   engine.onstatechange=syncSound
+  }
+  if(engine.state!=='running')engine.resume().then(syncSound,syncSound)
+ }catch{ /* The next user gesture can retry a blocked start. */ }
+ syncSound()
 }
 function note(at,pitch,seconds,level,attack=.004,drop=0,kind='sine'){
  let osc=engine.createOscillator(),gain=engine.createGain(),f=440*2**((pitch-69)/12)
@@ -299,10 +334,20 @@ function musicTick(){
  }
 }
 setInterval(musicTick,60)
-sound.onclick=()=>{
- ambient=!ambient;sound.setAttribute('aria-pressed',ambient);sound.lastElementChild.textContent=ambient?'Sound on':'Sound off'
- if(ambient){prepare();musicTick()}else silence()
+sound.onclick=dock.onclick=()=>{
+ ambient=!bus
+ try{sessionStorage.setItem('sadhik:muted',ambient?'no':'yes')}catch{}
+ if(ambient)startSound()
+ else syncSound()
 }
+// WebKit and Chrome can leave resume() pending until a real user gesture.
+// Ignore the controls' own events so a first tap never toggles twice.
+function unlockSound(e){
+ if(!e.isTrusted||!ambient||bus||sound.contains(e.target)||dock.contains(e.target))return
+ if(e.type==='keydown'&&(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.key==='Escape'))return
+ startSound()
+}
+for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlockSound,{capture:true,passive:true})
 // The opening plays in the hero. Links, scrolling and motion controls remain available.
 const opening=$('#opening'),screen=$('#film'),pen=screen.getContext('2d'),credit=$('#credit')
 const chapters=[
@@ -351,10 +396,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')finish()})
 motion.addEventListener('click',finish)
 reduce.addEventListener('change',finish)
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden)prev=0
- if(document.hidden)silence()
- else if(ambient)prepare()
+ if(document.hidden){prev=0;syncSound()}
+ else startSound()
 })
+startSound()
 // Kubernetes project artwork.
 const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 $('.sentryArt').innerHTML='<svg viewBox="0 0 600 375" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lit"><stop stop-color="#70cec6"/><stop offset="1" stop-color="#d1fff7"/></linearGradient></defs>'+many(14,i=>many(9,j=>{
@@ -364,6 +409,14 @@ $('.sentryArt').innerHTML='<svg viewBox="0 0 600 375" preserveAspectRatio="xMidY
 }))+'</svg>'
 
 const stories={
+ clock:['Calgary · Q3 2026',['Source','Draft','Correction'],
+ ['For infill homes, Calgary recorded two different averages. Both are in calendar days, but the clock stops at a different milestone.',
+ 'This sample draft cites the right report. The checker flags 12 days because that number measures permission to start work.',
+ 'I can accept the 18-day figure for permit issuance or leave the claim out. The exported brief keeps the source and my decision.']],
+ schools:['School capacity · Example',['School','High-rise','Townhouses'],
+ ['Imagine a school with 450 students and 500 seats. Each dot stands for five seats. What happens if 500 new homes are built nearby?',
+ 'At 0.05 students per high-rise home, the estimate is 25 more students. That leaves 25 seats free.',
+ 'Switch those same 500 homes to townhouses. At 0.18 students per home, the estimate rises to 90 more students, or 40 above capacity. This is an illustration.']],
  study:['FLUX.2 · RTX A6000',
  ['Requests','Routing','Latency'],
  ['In each trial, 30 requests were square and 10 were wide. Compiling both sizes would mean paying for two shapes.',
@@ -404,7 +457,45 @@ function diagram(key,k){
  const bar=(y,l,v,n,c)=>text(111,y,l,23)+show(rect(215,y-22,280*v,26,c,4),150,'bar')+text(559,y,n,23,c)
  const cube=(x,y,c)=>'<g transform="translate('+x+','+y+')"><path d="M-40 -22L0 -44 40 -22V22L0 44 -40 22Z" fill="'+c+'"/><path d="M-40 -22L0 0 40 -22V22L0 44 -40 22Z" fill="#06172844"/><path d="M40 -22L0 0V44L40 22Z" fill="#06172855"/></g>'
  let art=''
- if(key==='study'){
+ if(key==='clock'){
+  if(k===0){
+   art=text(320,37,'Infill homes · Average calendar days',24,muted)
+    +many(2,i=>{
+     const y=105+i*86,width=i?284:189,c=i?green:blue
+     return text(117,y+9,i?'Permit issued':'Start allowed',25,white)
+      +rect(218,y-13,284,26,slate,5)
+      +show(rect(218,y-13,width,26,c,5),180+i*470,'bar')
+      +show(text(568,y+9,i?'18 days':'12 days',26,c),650+i*470)
+    })
+  }else if(k===1){
+   art=text(320,40,'Sample claim · Permit issuance',25,muted)
+    +many(2,i=>{
+     const x=i?470:170,c=i?green:orange
+     return show(rect(x-118,66,236,113,slate,15)+text(x,102,i?'City report':'Draft',23,muted)
+      +text(x,153,i?'18 days':'12 days',37,c),i*640)
+    })+show(line('M304 110h32m-32 18h32m-26 12 20 -42',orange,4),1250,'draw')
+    +show(cross(206,220)+text(351,229,'Wrong milestone',26,orange),1780,'pop')
+  }else{
+   art=rect(61,21,518,212,slate,16)+text(320,65,'Average time to issue a permit',25)
+    +show(text(186,138,'12 days',34,muted),80)
+    +show(line('M119 128H252',orange,4),480,'draw')
+    +bridge(278,351,128,870,blue)
+    +show(text(447,140,'18 days',39,green),1260,'pop')
+    +show(check(162,192)+text(346,200,'Calgary · Q3 2026 · Infill',24,green),1690)
+  }
+ }else if(key==='schools'){
+  const added=[0,5,18][k],c=k===2?orange:green
+  art=text(320,34,['Example school','500 high-rise homes','500 townhouses'][k],25,white)
+   +many(100,i=>{
+    const x=53+28*(i%20),y=65+26*Math.floor(i/20)
+    const occupied=i<90,newSeat=!occupied&&i<90+added
+    const seat=dot(x,y,9,occupied?blue:newSeat?green:slate)
+    return k===0?show(seat,9*i,'pop'):newSeat?show(seat,260+75*(i-90),'pop'):seat
+   })
+   +show(text(159,226,(450+added*5)+' / 500 seats',25,white),950)
+   +(k===2?many(8,i=>show(dot(354+i*28,218,9,orange),1190+i*92,'pop'))
+    :show(text(455,226,k?'25 seats free':'50 seats free',25,c),1250))
+ }else if(key==='study'){
   if(k===0){
    art=many(40,i=>show(rect(60+(i%10)*53+(i<30?5:0),20+Math.floor(i/10)*43,i<30?30:40,30,i<30?blue:orange,3),i*26,'pop'))
     +text(175,235,'30 × 512²',26,blue,true)+text(450,235,'10 × 768×512',24,orange,true)
