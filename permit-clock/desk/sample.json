@@ -1,0 +1,6 @@
+[
+  {"measure":"infill","metric":"mean","value":12,"unit":"calendar days","period":"Q3 2026"},
+  {"measure":"infill","metric":"gap","against":"ed-infill","value":19,"unit":"calendar days","period":"Q3 2026"},
+  {"measure":"apt","metric":"within","value":47,"unit":"%","period":"Q3 2026"},
+  {"measure":"infill","metric":"gap","against":"green","value":16,"unit":"calendar days","period":"Q3 2026"}
+]

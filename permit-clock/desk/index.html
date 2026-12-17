@@ -1,0 +1,27 @@
+<!doctype html><html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefing desk · Permit Clock</title>
+<meta name="description" content="Catch the right number attached to the wrong milestone. Review housing claims against Canadian municipal reports and export your evidence.">
+<meta property="og:image" content="https://sadhik.dev/permit-clock/social.png">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="desk.css">
+<script defer src="../data.js"></script><script defer src="../engine.js"></script><script defer src="check.js"></script><script defer src="desk.js"></script>
+</head><body>
+<header><div class="wrap"><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">Permit Clock</a>
+<nav><a href="../">Explore</a><a href="../#compare">Compare</a><a aria-current="page" href="./">Briefing desk</a><a href="../#method">Methods</a></nav><a class="by" href="/">Sadhik Ahamed ↗</a></div></header>
+<main class="wrap">
+<div class="top"><div><small>Housing approvals &nbsp; / &nbsp; Canada</small>
+<h1>Briefing <em>desk.</em></h1><p>Check a draft against city reports before a number makes the headlines.</p></div>
+<div class="tools"><button id="import">Import claims</button><button id="finish" class="btn">View brief (0)</button></div></div>
+<div class="desk"><div class="rail"><div class="queue"><strong id="name">Sample draft</strong><span id="progress"></span></div><div id="strip"><div></div></div><div id="list"></div>
+<div class="caption">Drafts may contain deliberate errors. Checks use a fixed snapshot from 16 Dec 2026. <a href="../#method">Read the limits ↗</a></div></div>
+<div class="paper"><div id="review"></div><div class="act"><button id="accept" class="btn"></button><button id="omit">Exclude</button><button id="undo">Undo</button><span id="message" role="status"></span></div></div></div>
+<div class="foot"><span>Everything runs locally. Refreshing clears your review.</span><a href="https://github.com/Sadhik2607/Sadhik2607.github.io/tree/main/permit-clock/desk">Code, tests &amp; agent workflow ↗</a></div>
+</main>
+<dialog id="modal"><form method="dialog"><button aria-label="Close">×</button></form>
+<div id="loader"><h2>Review a draft</h2><p>Paste a JSON array of up to 50 claims. Use the template below or copy the extraction prompt for your AI assistant. Only structured fields are checked. No text is sent to a model here.</p>
+<div class="tools"><button id="prompt">Copy AI prompt</button><a href="sample.json" download>Template ↓</a></div>
+<label>Draft JSON<textarea id="input" spellcheck="false" rows="9" maxlength="200000"></textarea></label>
+<p role="alert" id="err"></p><div class="tools"><button id="load" class="btn">Replace review</button><button id="reset">Restore sample</button></div><p>This clears current decisions.</p></div>
+<div id="output" hidden><h2>Research brief</h2><p id="stats"></p><pre id="preview"></pre><div class="tools"><button class="btn" id="copy">Copy brief</button><button id="md">Save .md ↓</button><button id="json">Audit log ↓</button></div></div>
+<p id="notice" role="status"></p></dialog>
+</body></html>
