@@ -1,10 +1,10 @@
 /*
  * Public runtime configuration only.
- * Copy config.example.js over this file after creating the Supabase project.
- * The anon key is designed for browser use; RLS remains the security boundary.
+ * The publishable key is designed for browser use; RLS remains the security boundary.
+ * Never place a Supabase secret or service-role key in this file.
  */
 window.CARD_ADVISOR_CONFIG = window.CARD_ADVISOR_CONFIG || {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
-  appUrl: window.location.origin === "null" ? "" : new URL(".", window.location.href).href
+  supabaseUrl: "https://welifbtgeyssuvtmrfuo.supabase.co",
+  supabaseAnonKey: "sb_publishable_EclkuYgUq3pFcAI-n_kVfA_X8pqhE9r",
+  appUrl: "https://sadhik.dev/card-advisor/"
 };
