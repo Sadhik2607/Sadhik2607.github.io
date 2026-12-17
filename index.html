@@ -16,7 +16,7 @@
 <link rel="preload" href="inter-bold.woff" as="font" type="font/woff" crossorigin>
 <meta property="og:image" content="https://sadhik.dev/summit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="ridge.css?v=7"><script src="ridge.js?v=8" defer></script><style>
+<link rel="stylesheet" href="ridge.css?v=7"><script src="ridge.js?v=9" defer></script><style>
 #experience summary strong{grid-column:1/-1;grid-row:4;margin-top:8px;max-width:55ch;font-size:clamp(18px,1.5vw,26px);font-weight:500;letter-spacing:-.032em;line-height:1.36}
 #experience p strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.035em}
 #experience .under{margin:0 0 28px;text-align:left;font-size:16px}
@@ -145,8 +145,10 @@
 </div></div>
 </details>
 <details>
-<summary><b>Providence</b><span>Software Developer Co-op</span><time>May 2024 – Apr 2025</time><strong>I built React components in TypeScript and helped automate releases with Azure Pipelines.</strong></summary>
+<summary><b>Providence</b><span>Software Developer Co-op</span><time>May 2024 – Apr 2025</time><strong>I built onboarding forms in React and TypeScript, wrote GraphQL queries and helped automate releases.</strong></summary>
 <div class="work-story" data-story="providence"><div class="role-copy">
+<p data-topic="Forms" data-status="Example"><strong>Onboarding forms</strong> I built React components in TypeScript that checked entries as people filled out a form. In this example, the email field flags a missing domain before the user submits.</p>
+<p data-topic="GraphQL" data-status="Example"><strong>Fetching just the fields a screen needs</strong> I wrote GraphQL queries so each view could request only the fields it displayed. I also tuned PostgreSQL queries and indexes behind the API.</p>
 <p data-topic="Delivery" data-status=""><strong>Release automation</strong> I tested API responses before deployment and investigated failed builds in Azure Pipelines for containerized services.</p>
 <p data-topic="Terraform" data-status=""><strong>Repeatable environments</strong> I defined cloud infrastructure in Terraform for development, staging and production. The same provisioning workflow let me review planned changes before applying them to each environment.</p>
 <p data-topic="Monitoring" data-status="Illustration"><strong>Production monitoring</strong> I used Application Insights and Log Analytics to trace slow API requests and investigate failures.</p>

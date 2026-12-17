@@ -413,6 +413,28 @@ function diagram(key,k){
     return rect(39,y-22,i?66:44,44,c,4)+bridge(125,211,y,120,c)+show(badge(315,y,175,i?'Eager':'Compiled',c),400)+bridge(420,484,y,690,c)+show(check(530,y),1000)})
   }else art=text(320,40,'P95 latency',25,muted)+bar(111,'Eager',1,'7.07 s',blue)+bar(191,'Selective',4.53/7.07,'4.53 s',green)
  }else if(key==='providence'&&k===0){
+  // An illustrative validation state and its correction.
+  const field=(x,valid)=>{
+   const c=valid?green:orange
+   return rect(x,40,248,176,slate,15)+text(x+124,79,'Email',23,muted)
+    +rect(x+13,98,222,55,'#10202a',9)
+    +show(text(x+124,133,valid?'ria@example.org':'ria@',23,white),valid?1480:180)
+    +show(line('M'+(x+22)+' 152h204',c,3),valid?1830:470,'draw')
+    +show((valid?check:cross)(x+44,184)+text(x+148,192,valid?'Looks good':'Add a domain',22,c),valid?2110:740,'pop')
+  }
+  art=field(22,false)+bridge(286,354,126,1030)+field(370,true)
+ }else if(key==='providence'&&k===1){
+  // Sample fields only. The response follows the selection in the query.
+  art=text(116,36,'Fields',23,muted)+text(320,36,'GraphQL',23,blue)+text(525,36,'Response',23,muted)
+   +many(3,i=>show(badge(116,86+i*66,166,['Name','Email','Status'][i],i===1?muted:blue),110*i))
+   +show(rect(252,70,136,159,slate,14)+text(320,119,'name',23,blue,true)+text(320,191,'status',23,blue,true),370)
+   +many(2,i=>{
+     const y=86+i*132,q=112+i*72
+     return show(line('M207 '+y+'C231 '+y+' 222 '+q+' 250 '+q,blue,3),670+160*i,'draw')
+      +bridge(395,449,q,1160+230*i,green)
+      +show(badge(532,q,146,i?'Active':'Ria',green),1510+380*i)
+   })
+ }else if(key==='providence'&&k===2){
   art=show(badge(110,122,170,'Build',blue))+bridge(202,238,122,400)
    +show(badge(320,122,154,'Test API'),770)+bridge(404,446,122,1230)
    +show(badge(532,122,154,'Deploy',green),1570)
@@ -528,7 +550,7 @@ function diagram(key,k){
     +many(3,i=>show(badge(500,59+69*i,211,['Deploy frequency','Lead time','Defect rate'][i],green),1650+350*i))
   }
  }else if(key==='providence'){
-  if(k===1){
+  if(k===3){
    art=show(badge(111,129,170,'Terraform',blue))+bridge(205,251,129,460)
     +show(badge(319,129,126,'Plan'),810)+many(3,i=>{let y=53+i*76
      return show(line('M386 129Q417 '+y+' 458 '+y,blue,2),1120+i*330,'draw')
