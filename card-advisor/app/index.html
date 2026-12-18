@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>My wallet · Card Advisor Canada</title>
+<link rel="stylesheet" href="../releases/flagship-20261218/styles.css">
+<link rel="stylesheet" href="wallet.css">
+<header><a href="../"><i>▰</i> Card Advisor</a><button id="manage">My cards</button></header>
+<main>
+<section>
+<div class="row"><h1>Which card?</h1><small id="mode"></small></div>
+<div id="entry">
+<label for="amount">Purchase in CAD</label>
+<div class="amount">$<input id="amount" inputmode="decimal" value="340" maxlength="9" autocomplete="off"></div>
+<label>Purchase type<select id="category"></select></label>
+<div class="pair"><label>Merchant<select id="place"><option value="CA">Canada</option><option value="other">Outside Canada</option></select></label>
+<label>Charged in<select id="currency"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option><option>Other non-CAD</option></select></label></div>
+<p id="conversion" hidden>Enter the CAD equivalent before the card’s FX fee. No live conversion.</p>
+<label class="check"><input type="checkbox" id="amex" checked> Merchant accepts Amex</label>
+<label class="check" id="partner"><input type="checkbox" id="empire"> Participating Empire grocery store</label>
+<div id="caps"></div>
+</div>
+<button class="primary" id="add">＋ Add a card</button>
+<p id="status"></p>
+</section>
+<section id="results" aria-live="polite"></section>
+</main>
+<dialog id="picker"><div class="row"><h2>My cards</h2><button id="close">Done</button></div>
+<p id="instructions"></p><div id="saved"></div>
+<label>Find a card<input type="search" id="search" placeholder="Bank or card name" maxlength="60" autocomplete="off"></label>
+<label>Optional four-digit label<input id="label" inputmode="numeric" placeholder="Made-up digits only" maxlength="4" autocomplete="off"></label>
+<p id="feedback" role="status"></p><div id="choices"></div></dialog>
+<script src="catalogue.js"></script><script src="engine.js"></script><script type="module" src="wallet.js"></script>
+</html>
