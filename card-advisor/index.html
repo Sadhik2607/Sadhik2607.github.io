@@ -1,25 +1,625 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f5ef" />
-    <meta name="description" content="A clear Canadian credit-card purchase advisor." />
-    <meta name="referrer" content="no-referrer" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://welifbtgeyssuvtmrfuo.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
-    <link rel="icon" href="releases/juniper-20261218/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="manifest-juniper.webmanifest" />
-    <link rel="stylesheet" href="releases/juniper-20261218/styles.css" />
-    <title>Card Advisor Canada</title>
-  </head>
-  <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-    <div id="app"></div>
-    <script src="config.js?v=20261217-1" defer></script>
-    <script src="releases/juniper-20261218/backend.js" defer></script>
-    <script src="releases/juniper-20261218/engine.js" defer></script>
-    <script src="releases/juniper-20261218/catalogue.js" defer></script>
-    <script src="releases/juniper-20261218/app.js" defer></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Card Advisor Canada</title>
+  <meta name="description" content="Pick the Canadian credit cards you already carry, enter what you are buying, and see which card pays you back the most. Private on your device, with no bank login." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./releases/flagship-20261218/styles.css" />
+</head>
+<body>
+
+  <!-- CLEAN APPLE FROSTED NAVIGATION -->
+  <header class="top-bar" id="top-bar">
+    <a href="#stage" class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+          <rect x="2.2" y="9" width="3.4" height="8.5" rx="1.7" transform="rotate(-18 2.2 9)" fill="#FFFFFF" fill-opacity="0.5"/>
+          <rect x="7.8" y="4.5" width="3.4" height="12.2" rx="1.7" transform="rotate(-18 7.8 4.5)" fill="#FFFFFF" fill-opacity="0.82"/>
+          <rect x="13.2" y="2.2" width="3.4" height="14.5" rx="1.7" transform="rotate(-18 13.2 2.2)" fill="#FFFFFF"/>
+        </svg>
+      </span>
+      <span>Card Advisor</span>
+      <span class="brand-ca">Canada</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Primary">
+      <a href="#stage" class="is-active" data-nav="stage">Overview</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#app-showcase" data-nav="app-showcase">Mobile App</a>
+      <a href="#physics" data-nav="physics">Foreign fees</a>
+      <a href="#studio" data-nav="studio">Compare</a>
+      <a href="#vault" data-nav="vault">21 Cards</a>
+    </nav>
+
+    <div class="top-right">
+      <button type="button" class="status-beacon" id="open-privacy-nav">
+        <span class="beacon-dot"></span>
+        <span id="nav-wallet-status">Demo data</span>
+      </button>
+      <a href="#studio" class="mag-btn mag-btn--primary mag-btn--sm">Compare now</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         ACT I: APPLE DAYLIGHT HERO + REAL-TIME 3D METALLIC CARD STAGE
+         ==================================================================== -->
+    <section class="act-hero" id="stage">
+      <canvas id="hero-webgl" class="hero-webgl" aria-label="Interactive 3D Canadian credit cards"></canvas>
+
+      <div class="hero-drag-zone" id="hero-webgl-drag-zone">
+        <div class="hero-drag-hint">
+          <span>◎</span>
+          <span>Drag card to rotate 360°</span>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-kicker">Card Advisor for Canada · Demo data</div>
+
+        <h1 class="hero-display">
+          <span class="line-mask"><span class="line-inner js-hero-line">Know which card</span></span>
+          <span class="line-mask"><span class="line-inner js-hero-line sub-tone">to tap every time.</span></span>
+        </h1>
+
+        <p class="hero-sub">
+          Pick the Canadian credit cards you already carry. Compare rewards before you pay, then try a simulation of travel perks, flight delays and claims. Private on your device, with no bank login.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#studio" class="mag-btn mag-btn--primary">Compare a purchase</a>
+          <button type="button" class="mag-btn mag-btn--secondary" id="hero-open-palette">Add my cards (⌘K)</button>
+        </div>
+      </div>
+
+      <!-- Clean Bottom Interactive Scenario Strip -->
+      <div class="hero-dock" id="hero-dock">
+        <div class="dock-scenarios" id="hero-scenario-pills"></div>
+
+        <div class="dock-formula">
+          <span class="dock-formula-status" id="dock-status">Best choice</span>
+          <span class="dock-formula-eq" id="dock-equation">Loading comparison...</span>
+        </div>
+
+        <div class="dock-verdict">
+          <div class="dock-winner-meta">
+            <div class="dock-winner-name" id="dock-winner-name">American Express Cobalt</div>
+            <div class="dock-winner-sub" id="dock-winner-sub">Tap a scenario to compare</div>
+          </div>
+          <div class="dock-yield" id="dock-yield">$1.50–$7.50</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT SECTION (PLAIN ENGLISH, ZERO JARGON)
+         ==================================================================== -->
+    <section class="section-white" id="about">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">About Card Advisor</div>
+            <h2 class="section-h2">
+              Most Canadians carry 2 to 4 cards.<br />
+              <span class="sub-tone">Almost everyone guesses at checkout.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Between 5x dining rates, monthly spend caps, 2.5% foreign fees, and store rules like Sobeys or Costco, doing the math in your head rarely works. Card Advisor uses published Canadian card terms to give you a clear answer before you pay.
+          </p>
+        </div>
+
+        <div class="about-steps">
+          <div class="about-step">
+            <span class="about-step-num">Step 1</span>
+            <h3>Choose the cards you own</h3>
+            <p>Pick from 21 Canadian credit cards across 11 issuers. You never enter a card number or connect a bank account. Your list stays saved in your browser.</p>
+          </div>
+          <div class="about-step">
+            <span class="about-step-num">Step 2</span>
+            <h3>Enter what you are buying</h3>
+            <p>Type any dollar amount, select the store category (groceries, dining, travel, electronics, gas, and more), and toggle foreign currency when paying abroad.</p>
+          </div>
+          <div class="about-step">
+            <span class="about-step-num">Step 3</span>
+            <h3>See the highest net return</h3>
+            <p>Get the winning card, the exact math behind the estimate, honest ranges when a monthly cap is unknown, and which card protections apply to that purchase.</p>
+          </div>
+        </div>
+
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <strong>Built specifically for Canada</strong>
+            <span>Models real Canadian rules including Amex Cobalt caps, Scotiabank Empire grocery stores, Wealthsimple non-CAD exclusions, and Costco Mastercard acceptance.</span>
+          </div>
+          <div class="about-pillar">
+            <strong>Transparent, verifiable math</strong>
+            <span>Every number comes directly from public issuer terms checked Dec 17, 2026. No sponsored rankings, no affiliate bias, and no hidden formulas.</span>
+          </div>
+          <div class="about-pillar">
+            <strong>Completely private on your device</strong>
+            <span>All calculations run locally in your browser. Nothing is sent to a bank, server, or third-party tracker.</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#studio" class="mag-btn mag-btn--primary">Open the comparison tool</a>
+          <a href="#dissect" class="mag-btn mag-btn--secondary">See how the math works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PINNED 3D HARDWARE INSPECTION (FRAMED STUDIO SHOWCASE ON MIST)
+         ==================================================================== -->
+    <section class="act-dissect" id="dissect">
+      <div class="dissect-sticky">
+        <div class="dissect-visual">
+          <canvas id="dissect-webgl" class="dissect-canvas" aria-label="Scroll-interactive 3D credit card inspection"></canvas>
+          <div class="dissect-hud-top">
+            <span>360° card inspection</span>
+            <span class="mono" id="dissect-angle-readout">000°</span>
+          </div>
+          <div class="dissect-hud-bottom">
+            <span style="font-size:12px; font-weight:500; color:#FFFFFF;" id="dissect-layer-label">1. Store category rules</span>
+            <div class="dissect-progress-track">
+              <div class="dissect-progress-bar" id="dissect-progress-bar"></div>
+            </div>
+            <span class="mono" style="font-size:11px; color:rgba(255,255,255,0.55);">4</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-kicker">How the comparison works</div>
+          <h2 class="section-h2">
+            Four details checked<br />
+            <span class="sub-tone">on every single purchase.</span>
+          </h2>
+
+          <div class="dissect-steps" id="dissect-steps">
+            <div class="dissect-step is-active" data-step="0">
+              <span class="dissect-step-num">1</span>
+              <div>
+                <h3>Store category and network acceptance</h3>
+                <p>Covers 14 everyday categories in Canada, including Empire grocery banners (Sobeys, Safeway, FreshCo, Farm Boy) and stores that do not take Amex.</p>
+              </div>
+            </div>
+            <div class="dissect-step" data-step="1">
+              <span class="dissect-step-num">2</span>
+              <div>
+                <h3>Foreign currency fees</h3>
+                <p>Deducts the 2.5% foreign markup automatically and accounts for cards that waive the fee or exclude foreign purchases from cash back.</p>
+              </div>
+            </div>
+            <div class="dissect-step" data-step="2">
+              <span class="dissect-step-num">3</span>
+              <div>
+                <h3>Monthly and annual spend caps</h3>
+                <p>If you are not sure how much bonus room is left, Card Advisor shows a clear low-to-high range instead of assuming you earn the top rate.</p>
+              </div>
+            </div>
+            <div class="dissect-step" data-step="3">
+              <span class="dissect-step-num">4</span>
+              <div>
+                <h3>Card protections and insurance</h3>
+                <p>Highlights purchase security, extended warranty, mobile device coverage, travel medical, and lounge passes relevant to what you are buying.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FOREIGN FEES PARTICLE STREAM + ACCOUNTING TABLE + SPEND-CAP CALIPER
+         ==================================================================== -->
+    <section class="section-white" id="physics">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Foreign fees</div>
+            <h2 class="section-h2">
+              See what foreign fees<br />
+              <span class="sub-tone">actually cost you.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Drag the purchase amount below to watch rewards split against the 2.5% foreign fee, and compare the exact net return across every card in your wallet.
+          </p>
+        </div>
+
+        <div class="fx-sheet">
+          <div class="fx-col">
+            <div>
+              <div style="font-size:13px; font-weight:500; color:var(--ink-muted); margin-bottom:8px;">Electronics purchase</div>
+              <div class="dial-readout" id="fx-amount-label">$1,200</div>
+              <input type="range" id="fx-amount-slider" class="apple-slider" min="100" max="5000" step="50" value="1200" aria-label="Purchase amount in CAD" />
+              <div class="tnum" style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-muted);">
+                <span>$100</span><span>$1,200</span><span>$2,500</span><span>$5,000</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:13px; font-weight:500; color:var(--ink-muted); margin-bottom:8px;">Currency billed</div>
+              <div class="seg-control" id="fx-currency-toggle">
+                <button type="button" data-fx="true" class="is-active">Foreign (USD / EUR)</button>
+                <button type="button" data-fx="false">Canadian (CAD)</button>
+              </div>
+            </div>
+
+            <div id="fx-insight-callout" class="fx-callout"></div>
+          </div>
+
+          <div class="fx-col">
+            <!-- PROTECTED: Beloved 60fps Particle Stream inside framed optical viewport -->
+            <div class="fx-stream-wrap">
+              <canvas id="fx-stream-canvas" class="fx-stream-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="acct-header">
+              <span>Card</span>
+              <span>Rewards</span>
+              <span>Foreign fee</span>
+              <span>Net return</span>
+            </div>
+            <div id="fx-rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LIVE ADVISOR TOOL (UNIFIED SOFT MIST BACKGROUND)
+         ==================================================================== -->
+    <!-- ====================================================================
+         THE MOBILE APP SHOWCASE (FOCUSED DARK-MODE IPHONE 16 PRO PROTOTYPE)
+         ==================================================================== -->
+    <section class="section-mist" id="app-showcase">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">iPhone preview · Demo data</div>
+            <h2 class="section-h2">
+              Benefits, trips, and claims.<br />
+              <span class="sub-tone">All inside one focused app.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Scripted demo only. No perks are activated, flights monitored or claims submitted. Coverage depends on your insurer and current certificate. Test a cracked phone claim, simulate a 4-hour flight delay, activate airport lounges, and watch every action log to the audit trail.
+          </p>
+        </div>
+
+        <div id="iphone-showcase-root"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LIVE PURCHASE COMPARATOR (CLEAN, FOCUSED 21-CARD TOOL)
+         ==================================================================== -->
+    <section class="section-white" id="studio">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Live purchase calculator</div>
+            <h2 class="section-h2">
+              Compare your cards<br />
+              <span class="sub-tone">before you pay.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Try the sample Canadian wallet or press ⌘K to add the cards you carry. Every dollar amount, store category, foreign currency toggle, and spend cap updates live.
+          </p>
+        </div>
+
+        <div class="studio-frame">
+          <div class="studio-bar">
+            <div class="studio-tabs" role="tablist">
+              <button type="button" class="studio-tab is-active" data-ws-tab="compare">Compare</button>
+              <button type="button" class="studio-tab" data-ws-tab="wallet">Wallet <span id="ws-wallet-count" class="tnum" style="opacity:0.65;">3</span></button>
+              <button type="button" class="studio-tab" data-ws-tab="benefits">Protections</button>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span id="ws-mode-badge" style="font-size:12px; font-weight:500; padding:5px 11px; border-radius:999px; border:1px solid var(--line-strong); background:#FFFFFF; color:var(--ink-secondary);">Sample wallet</span>
+              <button type="button" class="mag-btn mag-btn--primary mag-btn--sm" id="ws-add-card-btn">+ Add card (⌘K)</button>
+            </div>
+          </div>
+
+          <!-- PANE 1: COMPARE -->
+          <div class="studio-pane is-active" data-ws-pane="compare">
+            <div class="studio-compare-grid">
+              <div class="studio-composer">
+                <div>
+                  <div class="field-kicker">
+                    <span>Purchase amount (CAD)</span>
+                    <span style="font-weight:500; color:var(--ink-muted);">Updates live</span>
+                  </div>
+                  <div class="studio-amount-box">
+                    <span class="studio-amount-prefix">$</span>
+                    <input type="number" id="ws-amount" class="studio-amount-input" value="340" min="1" max="100000" aria-label="Purchase amount in CAD" />
+                  </div>
+                  <input type="range" id="ws-amount-slider" class="apple-slider" min="25" max="3000" step="25" value="340" aria-label="Slide purchase amount in CAD" />
+                  <div class="preset-strip" id="ws-amount-presets">
+                    <button type="button" class="preset-btn" data-amt="65">$65</button>
+                    <button type="button" class="preset-btn" data-amt="150">$150</button>
+                    <button type="button" class="preset-btn is-active" data-amt="340">$340</button>
+                    <button type="button" class="preset-btn" data-amt="1200">$1,200</button>
+                    <button type="button" class="preset-btn" data-amt="2500">$2,500</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="field-kicker">
+                    <span>Category</span>
+                    <span style="font-weight:500; color:var(--ink-muted);">14 categories</span>
+                  </div>
+                  <div class="mcc-grid" id="ws-category-grid"></div>
+                </div>
+
+                <div class="studio-controls-2">
+                  <div>
+                    <div class="field-kicker"><span>Store location</span></div>
+                    <div class="seg-control" id="ws-location-seg">
+                      <button type="button" data-loc="canada" class="is-active">Canada</button>
+                      <button type="button" data-loc="foreign">Outside Canada</button>
+                    </div>
+                  </div>
+                  <label class="swiss-switch-row" style="align-self:end; cursor:pointer;">
+                    <div>
+                      <div style="font-size:13px; font-weight:600;">Foreign currency</div>
+                      <div style="font-size:11.5px; color:var(--ink-muted);">Include foreign fees</div>
+                    </div>
+                    <span class="switch">
+                      <input type="checkbox" id="ws-fx-toggle" />
+                      <span class="switch-track"></span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="caps-accordion">
+                  <button type="button" class="caps-trigger" id="ws-caps-toggle" aria-expanded="false">
+                    <span>Store acceptance and spend caps</span>
+                    <span id="ws-caps-chevron" style="color:var(--ink-muted); font-weight:500;">Show</span>
+                  </button>
+                  <div class="caps-body is-collapsed" id="ws-caps-body">
+                    <label class="swiss-switch-row" style="cursor:pointer;">
+                      <div>
+                        <div style="font-size:13px; font-weight:600;">Store accepts American Express</div>
+                        <div style="font-size:11.5px; color:var(--ink-muted);">Turn off for Costco, Loblaws, or No Frills</div>
+                      </div>
+                      <span class="switch">
+                        <input type="checkbox" id="ws-amex-toggle" checked />
+                        <span class="switch-track"></span>
+                      </span>
+                    </label>
+                    <label class="swiss-switch-row" id="ws-empire-row" style="display:none; cursor:pointer;">
+                      <div>
+                        <div style="font-size:13px; font-weight:600;">Empire-family grocery store</div>
+                        <div style="font-size:11.5px; color:var(--ink-muted);">Sobeys, Safeway, FreshCo, or Farm Boy</div>
+                      </div>
+                      <span class="switch">
+                        <input type="checkbox" id="ws-empire-toggle" />
+                        <span class="switch-track"></span>
+                      </span>
+                    </label>
+                    <div id="ws-dynamic-caps" style="display:flex; flex-direction:column; gap:8px;"></div>
+                    <div style="font-size:12px; color:var(--ink-muted);">Leave caps blank if you are unsure. We will show the full possible range instead of guessing.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="studio-results">
+                <div class="studio-verdict-hud" id="ws-verdict-banner" aria-live="polite"></div>
+                <div class="studio-result-list" id="ws-result-list"></div>
+                <div style="font-size:12px; color:var(--ink-muted); padding:12px 15px; border-radius:10px; background:var(--bg-soft); border:1px solid var(--line);">
+                  Estimates assume an eligible purchase in the selected category. Excludes welcome bonuses, interest, exchange rate spreads, and annual fees. Catalogue checked Dec 17, 2026.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 2: WALLET -->
+          <div class="studio-pane" data-ws-pane="wallet" style="padding:30px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; flex-wrap:wrap;">
+              <div>
+                <h3 style="margin:0; font-size:22px; font-weight:600; letter-spacing:-0.02em;">Your wallet</h3>
+                <p id="ws-wallet-subtitle" style="margin:4px 0 0; font-size:14px; color:var(--ink-muted);">Explore with three sample Canadian cards, or switch to your own cards saved locally on this device.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="mag-btn mag-btn--secondary mag-btn--sm" id="ws-switch-own-btn">Use my own cards</button>
+                <button type="button" class="mag-btn mag-btn--primary mag-btn--sm" id="ws-wallet-add-btn">+ Add card</button>
+              </div>
+            </div>
+            <div id="ws-wallet-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:22px;"></div>
+          </div>
+
+          <!-- PANE 3: PROTECTIONS -->
+          <div class="studio-pane" data-ws-pane="benefits" style="padding:30px;">
+            <div id="ws-benefits-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BELOVED 21-CARD VAULT RIBBON (UNIFIED PURE WHITE GALLERY!)
+         ==================================================================== -->
+    <section class="act-vault" id="vault">
+      <div class="vault-head-wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Canadian card catalogue</div>
+            <h2 class="section-h2">
+              21 Canadian cards.<br />
+              <span class="sub-tone">No sponsored rankings.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Drag horizontally to browse every card supported in the calculator. Click any card to inspect its fees, earn rates, and protections or add it to your wallet.
+          </p>
+        </div>
+      </div>
+
+      <div class="vault-toolbar">
+        <div class="vault-filters" id="catalogue-issuer-filters"></div>
+        <input type="search" id="catalogue-search" class="vault-search" placeholder="Search 21 Canadian cards..." aria-label="Search Canadian credit cards" />
+      </div>
+
+      <div class="vault-ribbon" id="catalogue-grid"></div>
+    </section>
+
+    <!-- ====================================================================
+         PRIVACY & FOOTER (CALM STUDIO MIST — LIKE APPLE PRIVACY)
+         ==================================================================== -->
+    <section class="section-mist" id="privacy" style="padding-bottom:52px; border-bottom:none;">
+      <div class="section-inner">
+        <div class="privacy-grid">
+          <div>
+            <div class="section-kicker">Privacy</div>
+            <h2 class="section-h2" style="margin-bottom:18px;">
+              No bank login.<br />
+              <span class="sub-tone">Your wallet never leaves your device.</span>
+            </h2>
+            <p style="margin:0; font-size:16px; line-height:1.62; color:var(--ink-secondary); max-width:520px;">
+              Card Advisor runs entirely inside your web browser. It never asks for bank credentials, full card numbers, or personal accounts, and it sends zero tracking data to outside servers.
+            </p>
+
+            <div class="privacy-metrics">
+              <div class="privacy-cell">
+                <div class="privacy-num">0</div>
+                <div class="privacy-lbl">External API or tracking calls</div>
+              </div>
+              <div class="privacy-cell">
+                <div class="privacy-num">21</div>
+                <div class="privacy-lbl">Canadian credit cards modeled</div>
+              </div>
+              <div class="privacy-cell">
+                <div class="privacy-num">14</div>
+                <div class="privacy-lbl">Merchant categories covered</div>
+              </div>
+              <div class="privacy-cell">
+                <div class="privacy-num">Local</div>
+                <div class="privacy-lbl">Saved strictly in this browser</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="enclave-card">
+            <svg viewBox="0 0 460 264" width="100%" fill="none" role="img" aria-label="Local browser privacy diagram">
+              <rect x="8" y="8" width="444" height="158" rx="16" fill="#F5F5F7" stroke="rgba(29,29,31,0.16)" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="26" y="34" fill="#1D1D1F" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Your device (runs inside your browser)</text>
+
+              <rect x="26" y="48" width="124" height="52" rx="10" fill="#FFFFFF" stroke="rgba(29,29,31,0.14)"/>
+              <text x="42" y="71" fill="#1D1D1F" font-family="Inter, sans-serif" font-size="13" font-weight="600">Your wallet</text>
+              <text x="42" y="88" fill="#6E6E73" font-family="Inter, sans-serif" font-size="10.5">Card names only</text>
+
+              <rect x="168" y="48" width="124" height="52" rx="10" fill="#FFFFFF" stroke="#0A7B56" stroke-width="1.4"/>
+              <text x="186" y="71" fill="#1D1D1F" font-family="Inter, sans-serif" font-size="13" font-weight="600">Calculator</text>
+              <text x="186" y="88" fill="#0A7B56" font-family="Inter, sans-serif" font-size="10.5">Exact formulas</text>
+
+              <rect x="310" y="48" width="124" height="52" rx="10" fill="#FFFFFF" stroke="rgba(29,29,31,0.14)"/>
+              <text x="326" y="71" fill="#1D1D1F" font-family="Inter, sans-serif" font-size="13" font-weight="600">Card terms</text>
+              <text x="326" y="88" fill="#6E6E73" font-family="Inter, sans-serif" font-size="10.5">21 Canadian cards</text>
+
+              <path d="M150 74h18M292 74h18" stroke="#1D1D1F" stroke-width="1.5"/>
+
+              <rect x="64" y="116" width="332" height="34" rx="17" fill="#0A7B56" fill-opacity="0.1" stroke="#0A7B56" stroke-opacity="0.35"/>
+              <text x="230" y="137" text-anchor="middle" fill="#0A7B56" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Instant card ranking, math breakdown, and protections</text>
+
+              <line x1="12" y1="190" x2="448" y2="190" stroke="rgba(200,40,56,0.35)" stroke-dasharray="4 4"/>
+              <rect x="148" y="178" width="164" height="24" rx="12" fill="#FFFFFF" stroke="rgba(200,40,56,0.38)"/>
+              <text x="230" y="194" text-anchor="middle" fill="#C82838" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">No data sent outside</text>
+
+              <rect x="20" y="214" width="130" height="42" rx="10" fill="#F5F5F7" stroke="rgba(29,29,31,0.09)"/>
+              <text x="85" y="233" text-anchor="middle" fill="#515154" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Bank logins</text>
+              <text x="85" y="247" text-anchor="middle" fill="#C82838" font-family="Inter, sans-serif" font-size="10">Never requested</text>
+
+              <rect x="165" y="214" width="130" height="42" rx="10" fill="#F5F5F7" stroke="rgba(29,29,31,0.09)"/>
+              <text x="230" y="233" text-anchor="middle" fill="#515154" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Ad trackers</text>
+              <text x="230" y="247" text-anchor="middle" fill="#C82838" font-family="Inter, sans-serif" font-size="10">None loaded</text>
+
+              <rect x="310" y="214" width="130" height="42" rx="10" fill="#F5F5F7" stroke="rgba(29,29,31,0.09)"/>
+              <text x="375" y="233" text-anchor="middle" fill="#515154" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Cloud account</text>
+              <text x="375" y="247" text-anchor="middle" fill="#C82838" font-family="Inter, sans-serif" font-size="10">Not required</text>
+            </svg>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+              <button type="button" class="mag-btn mag-btn--primary mag-btn--sm" id="privacy-open-modal-btn">Privacy and terms</button>
+              <a href="#studio" class="mag-btn mag-btn--secondary mag-btn--sm">Back to Compare</a>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>Card Advisor Canada. Private by design, with no bank login required.</span>
+          <span>Demo data · Catalogue dated Dec 17, 2026</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ⌘K ADD CARD MODAL -->
+  <div class="modal-backdrop" id="add-card-modal" role="dialog" aria-modal="true" aria-labelledby="add-card-title">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h3 id="add-card-title" style="margin:0; font-size:19px; font-weight:600;">Add a Canadian card</h3>
+          <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">Choose from 21 Canadian cards. Saved only on this device.</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="add-card-modal" aria-label="Close">✕</button>
+      </div>
+
+      <input type="search" id="palette-search" class="vault-search" style="width:100%; margin-bottom:12px;" placeholder="Search by bank or card name (Cobalt, BMO, TD, Passport)..." />
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <label for="palette-last4" style="font-size:12.5px; color:var(--ink-muted);">Optional 4-digit label (made-up is fine)</label>
+        <input type="text" id="palette-last4" maxlength="4" placeholder="1234" class="vault-search" style="width:92px; min-width:0; text-align:center; padding:6px;" />
+      </div>
+
+      <div id="palette-results" style="display:flex; flex-direction:column; gap:7px; max-height:330px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <div>
+          <h3 id="privacy-title" style="margin:0; font-size:19px; font-weight:600;">Privacy and terms</h3>
+          <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">Updated December 17, 2026</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="privacy-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px; font-size:13.5px; color:var(--ink-secondary); line-height:1.6;">
+        <div style="padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:var(--bg-soft);">
+          <strong style="color:var(--ink); display:block; margin-bottom:3px;">What stays on this device</strong>
+          Your selected card products and optional 4-digit labels stay strictly in your browser storage.
+        </div>
+        <div style="padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:var(--bg-soft);">
+          <strong style="color:var(--ink); display:block; margin-bottom:3px;">What we never collect</strong>
+          No bank logins, no full card numbers, no expiry dates, no CVVs, and no third-party analytics trackers.
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid var(--line); flex-wrap:wrap;">
+          <button type="button" class="mag-btn mag-btn--secondary mag-btn--sm" id="modal-reset-sample-btn">Restore sample wallet</button>
+          <button type="button" class="mag-btn mag-btn--secondary mag-btn--sm" style="color:var(--loss); border-color:rgba(200,40,56,0.35);" id="modal-clear-wallet-btn">Clear local wallet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CARD DETAILS DRAWER -->
+  <div class="drawer-backdrop" id="card-drawer" role="dialog" aria-modal="true" aria-label="Card details">
+    <div class="drawer-panel" id="card-drawer-panel"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./releases/flagship-20261218/js/app.js"></script>
+</body>
 </html>
