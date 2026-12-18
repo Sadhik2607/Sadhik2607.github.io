@@ -27,3 +27,7 @@ dialog{width:min(460px,95vw);margin:auto;max-height:88dvh;overscroll-behavior:co
 #saved{margin-bottom:18px}#feedback{color:#80511a}
 @media(prefers-reduced-motion:no-preference){.hw-card{animation:deal .45s ease-out}dialog[open]{animation:deal .23s ease-out}@keyframes deal{from{opacity:.4;transform:translateY(10px) rotate(-2deg)}}}
 @media(max-width:760px){main{display:block;margin:24px auto;padding:0 16px 32px;max-width:530px}article,#entry,dialog{padding:18px}#entry{margin-top:16px}#results{margin-top:20px}.amount{font-size:38px}.pair select{padding:10px 6px}.hw-card-surface{padding:14px}.hw-issuer{font-size:8px}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#actions{margin-bottom:18px}#actions button{font-size:13px;padding:10px 12px}
+#clear{color:#a52525}button:disabled{opacity:.55;cursor:wait}
+@media(max-width:440px){header .tools button{font-size:12px;padding:10px}header{padding:12px}}

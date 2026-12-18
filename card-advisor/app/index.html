@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>My wallet · Card Advisor Canada</title>
 <link rel="stylesheet" href="../releases/flagship-20261218/styles.css">
-<link rel="stylesheet" href="wallet.css">
-<header><a href="../"><i>▰</i> Card Advisor</a><button id="manage">My cards</button></header>
+<link rel="stylesheet" href="wallet.css?v=2">
+<header><a href="../"><i>▰</i> Card Advisor</a><div class="tools"><button id="account" hidden>Sign in</button><button id="manage">My cards</button></div></header>
 <main>
 <section>
 <div class="row"><h1>Which card?</h1><small id="mode"></small></div>
@@ -26,10 +26,17 @@
 </section>
 <section id="results" aria-live="polite"></section>
 </main>
+<dialog id="access">
+<div class="row"><h2>Private beta</h2><button id="cancelLogin">Close</button></div>
+<p>Use an invited email. Supabase will receive your email to send a sign-in code and load your account wallet in Canada. Your device cards stay separate. Purchase details stay in this tab.</p>
+<label>Email<input type="email" autocomplete="email" id="address" required></label>
+<label id="codeRow" hidden>Email code<input autocomplete="one-time-code" inputmode="numeric" maxlength="10" id="code"></label>
+<button id="proceed" class="primary">Send sign-in code</button><p role="status" id="authNote"></p>
+</dialog>
 <dialog id="picker"><div class="row"><h2>My cards</h2><button id="close">Done</button></div>
-<p id="instructions"></p><div id="saved"></div>
+<p id="instructions"></p><div id="saved"></div><div class="tools" id="actions"><button id="export">Export cards</button><button id="clear">Clear device wallet</button></div>
 <label>Find a card<input type="search" id="search" placeholder="Bank or card name" maxlength="60" autocomplete="off"></label>
 <label>Optional four-digit label<input id="label" inputmode="numeric" placeholder="Made-up digits only" maxlength="4" autocomplete="off"></label>
 <p id="feedback" role="status"></p><div id="choices"></div></dialog>
-<script src="catalogue.js"></script><script src="engine.js"></script><script type="module" src="wallet.js"></script>
+<script src="catalogue.js"></script><script src="engine.js"></script><script type="module" src="wallet.js?v=2"></script>
 </html>
