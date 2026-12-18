@@ -10,6 +10,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./releases/flagship-20261218/styles.css" />
+  <style>
+    .hero-art { position:absolute; inset:0; pointer-events:none }
+    @media (max-width:959px) {
+      .hero-art { position:relative; order:1; height:clamp(230px,72vw,350px); flex:none }
+      .hero-dock { order:2; grid-template-columns:minmax(0,1fr) }
+      .hero-main { margin:0 auto; padding:12px 0 0 }
+      .hero-sub { margin:16px 0; font-size:16px; line-height:1.45 }
+      .hero-cta-row { gap:8px; margin-top:16px }
+      .hero-cta-row .mag-btn { padding:12px; font-size:13px }
+      .dock-verdict,.dock-formula,.dock-winner-meta { min-width:0; flex-wrap:wrap }
+      .dock-formula-eq { white-space:normal }
+    }
+    @media (max-width:520px) {
+      .brand-ca { display:none }
+      .brand, .top-right > * { white-space:nowrap; font-size:12px }
+      .top-right { gap:6px }
+      .top-right > * { padding:9px }
+      .top-bar { padding:12px }
+      .act-hero { padding-top:66px }
+      .hero-dock { padding:14px }
+    }
+    @media (max-width:359px) { .status-beacon { display:none } }
+  </style>
 </head>
 <body>
 
@@ -50,7 +73,7 @@
          ACT I: APPLE DAYLIGHT HERO + REAL-TIME 3D METALLIC CARD STAGE
          ==================================================================== -->
     <section class="act-hero" id="stage">
-      <canvas id="hero-webgl" class="hero-webgl" aria-label="Interactive 3D Canadian credit cards"></canvas>
+      <div class="hero-art"><canvas id="hero-webgl" class="hero-webgl" aria-label="Interactive 3D Canadian credit cards"></canvas></div>
 
       <div class="hero-drag-zone" id="hero-webgl-drag-zone">
         <div class="hero-drag-hint">
