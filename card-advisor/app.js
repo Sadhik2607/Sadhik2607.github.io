@@ -58,6 +58,7 @@ const state = {
   ],
   modal: null,
   comparison: null,
+  purchase: { amount: 340, category: "electronics", merchant: "" },
   foreignCurrency: false,
   user: null,
   authMessage: ""
@@ -97,7 +98,12 @@ function icon(name) {
     compare: '<path d="M5 19V9"/><path d="m2 12 3-3 3 3"/><path d="M19 5v10"/><path d="m16 12 3 3 3-3"/>',
     advisor: '<path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4L12 3Z"/><path d="m18.5 14 .7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7.7-2.3Z"/>',
     benefits: '<path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
-    activity: '<path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>'
+    activity: '<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
+    arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    chevron: '<path d="m9 18 6-6-6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    shield: '<path d="M12 3 4 7v5c0 4 3 7 8 9 5-2 8-5 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>'
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
 }
@@ -129,54 +135,52 @@ function bottomNav() {
 }
 
 function walletScreen() {
-  return layout(`<section class="page-head"><div><div class="eyebrow">Decision-ready wallet</div><h1>One wallet.<br><span>One clear move.</span></h1><p class="lead">Know which card to reach for before you pay—with the exact reward, fee and protection logic visible.</p></div><span class="catalogue-chip">${walletCards().length} cards · beta catalogue</span></section>
+  return layout(`<section class="page-head"><div><h1>Your wallet</h1><p class="lead">Choose the right card for every purchase.</p></div><span class="catalogue-chip">${walletCards().length} cards</span></section>
     <section class="decision-stage">
-      <div class="decision-copy"><span class="stage-label">PURCHASE ADVISOR</span><h2>What are you about to buy?</h2><p>Enter the amount and category. Card Advisor ranks only the cards you already own.</p><button class="stage-cta" data-screen="compare"><span>Start a comparison</span><span class="cta-key">30 sec</span></button><div class="privacy-line"><span class="privacy-icon">⌁</span>No bank connection required</div></div>
-      <div class="stage-visual" aria-hidden="true"><div class="scan-line"></div><div class="purchase-orb"><span>$</span><strong>340</strong><small>electronics</small></div><div class="orbit orbit-one"><i></i></div><div class="orbit orbit-two"><i></i></div><div class="choice-pill choice-a">2×</div><div class="choice-pill choice-b">0% FX</div></div>
+      <div class="decision-copy"><div class="decision-icon">${icon("compare")}</div><h2>Which card should I use?</h2><p>Compare rewards, fees and protections before you pay.</p><button class="stage-cta" data-screen="compare"><span>Compare my cards</span>${icon("arrow")}</button></div>
+      <div class="decision-example"><div class="example-label">Example · $340 electronics</div><div class="example-value">$6.80 <span>estimated rewards</span></div><div class="example-divider"></div><div class="example-card"><span class="example-dot"></span><span>Wealthsimple Visa Infinite +</span><strong>2×</strong></div><div class="example-caption">Demo data · actual rewards depend on card terms.</div></div>
     </section>
-    <div class="section-title"><div><span class="section-kicker">YOUR WALLET</span><h2>Cards in play</h2></div><button class="quiet-action" data-modal="add">Add a card</button></div>
+    <div class="section-title"><div><h2>My cards</h2><p class="section-caption">${state.user ? "Your saved wallet" : "Demo data · sample wallet"}</p></div><button class="quiet-action" data-modal="add">${icon("plus")} Add card</button></div>
     <section class="card-stack">${walletCards().map(cardTile).join("")}</section>
-    <section class="signal-strip"><div class="signal-head"><span class="section-kicker">QUICK READ</span><h2>Where each card wins</h2></div><div class="signals"><button data-screen="compare"><span class="signal-index">01</span><span><strong>Cobalt</strong><small>Food & grocery</small></span><b>5×</b></button><button data-screen="compare"><span class="signal-index">02</span><span><strong>Passport</strong><small>Foreign currency</small></span><b>0% FX</b></button><button data-screen="compare"><span class="signal-index">03</span><span><strong>Wealthsimple</strong><small>Eligible CAD spend</small></span><b>2%</b></button></div></section>`);
+    <section class="privacy-note">${icon("shield")}<span>No bank login or full card number required.</span></section>`);
 }
 
 function cardTile(card) {
-  return `<button type="button" class="credit-card" style="background:${card.color}" data-card="${card.id}" aria-label="Open ${card.name} details">
-    <div class="card-shine"></div><div class="card-top"><div><div class="card-issuer">${card.issuer}</div><div class="card-name">${card.name.replace(card.issuer, "").trim() || card.name}</div></div><span class="network-word">${card.network}</span></div>
-    <div class="card-chip"><i></i><i></i><i></i></div><div class="card-bottom"><span class="card-digits">•••• ${card.last4 || "----"}</span><div class="card-stat"><strong>${card.fxFee ? card.fxFee + "%" : "0%"}</strong><span>FX fee</span></div></div>
+  return `<button type="button" class="credit-card" data-card="${card.id}" aria-label="Open ${card.name} details">
+    <div class="card-art" style="background:${card.color}" aria-hidden="true"><span class="card-art-issuer">${card.issuer}</span><span class="card-art-network">${card.network}</span></div><div class="card-info"><strong>${card.name}</strong><span>${card.last4 && card.last4 !== "----" ? `•••• ${card.last4}` : card.network} <span class="card-meta-separator">·</span> ${card.fxFee}% FX fee</span></div><span class="card-chevron">${icon("chevron")}</span>
   </button>`;
 }
 
 function compareScreen() {
   const result = state.comparison;
-  return layout(`<section class="subpage-head"><div class="eyebrow">Purchase comparison</div><h1>Before you tap,<br><span>check the math.</span></h1><p class="lead">Rewards and fees are calculated separately. Protections stay conditional—never padded into a fake dollar value.</p></section>
+  return layout(`<section class="subpage-head"><h1>Compare cards</h1><p class="lead">Find the best estimated value for your next purchase.</p></section>
     <section class="compare-workspace">
-      <div class="input-column"><div class="workspace-label"><span>01</span><strong>Purchase details</strong><small>Three inputs. No bank connection.</small></div><form id="compare-form" class="panel form-grid">
-        <label>Purchase amount (CAD)<input name="amount" type="number" inputmode="decimal" min="1" step="0.01" value="340" required /></label>
-        <label>What are you buying?<select name="category"><option value="electronics">Electronics</option><option value="groceries">Groceries</option><option value="dining">Dining</option><option value="gas">Gas</option><option value="streaming">Streaming subscription</option><option value="entertainment">Entertainment</option><option value="travel">Travel</option><option value="transit">Transit</option><option value="online">Online shopping</option><option value="other">Something else</option></select></label>
-        <label>Merchant (optional)<input name="merchant" placeholder="e.g. Best Buy" /></label>
-        <div class="toggle-row"><div><strong>Foreign-currency charge</strong><div class="muted small">Include each card's FX fee</div></div><button class="toggle ${state.foreignCurrency ? "on" : ""}" type="button" id="fx-toggle" aria-label="Toggle foreign currency"><span></span></button></div>
-        <button class="primary" type="submit">Compare my cards</button>
+      <div class="input-column"><form id="compare-form" class="panel form-grid"><h2>Purchase details</h2>
+        <label>Purchase amount<div class="amount-field"><span>$</span><input name="amount" type="number" inputmode="decimal" min="1" step="0.01" value="${state.purchase.amount}" required /><span>CAD</span></div></label>
+        <label>Category<select name="category">${[["electronics","Electronics"],["groceries","Groceries"],["dining","Dining"],["gas","Gas"],["streaming","Streaming subscription"],["entertainment","Entertainment"],["travel","Travel"],["transit","Transit"],["online","Online shopping"],["other","Something else"]].map(([value,label]) => `<option value="${value}" ${state.purchase.category === value ? "selected" : ""}>${label}</option>`).join("")}</select></label>
+        <div class="toggle-row"><div><strong>Foreign currency</strong><div class="muted small">Include foreign transaction fees</div></div><button class="toggle ${state.foreignCurrency ? "on" : ""}" type="button" id="fx-toggle" role="switch" aria-checked="${state.foreignCurrency}" aria-label="Foreign currency"><span></span></button></div>
+        <button class="primary" type="submit">Compare my cards ${icon("arrow")}</button>
       </form></div>
-      <div class="output-column"><div class="workspace-label"><span>02</span><strong>Recommendation</strong><small>Ranked by calculable net value.</small></div>${result ? comparisonResults(result) : comparisonEmpty()}</div>
+      <div class="output-column">${result ? comparisonResults(result) : comparisonEmpty()}</div>
     </section>`);
 }
 
 function comparisonEmpty() {
-  return `<div class="result-empty"><div class="empty-radar"><span></span><i></i></div><strong>Your ranking will appear here</strong><p>Card Advisor will show the winner, the exact advantage, every fee, and the conditions that could change the answer.</p><div class="empty-legend"><span><i></i>Rewards</span><span><i></i>Fees</span><span><i></i>Protections</span></div></div>`;
+  return `<div class="result-empty"><strong>Recommendations</strong><p>Enter a purchase to rank your cards by rewards minus foreign transaction fees.</p></div>`;
 }
 
 function comparisonResults(result) {
   const winner = result.cards[0];
   const advantage = result.cards.length > 1 ? winner.net - result.cards[1].net : winner.net;
-  return `<section class="result-hero"><div class="winner-line"><i></i> Best estimated value</div><div class="result-value">${winner.name}</div><div class="muted">${money(Math.max(0, advantage))} ahead of the next card on calculable value</div>
-      <div class="tag-row"><span class="tag good">${winner.multiplier}× rewards</span>${winner.fxCost === 0 && result.foreignCurrency ? '<span class="tag good">No FX fee</span>' : ""}${winner.protections.map(p => `<span class="tag">${p.replace(" may apply","")}</span>`).join("")}</div>
+  return `<section class="result-hero"><div class="winner-line">Best estimated value</div><div class="result-value">${money(winner.net)}</div><h2>${winner.name}</h2><div class="muted">${money(Math.max(0, advantage))} more than the next card</div>
+      <div class="tag-row"><span class="tag good">${winner.multiplier}× rewards</span>${winner.fxCost === 0 && result.foreignCurrency ? '<span class="tag good">No FX fee</span>' : ""}${winner.protections.map(p => `<span class="tag">${p}</span>`).join("")}</div>
     </section>
     <section class="comparison">${result.cards.map((card,index) => `<article class="comparison-row"><div class="comparison-head"><div><span class="small muted">${index === 0 ? "Recommended" : `Option ${index + 1}`}</span><h3>${card.name}</h3></div><strong>${money(card.net)}</strong></div><div class="math">${money(result.amount)} × ${card.multiplier}× × ${money(card.pointValue)}/point = ${money(card.rewards)} rewards${card.fxCost ? ` − ${money(card.fxCost)} FX fee` : ""}</div><div class="tag-row">${card.protections.map(p => `<span class="tag">${p}</span>`).join("") || '<span class="tag">No category-specific protection in demo catalogue</span>'}</div></article>`).join("")}</section>
       <div class="notice">Beta catalogue checked Dec 17, 2026. Verify issuer terms before relying on a recommendation; merchant coding, caps and account-specific offers can change the result.</div>`;
 }
 
 function advisorScreen() {
-  return layout(`<div class="eyebrow">Benefits advisor</div><h1>Ask. Verify.<br/>Then act.</h1><p class="lead">This walkthrough mirrors the reference video's conversational benefit check without pretending an insurer made a decision.</p>
+  return layout(`<section class="subpage-head"><h1>Advisor</h1><p class="lead">Explore how card protections may apply.</p></section><div class="demo-label">Demo data · sample conversation</div>
     <section class="chat">
       <div class="bubble assistant">What happened, what did you buy, and which card did you use?</div>
       <div class="bubble user">My phone screen cracked. I bought it four months ago with my Cobalt card.</div>
@@ -187,16 +191,15 @@ function advisorScreen() {
 }
 
 function benefitsScreen() {
-  return layout(`<div class="eyebrow">Benefit centre</div><h1>Know what you<br/>already pay for.</h1><p class="lead">A single place for rewards, fees, protections, and important conditions across your wallet.</p>
+  return layout(`<section class="subpage-head"><h1>Card benefits</h1><p class="lead">Rewards, fees and protections across your wallet.</p></section>
     ${walletCards().map(card => `<section class="panel" style="margin-bottom:12px" data-card="${card.id}"><div class="comparison-head"><div><span class="small muted">${card.issuer}</span><h3>${card.name}</h3></div><span class="tag">${money(card.annualFee)}/yr</span></div><div class="benefit-list">${card.benefits.slice(0,2).map(b => `<div class="benefit"><span>✓</span><div>${b}<div class="small muted">Open for conditions and exclusions</div></div></div>`).join("")}</div></section>`).join("")}`);
 }
 
 function activityScreen() {
-  return layout(`<div class="eyebrow">Transparent activity</div><h1>Nothing happens<br/>in the dark.</h1><p class="lead">A future audit trail for comparisons, consent, source updates, and confirmed actions.</p>
+  return layout(`<section class="subpage-head"><h1>Activity</h1><p class="lead">Your recent comparisons and wallet activity.</p></section>
     <section class="panel timeline">
-      <div class="event"><div class="event-dot"></div><div class="event-body"><strong>Purchase comparison completed</strong><p>$340 electronics · three wallet cards · demo rules</p><span class="small muted">Just now</span></div></div>
+      ${state.comparison ? `<div class="event"><div class="event-dot"></div><div class="event-body"><strong>Purchase comparison completed</strong><p>${money(state.comparison.amount)} · ${state.comparison.category} · ${state.comparison.cards.length} cards</p><span class="small muted">This session</span></div></div>` : ""}
       <div class="event"><div class="event-dot"></div><div class="event-body"><strong>Wallet loaded locally</strong><p>No bank connection and no full card numbers</p><span class="small muted">This session</span></div></div>
-      <div class="event"><div class="event-dot"></div><div class="event-body"><strong>Demo catalogue acknowledged</strong><p>Values are illustrative until sources are verified</p><span class="small muted">This session</span></div></div>
     </section>`);
 }
 
@@ -218,6 +221,8 @@ function modal() {
 function render() {
   const screens = { wallet: walletScreen, compare: compareScreen, advisor: advisorScreen, benefits: benefitsScreen, activity: activityScreen };
   document.getElementById("app").innerHTML = screens[state.screen]();
+  const sheet = document.querySelector(".sheet");
+  if (sheet) sheet.insertAdjacentHTML("afterbegin", `<button class="sheet-close" type="button" aria-label="Close dialog">${icon("close")}</button>`);
   bindEvents();
 }
 
@@ -242,14 +247,16 @@ function bindEvents() {
   document.querySelectorAll("[data-modal]").forEach(button => button.addEventListener("click", () => { state.modal = button.dataset.modal; render(); }));
   const backdrop = document.querySelector("[data-close]");
   if (backdrop) backdrop.addEventListener("click", event => { if (event.target === backdrop) { state.modal = null; render(); } });
+  document.querySelector(".sheet-close")?.addEventListener("click", () => { state.modal = null; render(); });
   const fx = document.getElementById("fx-toggle");
-  if (fx) fx.addEventListener("click", () => { state.foreignCurrency = !state.foreignCurrency; fx.classList.toggle("on", state.foreignCurrency); });
+  if (fx) fx.addEventListener("click", () => { state.foreignCurrency = !state.foreignCurrency; fx.classList.toggle("on", state.foreignCurrency); fx.setAttribute("aria-checked", String(state.foreignCurrency)); });
   const compareForm = document.getElementById("compare-form");
   if (compareForm) compareForm.addEventListener("submit", event => {
     event.preventDefault();
     const data = new FormData(compareForm);
     const amount = Number(data.get("amount"));
     const category = data.get("category");
+    state.purchase = { amount, category, merchant: "" };
     state.comparison = { amount, category, foreignCurrency: state.foreignCurrency, cards: calculateComparison({ amount, category, foreignCurrency: state.foreignCurrency }) };
     window.CardAdvisorBackend?.saveRecommendation(state.comparison).catch(() => {});
     render();
@@ -289,6 +296,8 @@ function bindEvents() {
     render();
   });
 }
+
+document.addEventListener("keydown", event => { if (event.key === "Escape" && state.modal) { state.modal = null; render(); } });
 
 render();
 
