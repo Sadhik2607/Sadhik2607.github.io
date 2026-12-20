@@ -32,6 +32,24 @@
       .hero-dock { padding:14px }
     }
     @media (max-width:359px) { .status-beacon { display:none } }
+    @media (max-width:680px) {
+      #physics .fx-col:last-child { min-width:0; padding:20px 14px }
+      #physics .acct-header, #fx-rows .acct-card-cell > :first-child { display:none }
+      #fx-rows .acct-row { grid-template-columns:1fr 1fr 1.15fr; align-items:start; gap:12px 4px }
+      #fx-rows .acct-card-cell { grid-column:1 / -1; line-height:1.4; overflow-wrap:anywhere }
+      #fx-rows .acct-num { display:block; text-align:left; white-space:nowrap }
+      #fx-rows .acct-num:nth-child(3) { text-align:center }
+      #fx-rows .acct-net-cell { gap:0 }
+      #fx-rows .acct-num::before, #fx-rows .acct-net-cell::before {
+        display:block; font-size:12px; line-height:16px; font-weight:500; color:var(--ink-secondary); margin-bottom:3px
+      }
+      #fx-rows .acct-num::before { content:"Rewards" }
+      #fx-rows .acct-num:nth-child(3)::before { content:"Foreign fee" }
+      #fx-rows .acct-net-cell::before { content:"Net return" }
+      #fx-rows .acct-num, #fx-rows .acct-net-val { line-height:22px; font-variant-numeric:tabular-nums }
+      #fx-rows .acct-net-val { font-size:17px }
+      #fx-rows .rate-tag { margin-top:4px; white-space:nowrap }
+    }
   </style>
 </head>
 <body>
