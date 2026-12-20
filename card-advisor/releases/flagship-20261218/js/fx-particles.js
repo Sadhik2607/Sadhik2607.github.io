@@ -148,7 +148,7 @@ export class FXStreamCanvas {
     ctx.fillText('Reward yield preserved →', w - 12, h * 0.24 - 12);
 
     ctx.fillStyle = this.isForeign ? 'rgba(248, 113, 113, 0.92)' : 'rgba(255,255,255,0.34)';
-    ctx.fillText(this.isForeign ? '2.5% FX fee lost at settlement ↘' : 'Domestic CAD · 0% FX loss', w - 12, h * 0.78 + 18);
+    ctx.fillText(this.isForeign ? 'FX fee varies by card ↘' : 'Domestic CAD · 0% FX loss', w - 12, h * 0.78 + 18);
     ctx.restore();
   }
 }

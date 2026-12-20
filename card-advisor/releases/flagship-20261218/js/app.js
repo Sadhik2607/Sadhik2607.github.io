@@ -20,11 +20,15 @@ async function loadMotion() {
 import { CARDS, CATEGORIES, DEFAULT_WALLET_IDS, CATALOGUE_VERIFIED_DATE, getCardById } from './catalogue.js?v=wave1';
 import { evaluateCard, compareWallet, formatMoney, formatRange } from './engine.js?v=wave1';
 
-import { FXStreamCanvas } from './fx-particles.js';
+import { FXStreamCanvas } from './fx-particles.js?v=fees2';
 import { renderHardwareCard, attachCardTilt, animateFLIP } from './cards3d.js?v=3';
 import { createAdvisorStore } from './advisor-modules.js?v=wave1';
 
 
+
+function fxLabel(card) {
+  return card.fxFeeRate === 0 ? 'No FX fee' : (card.fxFeeRate * 100).toFixed(1) + '% FX';
+}
 
 const STORAGE_KEY = 'card_advisor_flagship_wallet_v4';
 
@@ -583,6 +587,7 @@ function initStudioOS() {
   });
 
   const catGrid = document.getElementById('ws-category-grid');
+  document.getElementById('ws-category-count').textContent = CATEGORIES.length + ' categories';
   catGrid.innerHTML = CATEGORIES.map(
     (c) => `<button type="button" class="mcc-btn ${c.id === state.compare.category ? 'is-active' : ''}" data-cat-id="${c.id}">${CAT_ICONS[c.id] || ''}<span>${c.label}</span></button>`
   ).join('');
@@ -1128,7 +1133,7 @@ function renderCatalogueRibbon() {
             <div style="font-size:12.5px; color:var(--gain); font-weight:500; margin-top:3px;">${highlight}</div>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:14px; border-top:1px solid var(--line);">
-            <span class="tnum" style="font-size:12px; color:var(--ink-muted);">${card.annualFee === 0 ? '$0/yr' : `$${card.annualFee}/yr`} · ${card.fxFeeRate === 0 ? 'No FX fee' : '2.5% FX'}</span>
+            <span class="tnum" style="font-size:12px; color:var(--ink-muted);">${card.annualFee === 0 ? '$0/yr' : `$${card.annualFee}/yr`} · ${fxLabel(card)}</span>
             <button type="button" class="mag-btn mag-btn--sm ${inW ? 'mag-btn--secondary' : 'mag-btn--primary'}" data-cat-toggle="${card.id}">
               ${inW ? 'In wallet ✓' : '+ Add'}
             </button>
@@ -1221,7 +1226,7 @@ function renderPaletteList(q) {
             <div style="width:52px; flex-shrink:0;">${renderHardwareCard(c, { size: 'mini', interactive: false })}</div>
             <div style="min-width:0;">
               <div style="font-weight:600; font-size:13.5px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.name}</div>
-              <div class="tnum" style="font-size:11.5px; color:var(--ink-muted);">${c.annualFee === 0 ? '$0/yr' : `$${c.annualFee}/yr`} · ${c.fxFeeRate === 0 ? 'No FX fee' : '2.5% FX'}</div>
+              <div class="tnum" style="font-size:11.5px; color:var(--ink-muted);">${c.annualFee === 0 ? '$0/yr' : `$${c.annualFee}/yr`} · ${fxLabel(c)}</div>
             </div>
           </div>
           <button type="button" class="mag-btn mag-btn--sm ${added ? 'mag-btn--secondary' : 'mag-btn--primary'}" data-palette-add="${c.id}" ${added ? 'disabled' : ''}>
