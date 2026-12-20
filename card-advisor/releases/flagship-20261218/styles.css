@@ -2625,3 +2625,22 @@ a { color: inherit; text-decoration: none; }
   #fx-rows .acct-net-val { font-size:17px }
   #fx-rows .rate-tag { margin-top:4px; white-space:nowrap }
 }
+
+#bonus {min-width:0;overflow-wrap:anywhere;color:#202022;font-size:14px}
+#bonus[hidden],#bonus [hidden]{display:none!important}
+#bonus details{border-top:1px solid #ddd;padding:4px 0;margin-top:12px}
+#bonus summary{font-weight:600;font-size:14px;padding:12px 0;cursor:pointer;line-height:1.45}
+#bonus p,#bonus small{display:block;color:#616168;font-size:12px;line-height:1.5;margin:5px 0}
+#bonus label,.usd-choice{display:flex;align-items:center;gap:10px;min-height:42px;line-height:1.4;font-size:14px;font-weight:500;margin:0;cursor:pointer}
+#bonus input[type=checkbox],.usd-choice input{appearance:auto;width:18px;height:18px;flex:none;accent-color:#151517}
+#bonus label:has(input:disabled){color:#777}
+#bonus summary span{white-space:nowrap;color:#087553}
+.usd-choice[hidden]{display:none}
+/* An interval needs room for two dollar figures. */
+@media(max-width:680px) {
+  #fx-rows .has-range {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #fx-rows .has-range .acct-num:nth-child(3){text-align:right}
+  #fx-rows .has-range .acct-net-cell{grid-column:1/-1;align-items:start;text-align:left}
+  #fx-rows .has-range .acct-num{white-space:normal;overflow-wrap:break-word}
+  #fx-rows .has-range .acct-num:nth-child(2){white-space:nowrap}
+}

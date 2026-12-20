@@ -1,4 +1,4 @@
-// Complete Canadian Credit Card Catalogue (21 verified products, checked Dec 17, 2026)
+// Presentation only. Rates, conditions and sources come from app/catalogue.js.
 // Deterministic, local-only data — zero external APIs.
 
 export const CATEGORIES = [
@@ -18,901 +18,713 @@ export const CATEGORIES = [
   { id: 'other', label: 'Something else', short: 'Other', icon: 'layers' },
 ];
 
-export const CATALOGUE_VERIFIED_DATE = 'Dec 17, 2026';
+for(const [id,label] of Object.entries(globalThis.CardSettings.additional)) CATEGORIES.push({id,label,short:label,icon:'shopping-bag'});
+export const CATALOGUE_VERIFIED_DATE = 'Dec 20, 2026';
 
-export const CARDS = [
-  {
-    id: 'amex-cobalt',
-    name: 'American Express Cobalt',
-    shortName: 'Amex Cobalt',
-    issuer: 'American Express',
-    network: 'amex',
-    networkLabel: 'AMEX',
-    annualFee: 191.88,
-    annualFeeLabel: '$191.88/yr ($15.99/mo)',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: 'pts',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries', 'dining'],
-        rate: 5,
-        domesticOnly: true,
-        cap: { amount: 2500, period: 'monthly', label: 'Monthly eats & drinks cap', defaultMax: 2500 },
-        note: '5x on eligible eats & drinks in Canada up to $2,500/month, then 1x.',
-      },
-      {
-        categories: ['streaming'],
-        rate: 3,
-        domesticOnly: true,
-        note: '3x on eligible Canadian streaming subscriptions.',
-      },
-      {
-        categories: ['transit', 'gas', 'ev'],
-        rate: 2,
-        domesticOnly: true,
-        note: '2x on eligible transit, gas, and rideshare in Canada.',
-      },
-    ],
-    protections: [
-      { id: 'mobile', label: 'Mobile-device insurance', categories: ['electronics'], detail: 'Up to $1,000 coverage when charged in full to card (conditions apply).' },
-      { id: 'purchase', label: 'Purchase protection', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day theft & damage coverage on eligible items.' },
-      { id: 'warranty', label: 'Extended warranty', categories: ['electronics', 'online', 'warehouse'], detail: 'Doubles manufacturer warranty up to 1 additional year.' },
-      { id: 'travel-med', label: 'Emergency travel medical', categories: ['travel'], detail: 'Up to 15 days coverage for eligible cardholders under 65.' },
-    ],
-    conditions: [
-      '5x bonus applies only at eligible merchants in Canada up to $2,500/month combined.',
-      '2.5% foreign transaction fee applies on all non-CAD purchases.',
-      'Not accepted at all Canadian grocery chains (e.g., Loblaws/No Frills/Costco).',
-    ],
-    issuerUrl: 'https://www.americanexpress.com/en-ca/credit-cards/cobalt-card/',
-    design: {
-      bg: 'linear-gradient(135deg, #27348B 0%, #1C2566 48%, #0F153E 100%)',
-      accent: '#7C93FF',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'cobalt-metal',
+const artwork = {
+  "amex-cobalt-ca": {
+    "id": "amex-cobalt",
+    "shortName": "Amex Cobalt",
+    "design": {
+      "bg": "linear-gradient(135deg, #27348B 0%, #1C2566 48%, #0F153E 100%)",
+      "accent": "#7C93FF",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "cobalt-metal"
     },
-    defaultLast4: '2048',
-    featured: true,
+    "defaultLast4": "2048",
+    "featured": true,
+    "protections": [
+      {
+        "id": "mobile",
+        "label": "Mobile-device insurance",
+        "categories": [
+          "electronics"
+        ],
+        "detail": "Up to $1,000 coverage when charged in full to card (conditions apply)."
+      },
+      {
+        "id": "purchase",
+        "label": "Purchase protection",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day theft & damage coverage on eligible items."
+      },
+      {
+        "id": "warranty",
+        "label": "Extended warranty",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse"
+        ],
+        "detail": "Doubles manufacturer warranty up to 1 additional year."
+      },
+      {
+        "id": "travel-med",
+        "label": "Emergency travel medical",
+        "categories": [
+          "travel"
+        ],
+        "detail": "Up to 15 days coverage for eligible cardholders under 65."
+      }
+    ]
   },
-  {
-    id: 'scotia-passport-vi',
-    name: 'Scotiabank Passport Visa Infinite +',
-    shortName: 'Passport Visa Infinite',
-    issuer: 'Scotiabank',
-    network: 'visa',
-    networkLabel: 'VISA INFINITE',
-    annualFee: 150.0,
-    annualFeeLabel: '$150.00/yr',
-    fxFeeRate: 0.0,
-    pointValue: 0.01,
-    currencyUnit: 'pts',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries'],
-        rate: 3,
-        empireOnly: true,
-        domesticOnly: true,
-        cap: { amount: 50000, period: 'Shared calendar year limit', defaultMax: 50000 },
-        note: '3x Scene+ at Sobeys, Safeway, FreshCo, Foodland & Farm Boy (Empire-family); 2x at other eligible grocers.',
-      },
-      {
-        categories: ['groceries'],
-        rate: 2,
-        cap: { amount: 50000, period: 'Shared calendar year limit', defaultMax: 50000 },
-        note: '2x Scene+ at eligible grocery stores.',
-      },
-      {
-        categories: ['dining', 'entertainment', 'transit'],
-        rate: 2,
-        cap: { amount: 50000, period: 'Shared calendar year limit', defaultMax: 50000 },
-        note: '2x Scene+ on dining, entertainment, and daily transit.',
-      },
-    ],
-    protections: [
-      { id: 'no-fx', label: 'No foreign transaction fee', categories: ['travel', 'online', 'electronics', 'dining', 'groceries', 'other'], detail: '0% FX markup on foreign currency purchases worldwide.' },
-      { id: 'lounge', label: 'Six lounge visits after enrollment', categories: ['travel'], detail: '6 complimentary Visa Airport Companion passes per year.' },
-      { id: 'purchase', label: 'Purchase protection', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day coverage against theft, loss, or damage.' },
-      { id: 'travel-med', label: 'Travel emergency medical', categories: ['travel'], detail: 'Up to 25 days of emergency travel medical coverage.' },
-    ],
-    conditions: [
-      'No foreign transaction fee.',
-      'All bonus categories share $50,000 of eligible spending per calendar year, then earn 1×.',
-      '3x grocery multiplier requires Empire-family banners (Sobeys, Safeway, FreshCo, Farm Boy).',
-      '6 airport lounge passes require enrollment in Visa Airport Companion.',
-    ],
-    issuerUrl: 'https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-card.html',
-    design: {
-      bg: 'linear-gradient(135deg, #1E2229 0%, #111419 55%, #090B0E 100%)',
-      accent: '#E11D48',
-      text: '#FFFFFF',
-      chip: 'gold',
-      finish: 'obsidian-matte',
+  "scotia-passport-visa-infinite-ca": {
+    "id": "scotia-passport-vi",
+    "shortName": "Passport Visa Infinite",
+    "design": {
+      "bg": "linear-gradient(135deg, #1E2229 0%, #111419 55%, #090B0E 100%)",
+      "accent": "#E11D48",
+      "text": "#FFFFFF",
+      "chip": "gold",
+      "finish": "obsidian-matte"
     },
-    defaultLast4: '7812',
-    featured: true,
+    "defaultLast4": "7812",
+    "featured": true,
+    "protections": [
+      {
+        "id": "no-fx",
+        "label": "No foreign transaction fee",
+        "categories": [
+          "travel",
+          "online",
+          "electronics",
+          "dining",
+          "groceries",
+          "other"
+        ],
+        "detail": "0% FX markup on foreign currency purchases worldwide."
+      },
+      {
+        "id": "lounge",
+        "label": "Six lounge visits after enrollment",
+        "categories": [
+          "travel"
+        ],
+        "detail": "6 complimentary Visa Airport Companion passes per year."
+      },
+      {
+        "id": "purchase",
+        "label": "Purchase protection",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day coverage against theft, loss, or damage."
+      },
+      {
+        "id": "travel-med",
+        "label": "Travel emergency medical",
+        "categories": [
+          "travel"
+        ],
+        "detail": "Up to 25 days of emergency travel medical coverage."
+      }
+    ]
   },
-  {
-    id: 'wealthsimple-vi',
-    name: 'Wealthsimple Visa Infinite +',
-    shortName: 'Wealthsimple Visa',
-    issuer: 'Wealthsimple',
-    network: 'visa',
-    networkLabel: 'VISA INFINITE',
-    annualFee: 240.0,
-    annualFeeLabel: '$240.00/yr (waived w/ tier)',
-    fxFeeRate: 0.0,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 2,
-    excludeNonCadRewards: true,
-    rules: [],
-    protections: [
-      { id: 'no-fx', label: 'No foreign transaction fee', categories: ['travel', 'online', 'electronics', 'dining', 'groceries', 'other'], detail: '0% FX fee on international spend (non-CAD purchases excluded from cash back).' },
-      { id: 'mobile', label: 'Mobile-device insurance', categories: ['electronics'], detail: 'Coverage for eligible smartphones & tablets.' },
-      { id: 'purchase', label: 'Purchase protection', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day purchase security on eligible goods.' },
-      { id: 'warranty', label: 'Extended warranty', categories: ['electronics', 'online', 'warehouse'], detail: 'Extends eligible manufacturer warranty up to 1 year.' },
-    ],
-    conditions: [
-      'Flat 2% cash back on eligible CAD purchases with no category caps.',
-      '0% FX fee on non-CAD purchases, but non-CAD spend is excluded from cash back per card terms.',
-      'Annual fee may be waived for eligible Wealthsimple Generation / Core direct-deposit clients.',
-    ],
-    issuerUrl: 'https://www.wealthsimple.com/en-ca/credit-card',
-    design: {
-      bg: 'linear-gradient(135deg, #194335 0%, #0E2B22 52%, #071913 100%)',
-      accent: '#C8F169',
-      text: '#FFFFFF',
-      chip: 'gold',
-      finish: 'pine-titanium',
+  "wealthsimple-visa-infinite-plus-ca": {
+    "id": "wealthsimple-vi",
+    "shortName": "Wealthsimple Visa",
+    "design": {
+      "bg": "linear-gradient(135deg, #194335 0%, #0E2B22 52%, #071913 100%)",
+      "accent": "#C8F169",
+      "text": "#FFFFFF",
+      "chip": "gold",
+      "finish": "pine-titanium"
     },
-    defaultLast4: '4410',
-    featured: true,
+    "defaultLast4": "4410",
+    "featured": true,
+    "protections": [
+      {
+        "id": "no-fx",
+        "label": "No foreign transaction fee",
+        "categories": [
+          "travel",
+          "online",
+          "electronics",
+          "dining",
+          "groceries",
+          "other"
+        ],
+        "detail": "0% FX fee on international spend (non-CAD purchases excluded from cash back)."
+      },
+      {
+        "id": "mobile",
+        "label": "Mobile-device insurance",
+        "categories": [
+          "electronics"
+        ],
+        "detail": "Coverage for eligible smartphones & tablets."
+      },
+      {
+        "id": "purchase",
+        "label": "Purchase protection",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day purchase security on eligible goods."
+      },
+      {
+        "id": "warranty",
+        "label": "Extended warranty",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse"
+        ],
+        "detail": "Extends eligible manufacturer warranty up to 1 year."
+      }
+    ]
   },
-  {
-    id: 'bmo-cashback-we',
-    name: 'BMO CashBack World Elite Mastercard',
-    shortName: 'BMO CashBack WE',
-    issuer: 'BMO',
-    network: 'mastercard',
-    networkLabel: 'WORLD ELITE',
-    annualFee: 120.0,
-    annualFeeLabel: '$120.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries'],
-        rate: 5,
-        domesticOnly: true,
-        cap: { amount: 500, period: 'statement period', label: 'Grocery statement cap', defaultMax: 500 },
-        note: '5% cash back on groceries up to $500/statement period, then 1%.',
-      },
-      {
-        categories: ['transit'],
-        rate: 4,
-        domesticOnly: true,
-        cap: { amount: 300, period: 'statement period', label: 'Transit statement cap', defaultMax: 300 },
-        note: '4% on transit up to $300/statement period.',
-      },
-      {
-        categories: ['gas', 'ev'],
-        rate: 3,
-        domesticOnly: true,
-        cap: { amount: 300, period: 'statement period', label: 'Gas & EV statement cap', defaultMax: 300 },
-        note: '3% on gas & EV charging up to $300/statement period.',
-      },
-      {
-        categories: ['recurring'],
-        rate: 2,
-        domesticOnly: true,
-        cap: { amount: 500, period: 'statement period', label: 'Recurring bills cap', defaultMax: 500 },
-        note: '2% on recurring bill payments up to $500/statement period.',
-      },
-    ],
-    protections: [
-      { id: 'roadside', label: 'Roadside assistance', categories: ['gas', 'ev', 'travel'], detail: 'Basic BMO Roadside Assistance included.' },
-      { id: 'purchase', label: 'Purchase protection', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day protection against theft or damage.' },
-      { id: 'warranty', label: 'Extended warranty', categories: ['electronics', 'online', 'warehouse'], detail: 'Up to 1 additional year on eligible warranties.' },
-    ],
-    conditions: [
-      '5% grocery rate caps tightly at $500 spend per monthly statement period.',
-      'Accepted at Costco Canada (Mastercard network).',
-      '2.5% foreign currency conversion fee.',
-    ],
-    issuerUrl: 'https://www.bmo.com/main/personal/credit-cards/bmo-cashback-world-elite-mastercard/',
-    design: {
-      bg: 'linear-gradient(135deg, #102A4C 0%, #0A1B33 55%, #061020 100%)',
-      accent: '#38BDF8',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'navy-brushed',
+  "bmo-cashback-world-elite-ca": {
+    "id": "bmo-cashback-we",
+    "shortName": "BMO CashBack WE",
+    "design": {
+      "bg": "linear-gradient(135deg, #102A4C 0%, #0A1B33 55%, #061020 100%)",
+      "accent": "#38BDF8",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "navy-brushed"
     },
-    defaultLast4: '8821',
-  },
-  {
-    id: 'td-cashback-vi',
-    name: 'TD Cash Back Visa Infinite',
-    shortName: 'TD Cash Back VI',
-    issuer: 'TD',
-    network: 'visa',
-    networkLabel: 'VISA INFINITE',
-    annualFee: 139.0,
-    annualFeeLabel: '$139.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    rules: [
+    "defaultLast4": "8821",
+    "protections": [
       {
-        categories: ['groceries', 'gas', 'ev', 'recurring', 'transit'],
-        rate: 3,
-        domesticOnly: true,
-        cap: { amount: 15000, period: 'annual per category', label: 'Annual category cap', defaultMax: 15000 },
-        note: '3% cash back on groceries, gas/EV, transit, and recurring bills up to $15,000/yr per category.',
+        "id": "roadside",
+        "label": "Roadside assistance",
+        "categories": [
+          "gas",
+          "ev",
+          "travel"
+        ],
+        "detail": "Basic BMO Roadside Assistance included."
       },
-    ],
-    protections: [
-      { id: 'deluxe-auto', label: 'Deluxe TD Auto Club', categories: ['gas', 'ev', 'travel'], detail: '24/7 roadside assistance across Canada & US.' },
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day coverage for eligible purchases.' },
-      { id: 'warranty', label: 'Extended warranty', categories: ['electronics', 'online', 'warehouse'], detail: 'Doubles manufacturer warranty up to 1 year.' },
-    ],
-    conditions: [
-      'Generous $15,000 annual spend cap per bonus category before dropping to 1%.',
-      '2.5% FX fee on non-Canadian dollar transactions.',
-    ],
-    issuerUrl: 'https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-infinite-card',
-    design: {
-      bg: 'linear-gradient(135deg, #0D6E32 0%, #084C22 55%, #042E14 100%)',
-      accent: '#4ADE80',
-      text: '#FFFFFF',
-      chip: 'gold',
-      finish: 'emerald-satin',
+      {
+        "id": "purchase",
+        "label": "Purchase protection",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day protection against theft or damage."
+      },
+      {
+        "id": "warranty",
+        "label": "Extended warranty",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse"
+        ],
+        "detail": "Up to 1 additional year on eligible warranties."
+      }
+    ]
+  },
+  "td-cashback-visa-infinite-ca": {
+    "id": "td-cashback-vi",
+    "shortName": "TD Cash Back VI",
+    "design": {
+      "bg": "linear-gradient(135deg, #0D6E32 0%, #084C22 55%, #042E14 100%)",
+      "accent": "#4ADE80",
+      "text": "#FFFFFF",
+      "chip": "gold",
+      "finish": "emerald-satin"
     },
-    defaultLast4: '3319',
+    "defaultLast4": "3319",
+    "protections": [
+      {
+        "id": "deluxe-auto",
+        "label": "Deluxe TD Auto Club",
+        "categories": [
+          "gas",
+          "ev",
+          "travel"
+        ],
+        "detail": "24/7 roadside assistance across Canada & US."
+      },
+      {
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day coverage for eligible purchases."
+      },
+      {
+        "id": "warranty",
+        "label": "Extended warranty",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse"
+        ],
+        "detail": "Doubles manufacturer warranty up to 1 year."
+      }
+    ]
   },
-  {
-    id: 'scotia-momentum-vi',
-    name: 'Scotia Momentum Visa Infinite +',
-    shortName: 'Momentum Visa Infinite',
-    issuer: 'Scotiabank',
-    network: 'visa',
-    networkLabel: 'VISA INFINITE',
-    annualFee: 120.0,
-    annualFeeLabel: '$120.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries', 'recurring', 'streaming'],
-        rate: 4,
-        domesticOnly: true,
-        cap: { amount: 25000, period: 'annual combined', label: 'Annual 4% spend cap', defaultMax: 25000 },
-        note: '4% cash back on groceries, recurring bills & subscriptions up to $25,000/yr.',
-      },
-      {
-        categories: ['gas', 'transit'],
-        rate: 2,
-        domesticOnly: true,
-        cap: { amount: 25000, period: 'annual combined', label: 'Annual 2% spend cap', defaultMax: 25000 },
-        note: '2% on gas and daily transit up to $25,000/yr.',
-      },
-    ],
-    protections: [
-      { id: 'mobile', label: 'Mobile-device insurance', categories: ['electronics'], detail: 'Up to $1,000 coverage on financed or paid phones.' },
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day theft & damage coverage.' },
-      { id: 'warranty', label: 'Extended warranty', categories: ['electronics', 'online', 'warehouse'], detail: 'Up to 1 extra year of manufacturer warranty.' },
-    ],
-    conditions: [
-      'Cash back is paid out annually in November as a statement credit.',
-      '4% tier covers groceries and recurring bills up to $25,000/year.',
-    ],
-    issuerUrl: 'https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html',
-    design: {
-      bg: 'linear-gradient(135deg, #991B1B 0%, #6B1115 55%, #3B080B 100%)',
-      accent: '#FCA5A5',
-      text: '#FFFFFF',
-      chip: 'gold',
-      finish: 'crimson-metal',
+  "scotia-momentum-infinite-ca": {
+    "id": "scotia-momentum-vi",
+    "shortName": "Momentum Visa Infinite",
+    "design": {
+      "bg": "linear-gradient(135deg, #991B1B 0%, #6B1115 55%, #3B080B 100%)",
+      "accent": "#FCA5A5",
+      "text": "#FFFFFF",
+      "chip": "gold",
+      "finish": "crimson-metal"
     },
-    defaultLast4: '6104',
+    "defaultLast4": "6104",
+    "protections": [
+      {
+        "id": "mobile",
+        "label": "Mobile-device insurance",
+        "categories": [
+          "electronics"
+        ],
+        "detail": "Up to $1,000 coverage on financed or paid phones."
+      },
+      {
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day theft & damage coverage."
+      },
+      {
+        "id": "warranty",
+        "label": "Extended warranty",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse"
+        ],
+        "detail": "Up to 1 extra year of manufacturer warranty."
+      }
+    ]
   },
-  {
-    id: 'cibc-dividend-vi',
-    name: 'CIBC Dividend Visa Infinite',
-    shortName: 'CIBC Dividend VI',
-    issuer: 'CIBC',
-    network: 'visa',
-    networkLabel: 'VISA INFINITE',
-    annualFee: 120.0,
-    annualFeeLabel: '$120.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries', 'gas', 'ev'],
-        rate: 4,
-        domesticOnly: true,
-        cap: { amount: 20000, period: 'annual combined', label: 'Annual 4% cap', defaultMax: 20000 },
-        note: '4% on eligible groceries, gas & EV charging up to $20,000/yr.',
-      },
-      {
-        categories: ['dining', 'transit', 'recurring'],
-        rate: 2,
-        domesticOnly: true,
-        note: '2% on dining, transportation, and recurring payments.',
-      },
-    ],
-    protections: [
-      { id: 'mobile', label: 'Mobile-device insurance', categories: ['electronics'], detail: 'Up to $1,000 mobile device protection.' },
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day protection on eligible items.' },
-    ],
-    conditions: [
-      '4% bonus applies up to $20,000 annual spend across groceries, gas, and EV.',
-      '2.5% FX fee on non-CAD purchases.',
-    ],
-    issuerUrl: 'https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/dividend-visa-infinite-card.html',
-    design: {
-      bg: 'linear-gradient(135deg, #7E192E 0%, #520D1C 55%, #2D060F 100%)',
-      accent: '#FBBF24',
-      text: '#FFFFFF',
-      chip: 'gold',
-      finish: 'burgundy-satin',
+  "cibc-dividend-infinite-ca": {
+    "id": "cibc-dividend-vi",
+    "shortName": "CIBC Dividend VI",
+    "design": {
+      "bg": "linear-gradient(135deg, #7E192E 0%, #520D1C 55%, #2D060F 100%)",
+      "accent": "#FBBF24",
+      "text": "#FFFFFF",
+      "chip": "gold",
+      "finish": "burgundy-satin"
     },
-    defaultLast4: '9052',
+    "defaultLast4": "9052",
+    "protections": [
+      {
+        "id": "mobile",
+        "label": "Mobile-device insurance",
+        "categories": [
+          "electronics"
+        ],
+        "detail": "Up to $1,000 mobile device protection."
+      },
+      {
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day protection on eligible items."
+      }
+    ]
   },
-  {
-    id: 'simplii-cashback-visa',
-    name: 'Simplii Cash Back Visa',
-    shortName: 'Simplii Cash Back',
-    issuer: 'Simplii Financial',
-    network: 'visa',
-    networkLabel: 'VISA',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
-      {
-        categories: ['dining'],
-        rate: 4,
-        domesticOnly: true,
-        cap: { amount: 5000, period: 'annual', label: 'Annual dining cap', defaultMax: 5000 },
-        note: '4% at restaurants, bars & coffee shops up to $5,000/yr.',
-      },
-      {
-        categories: ['gas', 'groceries', 'pharmacy', 'recurring'],
-        rate: 1.5,
-        domesticOnly: true,
-        cap: { amount: 15000, period: 'annual', label: 'Annual 1.5% cap', defaultMax: 15000 },
-        note: '1.5% on gas, groceries, drugstores & pre-authorized payments up to $15,000/yr.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'other'], detail: '90-day coverage on eligible items.' },
-    ],
-    conditions: [
-      'No annual fee ($0/yr). Base rate on non-bonus categories is 0.5%.',
-      'Requires a Simplii Financial banking relationship.',
-    ],
-    issuerUrl: 'https://www.simplii.com/en/credit-cards/cash-back-visa.html',
-    design: {
-      bg: 'linear-gradient(135deg, #D93829 0%, #A72217 55%, #6A120C 100%)',
-      accent: '#FDE047',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'coral-matte',
+  "simplii-cashback-visa-ca": {
+    "id": "simplii-cashback-visa",
+    "shortName": "Simplii Cash Back",
+    "design": {
+      "bg": "linear-gradient(135deg, #D93829 0%, #A72217 55%, #6A120C 100%)",
+      "accent": "#FDE047",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "coral-matte"
     },
-    defaultLast4: '1120',
-  },
-  {
-    id: 'rbc-cashback-preferred-we',
-    name: 'RBC Cash Back Preferred World Elite Mastercard',
-    shortName: 'RBC Cash Back WE',
-    issuer: 'RBC',
-    network: 'mastercard',
-    networkLabel: 'WORLD ELITE',
-    annualFee: 99.0,
-    annualFeeLabel: '$99.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1.5,
-    rules: [
+    "defaultLast4": "1120",
+    "protections": [
       {
-        categories: ['groceries', 'dining', 'electronics', 'travel', 'transit', 'gas', 'ev', 'pharmacy', 'warehouse', 'streaming', 'recurring', 'entertainment', 'online', 'other'],
-        rate: 1.5,
-        cap: { amount: 25000, period: 'annual', label: 'Annual 1.5% cap', defaultMax: 25000 },
-        note: '1.5% flat cash back up to $25,000/yr, then 1% unlimited.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day protection against theft or damage.' },
-      { id: 'warranty', label: 'Extended warranty', categories: ['electronics', 'online', 'warehouse'], detail: 'Doubles manufacturer warranty up to 1 year.' },
-    ],
-    conditions: [
-      '1.5% across all purchases including Costco warehouses up to $25,000/yr, then 1%.',
-      '2.5% FX fee on non-CAD purchases.',
-    ],
-    issuerUrl: 'https://www.rbcroyalbank.com/credit-cards/cash-back/rbc-cash-back-preferred-world-elite-mastercard.html',
-    design: {
-      bg: 'linear-gradient(135deg, #0B3B75 0%, #06254C 55%, #04152E 100%)',
-      accent: '#FACC15',
-      text: '#FFFFFF',
-      chip: 'gold',
-      finish: 'royal-blue',
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "other"
+        ],
+        "detail": "90-day coverage on eligible items."
+      }
+    ]
+  },
+  "rbc-cashback-preferred-we-ca": {
+    "id": "rbc-cashback-preferred-we",
+    "shortName": "RBC Cash Back WE",
+    "design": {
+      "bg": "linear-gradient(135deg, #0B3B75 0%, #06254C 55%, #04152E 100%)",
+      "accent": "#FACC15",
+      "text": "#FFFFFF",
+      "chip": "gold",
+      "finish": "royal-blue"
     },
-    defaultLast4: '5501',
+    "defaultLast4": "5501",
+    "protections": [
+      {
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day protection against theft or damage."
+      },
+      {
+        "id": "warranty",
+        "label": "Extended warranty",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse"
+        ],
+        "detail": "Doubles manufacturer warranty up to 1 year."
+      }
+    ]
   },
-  {
-    id: 'desjardins-cashback-we',
-    name: 'Desjardins Cash Back World Elite Mastercard',
-    shortName: 'Desjardins CB WE',
-    issuer: 'Desjardins',
-    network: 'mastercard',
-    networkLabel: 'WORLD ELITE',
-    annualFee: 100.0,
-    annualFeeLabel: '$100.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries'],
-        rate: 4,
-        domesticOnly: true,
-        cap: { amount: 10000, period: 'annual', label: 'Annual grocery cap', defaultMax: 10000 },
-        note: '4% on groceries up to $10,000/yr.',
-      },
-      {
-        categories: ['dining', 'entertainment', 'transit'],
-        rate: 3,
-        domesticOnly: true,
-        cap: { amount: 5000, period: 'annual', label: 'Annual 3% category cap', defaultMax: 5000 },
-        note: '3% on dining, entertainment & public transit up to $5,000/yr.',
-      },
-    ],
-    protections: [
-      { id: 'mobile', label: 'Mobile-device insurance', categories: ['electronics'], detail: 'Up to $1,000 coverage for eligible mobile devices.' },
-      { id: 'travel-med', label: 'Travel insurance', categories: ['travel'], detail: 'Up to 60 days emergency travel medical coverage.' },
-    ],
-    conditions: [
-      'Accepted at Costco Canada (Mastercard network).',
-      '4% grocery tier caps at $10,000/year.',
-    ],
-    issuerUrl: 'https://www.desjardins.com/ca/personal/loans-credit/credit-cards/cash-back-world-elite-mastercard/index.jsp',
-    design: {
-      bg: 'linear-gradient(135deg, #007A4D 0%, #005435 55%, #00311F 100%)',
-      accent: '#6EE7B7',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'forest-satin',
+  "desjardins-cashback-world-elite-ca": {
+    "id": "desjardins-cashback-we",
+    "shortName": "Desjardins CB WE",
+    "design": {
+      "bg": "linear-gradient(135deg, #007A4D 0%, #005435 55%, #00311F 100%)",
+      "accent": "#6EE7B7",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "forest-satin"
     },
-    defaultLast4: '7240',
+    "defaultLast4": "7240",
+    "protections": [
+      {
+        "id": "mobile",
+        "label": "Mobile-device insurance",
+        "categories": [
+          "electronics"
+        ],
+        "detail": "Up to $1,000 coverage for eligible mobile devices."
+      },
+      {
+        "id": "travel-med",
+        "label": "Travel insurance",
+        "categories": [
+          "travel"
+        ],
+        "detail": "Up to 60 days emergency travel medical coverage."
+      }
+    ]
   },
-  {
-    id: 'home-trust-preferred-visa',
-    name: 'Home Trust Preferred Visa',
-    shortName: 'Home Trust Preferred',
-    issuer: 'Home Trust',
-    network: 'visa',
-    networkLabel: 'VISA',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.0,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    excludeNonCadRewards: true,
-    rules: [],
-    protections: [
-      { id: 'no-fx', label: 'No foreign transaction fee', categories: ['travel', 'online', 'electronics', 'dining', 'groceries', 'other'], detail: '0% FX fee with $0 annual fee.' },
-      { id: 'roadside', label: 'Free roadside assistance', categories: ['gas', 'ev', 'travel'], detail: '24/7 roadside assistance included.' },
-    ],
-    conditions: [
-      '0% foreign transaction fee and $0 annual fee.',
-      '1% cash back applies to eligible CAD purchases only; foreign currency spend earns 0% cash back.',
-    ],
-    issuerUrl: 'https://www.hometrust.ca/credit-cards/preferred-visa-card/',
-    design: {
-      bg: 'linear-gradient(135deg, #334155 0%, #1E293B 55%, #0F172A 100%)',
-      accent: '#94A3B8',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'slate-metal',
+  "home-trust-preferred-visa-ca": {
+    "id": "home-trust-preferred-visa",
+    "shortName": "Home Trust Preferred",
+    "design": {
+      "bg": "linear-gradient(135deg, #334155 0%, #1E293B 55%, #0F172A 100%)",
+      "accent": "#94A3B8",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "slate-metal"
     },
-    defaultLast4: '4088',
+    "defaultLast4": "4088",
+    "protections": [
+      {
+        "id": "no-fx",
+        "label": "No foreign transaction fee",
+        "categories": [
+          "travel",
+          "online",
+          "electronics",
+          "dining",
+          "groceries",
+          "other"
+        ],
+        "detail": "0% FX fee with $0 annual fee."
+      },
+      {
+        "id": "roadside",
+        "label": "Free roadside assistance",
+        "categories": [
+          "gas",
+          "ev",
+          "travel"
+        ],
+        "detail": "24/7 roadside assistance included."
+      }
+    ]
   },
-  {
-    id: 'bmo-cashback-mc',
-    name: 'BMO CashBack Mastercard',
-    shortName: 'BMO CashBack MC',
-    issuer: 'BMO',
-    network: 'mastercard',
-    networkLabel: 'MASTERCARD',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
-      {
-        categories: ['groceries'],
-        rate: 3,
-        domesticOnly: true,
-        cap: { amount: 500, period: 'statement period', label: 'Grocery statement cap', defaultMax: 500 },
-        note: '3% on groceries up to $500/statement period.',
-      },
-      {
-        categories: ['recurring'],
-        rate: 1,
-        domesticOnly: true,
-        cap: { amount: 500, period: 'statement period', label: 'Recurring cap', defaultMax: 500 },
-        note: '1% on recurring bills up to $500/statement period.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase protection', categories: ['electronics', 'online', 'other'], detail: '90-day coverage on eligible items.' },
-    ],
-    conditions: ['No annual fee. Base rate is 0.5% outside bonus caps.'],
-    issuerUrl: 'https://www.bmo.com/main/personal/credit-cards/bmo-cashback-mastercard/',
-    design: {
-      bg: 'linear-gradient(135deg, #0075BE 0%, #005187 55%, #003154 100%)',
-      accent: '#7DD3FC',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'cerulean-gloss',
+  "bmo-cashback-mastercard-ca": {
+    "id": "bmo-cashback-mc",
+    "shortName": "BMO CashBack MC",
+    "design": {
+      "bg": "linear-gradient(135deg, #0075BE 0%, #005187 55%, #003154 100%)",
+      "accent": "#7DD3FC",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "cerulean-gloss"
     },
-    defaultLast4: '2911',
-  },
-  {
-    id: 'td-cashback-visa',
-    name: 'TD Cash Back Visa',
-    shortName: 'TD Cash Back Visa',
-    issuer: 'TD',
-    network: 'visa',
-    networkLabel: 'VISA',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
+    "defaultLast4": "2911",
+    "protections": [
       {
-        categories: ['groceries', 'gas', 'ev', 'recurring'],
-        rate: 1,
-        domesticOnly: true,
-        cap: { amount: 5000, period: 'annual per category', label: 'Annual category cap', defaultMax: 5000 },
-        note: '1% on groceries, gas/EV & recurring bills up to $5,000/yr.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'other'], detail: '90-day purchase security.' },
-    ],
-    conditions: ['No annual fee. 0.5% base earn rate outside bonus categories.'],
-    issuerUrl: 'https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-card',
-    design: {
-      bg: 'linear-gradient(135deg, #16A34A 0%, #15803D 55%, #14532D 100%)',
-      accent: '#BBF7D0',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'emerald-matte',
+        "id": "purchase",
+        "label": "Purchase protection",
+        "categories": [
+          "electronics",
+          "online",
+          "other"
+        ],
+        "detail": "90-day coverage on eligible items."
+      }
+    ]
+  },
+  "td-cashback-visa-ca": {
+    "id": "td-cashback-visa",
+    "shortName": "TD Cash Back Visa",
+    "design": {
+      "bg": "linear-gradient(135deg, #16A34A 0%, #15803D 55%, #14532D 100%)",
+      "accent": "#BBF7D0",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "emerald-matte"
     },
-    defaultLast4: '1405',
-  },
-  {
-    id: 'scotia-momentum-nofee',
-    name: 'Scotia Momentum No-Fee Visa',
-    shortName: 'Momentum No-Fee',
-    issuer: 'Scotiabank',
-    network: 'visa',
-    networkLabel: 'VISA',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
+    "defaultLast4": "1405",
+    "protections": [
       {
-        categories: ['groceries', 'gas', 'pharmacy', 'recurring'],
-        rate: 1,
-        domesticOnly: true,
-        cap: { amount: 25000, period: 'annual', label: 'Annual 1% cap', defaultMax: 25000 },
-        note: '1% on groceries, gas, drugstores & recurring bills up to $25,000/yr.',
-      },
-    ],
-    protections: [],
-    conditions: ['No annual fee. Cash back credited annually in November.'],
-    issuerUrl: 'https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-no-fee-card.html',
-    design: {
-      bg: 'linear-gradient(135deg, #B91C1C 0%, #7F1D1D 55%, #450A0A 100%)',
-      accent: '#FECACA',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'ruby-matte',
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "other"
+        ],
+        "detail": "90-day purchase security."
+      }
+    ]
+  },
+  "scotia-momentum-no-fee-ca": {
+    "id": "scotia-momentum-nofee",
+    "shortName": "Momentum No-Fee",
+    "design": {
+      "bg": "linear-gradient(135deg, #B91C1C 0%, #7F1D1D 55%, #450A0A 100%)",
+      "accent": "#FECACA",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "ruby-matte"
     },
-    defaultLast4: '5018',
+    "defaultLast4": "5018",
+    "protections": []
   },
-  {
-    id: 'scotia-momentum-visa',
-    name: 'Scotia Momentum Visa',
-    shortName: 'Momentum Visa',
-    issuer: 'Scotiabank',
-    network: 'visa',
-    networkLabel: 'VISA',
-    annualFee: 49.0,
-    annualFeeLabel: '$49.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries', 'gas', 'pharmacy', 'recurring'],
-        rate: 2,
-        domesticOnly: true,
-        cap: { amount: 25000, period: 'annual', label: 'Annual 2% cap', defaultMax: 25000 },
-        note: '2% on groceries, gas, drugstores & recurring bills up to $25,000/yr.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'other'], detail: '90-day purchase coverage.' },
-    ],
-    conditions: ['$49 annual fee. Annual cash back payout each November.'],
-    issuerUrl: 'https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-card.html',
-    design: {
-      bg: 'linear-gradient(135deg, #DC2626 0%, #991B1B 55%, #5B0F0F 100%)',
-      accent: '#FCA5A5',
-      text: '#FFFFFF',
-      chip: 'gold',
-      finish: 'crimson-satin',
+  "scotia-momentum-visa-ca": {
+    "id": "scotia-momentum-visa",
+    "shortName": "Momentum Visa",
+    "design": {
+      "bg": "linear-gradient(135deg, #DC2626 0%, #991B1B 55%, #5B0F0F 100%)",
+      "accent": "#FCA5A5",
+      "text": "#FFFFFF",
+      "chip": "gold",
+      "finish": "crimson-satin"
     },
-    defaultLast4: '7741',
-  },
-  {
-    id: 'rbc-cashback-mc',
-    name: 'RBC Cash Back Mastercard',
-    shortName: 'RBC Cash Back MC',
-    issuer: 'RBC',
-    network: 'mastercard',
-    networkLabel: 'MASTERCARD',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
+    "defaultLast4": "7741",
+    "protections": [
       {
-        categories: ['groceries'],
-        rate: 2,
-        domesticOnly: true,
-        cap: { amount: 6000, period: 'annual', label: 'Annual grocery cap', defaultMax: 6000 },
-        note: '2% on grocery store purchases up to $6,000/yr, then 1%.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'other'], detail: '90-day coverage against loss or damage.' },
-    ],
-    conditions: ['No annual fee. 0.5% base rate up to $6,000/yr, then 1% unlimited.'],
-    issuerUrl: 'https://www.rbcroyalbank.com/credit-cards/cash-back/rbc-cash-back-mastercard.html',
-    design: {
-      bg: 'linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 55%, #172554 100%)',
-      accent: '#FDE047',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'royal-satin',
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "other"
+        ],
+        "detail": "90-day purchase coverage."
+      }
+    ]
+  },
+  "rbc-cashback-mastercard-ca": {
+    "id": "rbc-cashback-mc",
+    "shortName": "RBC Cash Back MC",
+    "design": {
+      "bg": "linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 55%, #172554 100%)",
+      "accent": "#FDE047",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "royal-satin"
     },
-    defaultLast4: '3902',
+    "defaultLast4": "3902",
+    "protections": [
+      {
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "other"
+        ],
+        "detail": "90-day coverage against loss or damage."
+      }
+    ]
   },
-  {
-    id: 'cibc-dividend-visa',
-    name: 'CIBC Dividend Visa',
-    shortName: 'CIBC Dividend',
-    issuer: 'CIBC',
-    network: 'visa',
-    networkLabel: 'VISA',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
-      {
-        categories: ['groceries'],
-        rate: 2,
-        domesticOnly: true,
-        note: '2% cash back on eligible groceries.',
-      },
-      {
-        categories: ['gas', 'ev', 'transit', 'dining', 'recurring'],
-        rate: 1,
-        domesticOnly: true,
-        note: '1% on gas, EV, transit, dining & recurring bills.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'other'], detail: '90-day purchase security.' },
-    ],
-    conditions: ['No annual fee. Base rate is 0.5% on non-bonus spend.'],
-    issuerUrl: 'https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/dividend-visa-card.html',
-    design: {
-      bg: 'linear-gradient(135deg, #9F1239 0%, #6D0C27 55%, #420617 100%)',
-      accent: '#FDA4AF',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'ruby-satin',
+  "cibc-dividend-visa-ca": {
+    "id": "cibc-dividend-visa",
+    "shortName": "CIBC Dividend",
+    "design": {
+      "bg": "linear-gradient(135deg, #9F1239 0%, #6D0C27 55%, #420617 100%)",
+      "accent": "#FDA4AF",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "ruby-satin"
     },
-    defaultLast4: '6231',
+    "defaultLast4": "6231",
+    "protections": [
+      {
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "other"
+        ],
+        "detail": "90-day purchase security."
+      }
+    ]
   },
-  {
-    id: 'cibc-dividend-platinum',
-    name: 'CIBC Dividend Platinum Visa',
-    shortName: 'CIBC Dividend Plat',
-    issuer: 'CIBC',
-    network: 'visa',
-    networkLabel: 'VISA PLATINUM',
-    annualFee: 99.0,
-    annualFeeLabel: '$99.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 1,
-    rules: [
-      {
-        categories: ['groceries', 'gas', 'ev'],
-        rate: 3,
-        domesticOnly: true,
-        cap: { amount: 20000, period: 'annual combined', label: 'Annual 3% cap', defaultMax: 20000 },
-        note: '3% on groceries, gas & EV up to $20,000/yr.',
-      },
-      {
-        categories: ['dining', 'transit', 'recurring'],
-        rate: 2,
-        domesticOnly: true,
-        note: '2% on dining, transportation & recurring bills.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase security', categories: ['electronics', 'online', 'warehouse', 'other'], detail: '90-day protection.' },
-      { id: 'warranty', label: 'Extended warranty', categories: ['electronics', 'online'], detail: 'Up to 1 extra year of warranty.' },
-    ],
-    conditions: ['$99 annual fee. Lower income requirement than Visa Infinite.'],
-    issuerUrl: 'https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/dividend-platinum-visa-card.html',
-    design: {
-      bg: 'linear-gradient(135deg, #52525B 0%, #3F3F46 55%, #18181B 100%)',
-      accent: '#E4E4E7',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'platinum-brush',
+  "cibc-dividend-platinum-ca": {
+    "id": "cibc-dividend-platinum",
+    "shortName": "CIBC Dividend Plat",
+    "design": {
+      "bg": "linear-gradient(135deg, #52525B 0%, #3F3F46 55%, #18181B 100%)",
+      "accent": "#E4E4E7",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "platinum-brush"
     },
-    defaultLast4: '8422',
-  },
-  {
-    id: 'desjardins-cashback-visa',
-    name: 'Desjardins Cash Back Visa',
-    shortName: 'Desjardins CB Visa',
-    issuer: 'Desjardins',
-    network: 'visa',
-    networkLabel: 'VISA',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
+    "defaultLast4": "8422",
+    "protections": [
       {
-        categories: ['dining', 'entertainment', 'transit', 'recurring'],
-        rate: 2,
-        domesticOnly: true,
-        note: '2% on restaurants, entertainment, public transit & recurring payments.',
+        "id": "purchase",
+        "label": "Purchase security",
+        "categories": [
+          "electronics",
+          "online",
+          "warehouse",
+          "other"
+        ],
+        "detail": "90-day protection."
       },
-    ],
-    protections: [
-      { id: 'mobile', label: 'Mobile-device insurance', categories: ['electronics'], detail: 'Up to $1,000 coverage on eligible phones.' },
-    ],
-    conditions: ['No annual fee. 0.5% base earn rate on other purchases.'],
-    issuerUrl: 'https://www.desjardins.com/ca/personal/loans-credit/credit-cards/cash-back-visa/index.jsp',
-    design: {
-      bg: 'linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%)',
-      accent: '#A7F3D0',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'jade-matte',
-    },
-    defaultLast4: '4180',
-  },
-  {
-    id: 'desjardins-cashback-mc',
-    name: 'Desjardins Cash Back Mastercard',
-    shortName: 'Desjardins CB MC',
-    issuer: 'Desjardins',
-    network: 'mastercard',
-    networkLabel: 'MASTERCARD',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
       {
-        categories: ['dining', 'entertainment', 'transit', 'recurring'],
-        rate: 2,
-        domesticOnly: true,
-        note: '2% on restaurants, entertainment, public transit & recurring bills.',
-      },
-    ],
-    protections: [
-      { id: 'mobile', label: 'Mobile-device insurance', categories: ['electronics'], detail: 'Up to $1,000 coverage on eligible phones.' },
-    ],
-    conditions: ['No annual fee. Accepted at Costco Canada (Mastercard).'],
-    issuerUrl: 'https://www.desjardins.com/ca/personal/loans-credit/credit-cards/cash-back-mastercard/index.jsp',
-    design: {
-      bg: 'linear-gradient(135deg, #0F766E 0%, #115E59 55%, #134E4A 100%)',
-      accent: '#5EEAD4',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'teal-matte',
-    },
-    defaultLast4: '2015',
+        "id": "warranty",
+        "label": "Extended warranty",
+        "categories": [
+          "electronics",
+          "online"
+        ],
+        "detail": "Up to 1 extra year of warranty."
+      }
+    ]
   },
-  {
-    id: 'nbc-mycredit-mc',
-    name: 'National Bank mycredit Mastercard',
-    shortName: 'NBC mycredit MC',
-    issuer: 'National Bank',
-    network: 'mastercard',
-    networkLabel: 'MASTERCARD',
-    annualFee: 0.0,
-    annualFeeLabel: '$0.00/yr',
-    fxFeeRate: 0.025,
-    pointValue: 0.01,
-    currencyUnit: '%',
-    baseRate: 0.5,
-    rules: [
+  "desjardins-cashback-visa-ca": {
+    "id": "desjardins-cashback-visa",
+    "shortName": "Desjardins CB Visa",
+    "design": {
+      "bg": "linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%)",
+      "accent": "#A7F3D0",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "jade-matte"
+    },
+    "defaultLast4": "4180",
+    "protections": [
       {
-        categories: ['dining', 'recurring'],
-        rate: 1,
-        domesticOnly: true,
-        note: '1% cash back on restaurants and recurring bill payments.',
-      },
-    ],
-    protections: [
-      { id: 'purchase', label: 'Purchase insurance', categories: ['electronics', 'online', 'other'], detail: '90-day coverage on eligible items.' },
-    ],
-    conditions: ['No annual fee. Accepted at Costco Canada. 0.5% base rate.'],
-    issuerUrl: 'https://www.nbc.ca/personal/mastercard-credit-cards/mycredit.html',
-    design: {
-      bg: 'linear-gradient(135deg, #C8102E 0%, #8C0B20 55%, #4A0510 100%)',
-      accent: '#FCA5A5',
-      text: '#FFFFFF',
-      chip: 'silver',
-      finish: 'scarlet-brush',
-    },
-    defaultLast4: '9913',
+        "id": "mobile",
+        "label": "Mobile-device insurance",
+        "categories": [
+          "electronics"
+        ],
+        "detail": "Up to $1,000 coverage on eligible phones."
+      }
+    ]
   },
-];
-
+  "desjardins-cashback-mastercard-ca": {
+    "id": "desjardins-cashback-mc",
+    "shortName": "Desjardins CB MC",
+    "design": {
+      "bg": "linear-gradient(135deg, #0F766E 0%, #115E59 55%, #134E4A 100%)",
+      "accent": "#5EEAD4",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "teal-matte"
+    },
+    "defaultLast4": "2015",
+    "protections": [
+      {
+        "id": "mobile",
+        "label": "Mobile-device insurance",
+        "categories": [
+          "electronics"
+        ],
+        "detail": "Up to $1,000 coverage on eligible phones."
+      }
+    ]
+  },
+  "nbc-mycredit-mastercard-ca": {
+    "id": "nbc-mycredit-mc",
+    "shortName": "NBC mycredit MC",
+    "design": {
+      "bg": "linear-gradient(135deg, #C8102E 0%, #8C0B20 55%, #4A0510 100%)",
+      "accent": "#FCA5A5",
+      "text": "#FFFFFF",
+      "chip": "silver",
+      "finish": "scarlet-brush"
+    },
+    "defaultLast4": "9913",
+    "protections": [
+      {
+        "id": "purchase",
+        "label": "Purchase insurance",
+        "categories": [
+          "electronics",
+          "online",
+          "other"
+        ],
+        "detail": "90-day coverage on eligible items."
+      }
+    ]
+  }
+};
+const aliases = {ev_charging:'ev',recurring_bills:'recurring'};
+export const CARDS=globalThis.CardAdvisorCatalogue.map(product=>{
+ const {id,name,issuer,annualFee,network,pointValue,rewards,conditions,sourceUrl,color,fxFee,caps}=product;
+ const rules=Object.keys(rewards).filter(k=>rewards[k]>rewards.other).map(k=>{
+   const cap=caps?.[k], category=aliases[k]||k;
+   return {categories:[category],rate:rewards[k],cap:cap&&{...cap,defaultMax:cap.amount,label:cap.period},
+    note:category.replaceAll('_',' ')+ ' · '+rewards[k]+(product.points?'×':'%')+(cap?' up to $'+cap.amount.toLocaleString('en-CA')+' ('+cap.period+')':'')};
+ });
+ return {id,product,name,issuer,annualFee,annualFeeLabel:'$'+annualFee+'/yr',network:network.toLowerCase(),networkLabel:network,
+   fxFeeRate:fxFee/100,pointValue,currencyUnit:product.points?' pts':'%',baseRate:rewards.other,rules,conditions,issuerUrl:sourceUrl,
+   shortName:name,defaultLast4:'0000',protections:[],design:{bg:color,accent:'#eee',text:'#fff',chip:'silver',finish:'matte'},...artwork[id]};
+});
 export const DEFAULT_WALLET_IDS = ['amex-cobalt', 'scotia-passport-vi', 'wealthsimple-vi'];
-
-export function getCardById(id) {
-  return CARDS.find((c) => c.id === id);
-}
+export function getCardById(id){return CARDS.find(c=>c.id===id)}

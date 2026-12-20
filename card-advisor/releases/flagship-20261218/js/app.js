@@ -1,12 +1,12 @@
 // Card Advisor Canada — Unified Apple Daylight Controller
 // Real-time Three.js 3D cards, GSAP ScrollTrigger, Lenis smooth scroll,
-// 60fps FX particle stream, clean accounting table, Tufte range calipers, and 21-card advisor.
+// 60fps FX particle stream, clean accounting table, Tufte range calipers, and 33-card advisor.
 
 let gsap = { fromTo() {} }, ScrollTrigger = { create() {} }, Lenis, WebGLCardStage, WebGLTeardownCard;
 async function loadMotion() {
   const [motion, trigger, scroll, stage] = await Promise.allSettled([
     import('https://esm.sh/gsap@3.12.5'), import('https://esm.sh/gsap@3.12.5/ScrollTrigger'),
-    import('https://esm.sh/lenis@1.1.14'), import('./webgl-stage.js')
+    import('https://esm.sh/lenis@1.1.14'), import('./webgl-stage.js?v=wave1')
   ]);
   if (motion.value?.default && trigger.value?.default) {
     gsap = motion.value.default;
@@ -17,12 +17,12 @@ async function loadMotion() {
   if (stage.value) ({WebGLCardStage, WebGLTeardownCard} = stage.value);
 }
 
-import { CARDS, CATEGORIES, DEFAULT_WALLET_IDS, CATALOGUE_VERIFIED_DATE, getCardById } from './catalogue.js?v=5';
-import { compareWallet, formatMoney, formatRange } from './engine.js?v=5';
+import { CARDS, CATEGORIES, DEFAULT_WALLET_IDS, CATALOGUE_VERIFIED_DATE, getCardById } from './catalogue.js?v=wave1';
+import { evaluateCard, compareWallet, formatMoney, formatRange } from './engine.js?v=wave1';
 
 import { FXStreamCanvas } from './fx-particles.js';
 import { renderHardwareCard, attachCardTilt, animateFLIP } from './cards3d.js?v=3';
-import { createAdvisorStore } from './advisor-modules.js?v=5';
+import { createAdvisorStore } from './advisor-modules.js?v=wave1';
 
 
 
@@ -220,8 +220,6 @@ const HERO_SCENARIOS = [
     label: 'Groceries',
     tag: '$150',
     accent: 0xffffff,
-    plainSummary: '5% back on Canadian groceries while cap remains.',
-    shortSub: 'Depends on remaining monthly cap',
     ctx: { amount: 150, category: 'groceries', location: 'canada', isForeignCurrency: false, acceptsAmex: true, isEmpireGrocery: false, remainingCaps: {} },
   },
   {
@@ -229,17 +227,13 @@ const HERO_SCENARIOS = [
     label: 'Shopping in USD',
     tag: '$1,200',
     accent: 0xeff6ff,
-    plainSummary: 'Earns $12 with no foreign fee. Cobalt loses $18.',
-    shortSub: '$12.00 ahead of Wealthsimple',
-    ctx: { amount: 1200, category: 'electronics', location: 'foreign', isForeignCurrency: true, acceptsAmex: true, isEmpireGrocery: false, remainingCaps: {} },
+    ctx: { amount: 1200, currency:'USD', category: 'electronics', location: 'foreign', isForeignCurrency: true, acceptsAmex: true, isEmpireGrocery: false, remainingCaps: {} },
   },
   {
     id: 'dining-cad',
     label: 'Dining',
     tag: '$95',
     accent: 0xffffff,
-    plainSummary: '5 points per dollar at restaurants in Canada.',
-    shortSub: 'At least $2.85 ahead of Passport Visa',
     ctx: { amount: 95, category: 'dining', location: 'canada', isForeignCurrency: false, acceptsAmex: true, isEmpireGrocery: false, remainingCaps: { 'amex-cobalt': 2000 } },
   },
   {
@@ -247,9 +241,7 @@ const HERO_SCENARIOS = [
     label: 'Travel abroad',
     tag: '$840',
     accent: 0xffffff,
-    plainSummary: 'No 2.5% foreign fee, plus travel medical coverage.',
-    shortSub: '$8.40 ahead of Wealthsimple',
-    ctx: { amount: 840, category: 'travel', location: 'foreign', isForeignCurrency: true, acceptsAmex: true, isEmpireGrocery: false, remainingCaps: {} },
+    ctx: { amount: 840, currency:'USD', category: 'travel', location: 'foreign', isForeignCurrency: true, acceptsAmex: true, isEmpireGrocery: false, remainingCaps: {} },
   },
 ];
 
@@ -301,9 +293,9 @@ function updateHeroScenario(spin = true) {
 
   statusEl.textContent = comp.status === 'uncertain' ? 'Likely best card' : 'Best card for this purchase';
   statusEl.className = `dock-formula-status ${comp.status === 'uncertain' ? 'is-amber' : ''}`;
-  eqEl.textContent = scenario.plainSummary;
+  eqEl.textContent = formatRange(leader.rewardsMin,leader.rewardsMax)+' rewards · '+formatMoney(leader.fxFee)+' FX fee';
   nameEl.textContent = leader.card.name;
-  subEl.textContent = scenario.shortSub;
+  subEl.textContent = comp.subline;
   yieldEl.textContent = formatRange(leader.netMin, leader.netMax);
 
   gsap.fromTo(yieldEl, { opacity: 0.55, y: 3 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' });
@@ -422,7 +414,7 @@ function renderFxLab() {
 
   const activeWallet = state.wallet.length > 0 ? state.wallet : DEFAULT_WALLET_IDS;
   const comp = compareWallet(activeWallet, {
-    amount,
+    ...settings.input(),rogersPurchase:false,currency:isForeign?'USD':'CAD',amount,
     category: 'electronics',
     location: isForeign ? 'foreign' : 'canada',
     isForeignCurrency: isForeign,
@@ -435,11 +427,11 @@ function renderFxLab() {
     .map((r) => {
       const effRate = amount > 0 ? (r.netMax / amount) * 100 : 0;
       const rateCls = effRate > 0.01 ? 'rate-tag--pos' : effRate < -0.01 ? 'rate-tag--neg' : 'rate-tag--zero';
-      const rateStr = `${effRate > 0 ? '+' : ''}${effRate.toFixed(2)}% net`;
+      const rateStr = r.uncertain?'Cap dependent':`${effRate > 0 ? '+' : ''}${effRate.toFixed(2)}% net`;
       const netColor = r.netMax > 0.005 ? 'var(--gain)' : r.netMax < -0.005 ? 'var(--loss)' : 'var(--ink-muted)';
 
       return `
-        <div class="acct-row">
+        <div class="acct-row ${r.uncertain?'has-range':''}">
           <div class="acct-card-cell">
             <div style="width:76px; flex-shrink:0;">
               ${renderHardwareCard(r.card, { size: 'mini', last4: r.card.defaultLast4, interactive: false })}
@@ -447,13 +439,13 @@ function renderFxLab() {
             <div style="min-width:0;">
               <div style="font-weight:600; font-size:14.5px; color:var(--ink);">${r.card.name}</div>
               <div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">
-                ${r.specialNote || (r.fxFee > 0 ? '2.5% foreign fee applies' : r.card.fxFeeRate === 0 ? 'No foreign transaction fee' : 'Billed in Canadian dollars')}
+                ${r.specialNote || (r.fxFee > 0 ? (r.card.fxFeeRate*100).toFixed(1)+'% foreign fee applies' : r.card.fxFeeRate === 0 ? 'No foreign transaction fee' : 'Billed in Canadian dollars')}
               </div>
             </div>
           </div>
 
           <div class="acct-num" style="color:${r.rewardsMax > 0 ? 'var(--ink)' : 'var(--ink-muted)'};">
-            ${r.rewardsMax > 0 ? '+' + formatMoney(r.rewardsMax) : '$0.00'}
+            ${r.rewardsMax > 0 ? '+' + formatRange(r.rewardsMin,r.rewardsMax) : '$0.00'}
           </div>
 
           <div class="acct-num" style="color:${r.fxFee > 0 ? 'var(--loss)' : 'var(--ink-muted)'};">
@@ -461,7 +453,7 @@ function renderFxLab() {
           </div>
 
           <div class="acct-net-cell">
-            <span class="acct-net-val" style="color:${netColor};">${formatMoney(r.netMax)}</span>
+            <span class="acct-net-val" style="color:${netColor};">${formatRange(r.netMin,r.netMax)}</span>
             <span class="rate-tag ${rateCls}">${rateStr}</span>
           </div>
         </div>
@@ -470,13 +462,10 @@ function renderFxLab() {
     .join('');
 
   const topCard = comp.results[0];
-  const lastCard = comp.results[comp.results.length - 1];
-  if (isForeign && topCard && lastCard && comp.results.length > 1) {
-    const spread = topCard.netMax - lastCard.netMax;
-    calloutEl.innerHTML = `On a <strong style="color:var(--ink);">$${amount.toLocaleString('en-CA')}</strong> foreign purchase across your <strong style="color:var(--ink);">${comp.results.length} wallet cards</strong>, using <strong style="color:var(--ink);">${topCard.card.shortName}</strong> saves you <strong style="color:var(--gain);">${formatMoney(spread)}</strong> compared to ${lastCard.card.shortName} (${formatMoney(topCard.netMax)} vs. ${formatMoney(lastCard.netMax)}).`;
-  } else if (topCard) {
-    const topRate = amount > 0 ? ((topCard.netMax / amount) * 100).toFixed(2) : '0.00';
-    calloutEl.innerHTML = `In Canadian dollars across your <strong style="color:var(--ink);">${comp.results.length} wallet cards</strong>, there is no foreign fee and <strong style="color:var(--ink);">${topCard.card.shortName}</strong> leads with <strong style="color:var(--gain);">${formatMoney(topCard.netMax)}</strong> (+${topRate}% back).`;
+  if(topCard){
+    const prefix=isForeign?'USD purchase, amount shown in CAD':'CAD purchase, no currency conversion';
+    const label=comp.status==='tie'?'Tied for first':comp.status==='uncertain'?'Highest potential return':'Top estimate';
+    calloutEl.textContent=prefix+'. '+label+' · '+topCard.card.name+' '+formatRange(topCard.netMin,topCard.netMax)+'.';
   }
 }
 
@@ -555,7 +544,10 @@ const CAT_ICONS = {
   other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
 };
 
+const settings=CardSettings.panel(document.getElementById('bonus'));
 function initStudioOS() {
+  document.getElementById('bonus').addEventListener('input',()=>{renderDynamicCapInputs();renderCompareResults();renderFxLab()});
+  document.getElementById('ws-usd').addEventListener('change',()=>{renderDynamicCapInputs();renderCompareResults()});
   document.querySelectorAll('[data-ws-tab]').forEach((btn) => {
     btn.addEventListener('click', () => switchWsTab(btn.dataset.wsTab));
   });
@@ -598,7 +590,7 @@ function initStudioOS() {
   catGrid.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-cat-id]');
     if (!btn) return;
-    state.compare.category = btn.dataset.catId;
+    settings.clearPurchase();state.compare.isEmpireGrocery=false;document.getElementById('ws-empire-toggle').checked=false;state.compare.category = btn.dataset.catId; state.compare.remainingCaps = {};
     catGrid.querySelectorAll('.mcc-btn').forEach((b) => b.classList.remove('is-active'));
     btn.classList.add('is-active');
     renderDynamicCapInputs();
@@ -621,7 +613,7 @@ function initStudioOS() {
   });
 
   document.getElementById('ws-fx-toggle')?.addEventListener('change', (e) => {
-    state.compare.isForeignCurrency = e.target.checked;
+    state.compare.isForeignCurrency = e.target.checked;renderDynamicCapInputs();
     renderCompareResults(true);
   });
 
@@ -640,7 +632,7 @@ function initStudioOS() {
   });
 
   document.getElementById('ws-empire-toggle')?.addEventListener('change', (e) => {
-    state.compare.isEmpireGrocery = e.target.checked;
+    state.compare.isEmpireGrocery = e.target.checked;renderDynamicCapInputs();
     renderCompareResults(true);
   });
 
@@ -687,16 +679,21 @@ function renderDynamicCapInputs() {
   const dynCaps = document.getElementById('ws-dynamic-caps');
   if (!dynCaps) return;
 
+  settings.update(state.wallet.map(w=>getCardById(w.cardId).product),state.compare.isForeignCurrency);
+  const usd=document.getElementById('ws-usd');
+  usd.parentElement.hidden=!state.compare.isForeignCurrency;
+  if(!state.compare.isForeignCurrency)usd.checked=false;
+  Object.assign(state.compare,settings.input(),{currency:usd.checked?'USD':state.compare.isForeignCurrency?'other':'CAD'});
   const isGrocery = state.compare.category === 'groceries';
-  const hasScotia = state.wallet.some((w) => w.cardId === 'scotia-passport-vi');
+  const hasScotia = state.wallet.some((w) => w.cardId === 'scotia-passport-vi'||w.cardId==='scotia-gold-amex-ca');
   empireRow.style.display = isGrocery && hasScotia && state.compare.location === 'canada' ? 'flex' : 'none';
 
   const capped = state.wallet
     .map((w) => getCardById(w.cardId))
     .filter(Boolean)
     .map((card) => {
-      const rule = (card.rules || []).find((r) => r.categories.includes(state.compare.category) && r.cap);
-      return rule ? { card, cap: rule.cap } : null;
+      const cap=evaluateCard(card,{...state.compare,amount:1}).capInfo;
+      return cap ? {card,cap:{...cap,defaultMax:cap.amount}} : null;
     })
     .filter(Boolean);
 
@@ -742,6 +739,9 @@ function renderCompareResults(shouldLog = false) {
     return;
   }
 
+  if(!(state.compare.amount>0&&state.compare.amount<=100000)){
+    bannerEl.textContent='Enter a purchase amount between $0.01 and $100,000.';listEl.replaceChildren();renderAdvisorPane(null);return;
+  }
   const comp = compareWallet(state.wallet, state.compare);
   const catObj = CATEGORIES.find((c) => c.id === state.compare.category);
 
@@ -833,7 +833,7 @@ function renderCompareResults(shouldLog = false) {
                 }
                 <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink-muted);">
                   <span>Annual fee: ${r.card.annualFeeLabel}, Foreign fee: ${(r.card.fxFeeRate * 100).toFixed(1)}%</span>
-                  <a href="${r.card.issuerUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--ink); font-weight:600;">Issuer terms ↗</a>
+                  <a href="${r.card.issuerUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--ink); font-weight:600;">${r.card.product.sourceLabel} ↗</a>
                 </div>
               </div>
             `
@@ -884,7 +884,7 @@ function renderWalletPane() {
     grid.innerHTML = `
       <div style="grid-column:1/-1; text-align:center; padding:48px 20px; border-radius:16px; border:1px dashed var(--line-strong); background:var(--bg-soft);">
         <h4 style="margin:0 0 8px; font-size:19px; font-weight:600;">Add your first Canadian card</h4>
-        <p style="margin:0 0 18px; color:var(--ink-muted); font-size:14px;">Pick from 21 Canadian cards. Your selection stays only on this device.</p>
+        <p style="margin:0 0 18px; color:var(--ink-muted); font-size:14px;">Pick from 33 Canadian cards. Your selection stays only on this device.</p>
         <div style="display:flex; justify-content:center; gap:10px;">
           <button type="button" class="mag-btn mag-btn--primary mag-btn--sm" id="wallet-empty-add">+ Add a card</button>
           <button type="button" class="mag-btn mag-btn--secondary mag-btn--sm" id="wallet-empty-sample">Try sample wallet</button>
@@ -900,7 +900,7 @@ function renderWalletPane() {
     .map((item) => {
       const card = getCardById(item.cardId);
       if (!card) return '';
-      const perkNames = card.protections.slice(0, 2).map((p) => p.label).join(' · ') || 'Standard cash back coverage';
+      const perkNames = card.protections.slice(0, 2).map((p) => p.label).join(' · ') || 'See issuer terms';
       return `
         <div style="cursor:pointer; display:flex; flex-direction:column; gap:10px;" data-wallet-card="${card.id}">
           ${renderHardwareCard(card, { size: 'wallet', last4: item.last4 })}
@@ -933,7 +933,7 @@ function renderAdvisorPane(comp) {
   el.innerHTML = `
     <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:center;">
       <div>
-        <div style="font-size:12.5px; color:var(--gain); font-weight:600;">Recommended card for ${formatMoney(state.compare.amount)}</div>
+        <div style="font-size:12.5px; color:var(--gain); font-weight:600;">${comp.headline} · ${formatMoney(state.compare.amount)}</div>
         <h3 style="margin:6px 0 8px; font-size:30px; font-weight:700; letter-spacing:-0.03em;">${l.card.name}</h3>
         <p style="margin:0 0 20px; color:var(--ink-secondary);">${comp.subline}</p>
         <div style="border-radius:14px; overflow:hidden; border:1px solid var(--line-strong); margin-bottom:14px;">
@@ -986,7 +986,7 @@ function renderBenefitsPane() {
             ${
               card.protections.length > 0
                 ? card.protections.map((p) => `<div><strong style="color:var(--gain); font-weight:600;">✓ ${p.label}</strong><div style="font-size:12px; color:var(--ink-secondary); margin-top:1px;">${p.detail}</div></div>`).join('')
-                : `<div style="color:var(--ink-muted);">No-fee cash back card. Check issuer terms for standard network coverage.</div>`
+                : `<div style="color:var(--ink-muted);">Check the issuer’s certificate for any coverage.</div>`
             }
           </div>
           <button type="button" style="margin-top:auto; align-self:flex-start; border:none; background:none; padding:0; font-size:12.5px; font-weight:600; color:var(--ink);" data-benefit-inspect="${card.id}">View full conditions →</button>
@@ -1033,7 +1033,7 @@ function syncAllWalletViews() {
 }
 
 // ============================================================================
-// BELOVED 21-CARD VAULT RIBBON (UNIFIED LIGHT GALLERY)
+// BELOVED 33-CARD VAULT RIBBON (UNIFIED LIGHT GALLERY)
 // ============================================================================
 
 function initVaultRibbon() {
@@ -1114,7 +1114,7 @@ function renderCatalogueRibbon() {
     .map((card) => {
       const inW = inWalletIds.has(card.id);
       const topRule = card.rules[0];
-      const highlight = topRule
+      const highlight = card.product.rogers?'5% on eligible Rogers purchases up to the annual cap':card.product.choices?'2% on selected categories':card.id==='neo-mastercard-ca'?'Partner offers excluded':topRule
         ? `${topRule.rate}${card.currencyUnit} on ${topRule.categories.slice(0, 2).join(' and ')}`
         : `${card.baseRate}${card.currencyUnit} flat on CAD purchases`;
 
@@ -1294,7 +1294,8 @@ function openCardDrawer(cardId) {
     }
 
     <div>
-      <div style="font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:8px;">Important conditions</div>
+      <div style="font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:8px;">Important conditions</div><p style="font-size:12px">${card.product.sourceLabel}
+      ${(card.product.references||[]).map((url,i)=>` · <a href="${url}" target="_blank" rel="noopener noreferrer">Terms ${i+1}</a>`).join('')}</p>
       <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--ink-secondary); display:flex; flex-direction:column; gap:6px;">
         ${card.conditions.map((c) => `<li>${c}</li>`).join('')}
       </ul>
@@ -1410,3 +1411,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   initPhysicsTheater();
   playHeroEntrance();
 });
+

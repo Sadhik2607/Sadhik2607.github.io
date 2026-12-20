@@ -2,8 +2,8 @@
 // One clear focal point at a time: elevated dark-mode iPhone prototype paired with a minimal
 // 5-chapter story rail (Advisor, Wallet, Trips, Claims, Audit) with zero text clutter.
 
-import { getCardById } from './catalogue.js?v=5';
-import { formatMoney } from './engine.js?v=5';
+import { getCardById } from './catalogue.js?v=wave1';
+import { formatMoney } from './engine.js?v=wave1';
 import { renderHardwareCard } from './cards3d.js';
 
 export function createAdvisorStore(appState, callbacks) {
@@ -434,7 +434,7 @@ export function createAdvisorStore(appState, callbacks) {
                   <button type="button" class="ios-mini-card ${isSel ? 'is-selected' : ''}" style="background:${c.design.bg};" data-ios-select-card="${c.id}">
                     <span class="ios-mini-card-iss">${c.issuer.split(' ')[0]}</span>
                     <span class="ios-mini-card-name">${c.shortName.replace('Visa Infinite', 'VI').replace('Amex ', '')}</span>
-                    <span class="ios-mini-card-fx">${c.fxFeeRate === 0 ? '0% FX' : '2.5% FX'}</span>
+                    <span class="ios-mini-card-fx">${c.fxFeeRate === 0 ? '0% FX' : c.fxFeeRate*100+'% FX'}</span>
                   </button>
                 `;
               })

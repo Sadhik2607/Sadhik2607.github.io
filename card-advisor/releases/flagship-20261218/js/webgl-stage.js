@@ -4,7 +4,7 @@
 // cinematic scenario barrel-roll choreography, and GSAP ScrollTrigger camera integration.
 
 import * as THREE from 'https://esm.sh/three@0.169.0';
-import { getCardById } from './catalogue.js';
+import { getCardById } from './catalogue.js?v=wave1';
 
 const CARD_W = 3.42;
 const CARD_H = 2.16;
@@ -167,7 +167,7 @@ function createFrontTexture(card, last4) {
   ctx.fillText(card.shortName, 68, 146);
 
   // FX Pill top right
-  const fxText = card.fxFeeRate === 0 ? '0% FX FEE' : '2.5% FX';
+  const fxText = card.fxFeeRate === 0 ? '0% FX FEE' : card.fxFeeRate*100+'% FX';
   ctx.save();
   ctx.font = '600 21px "JetBrains Mono", monospace';
   const tw = ctx.measureText(fxText).width;
