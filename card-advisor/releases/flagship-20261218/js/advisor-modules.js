@@ -2,8 +2,8 @@
 // One clear focal point at a time: elevated dark-mode iPhone prototype paired with a minimal
 // 5-chapter story rail (Advisor, Wallet, Trips, Claims, Audit) with zero text clutter.
 
-import { getCardById } from './catalogue.js';
-import { formatMoney } from './engine.js';
+import { getCardById } from './catalogue.js?v=5';
+import { formatMoney } from './engine.js?v=5';
 import { renderHardwareCard } from './cards3d.js';
 
 export function createAdvisorStore(appState, callbacks) {
@@ -98,7 +98,7 @@ export function createAdvisorStore(appState, callbacks) {
       {
         id: 'msg-1',
         role: 'assistant',
-        text: 'Ask about any damaged purchase, delayed flight, or card perk. This demo uses sample policies.',
+        text: 'Ask about any damaged purchase, delayed flight, or card perk. This preview uses sample policies.',
         card: {
           status: 'eligible',
           tag: '3 Cards Tracked',
@@ -243,8 +243,8 @@ export function createAdvisorStore(appState, callbacks) {
       spawnTask('Activating 6 lounge passes', () => {
         const b = store.benefits.find((x) => x.id === 'ben-lounge');
         if (b) b.status = 'activated';
-        addAudit('Consent', 'Demo lounge access activated', '6 passes');
-        callbacks.toast('Demo lounge access activated');
+        addAudit('Consent', 'Lounge access simulated', '6 passes');
+        callbacks.toast('Lounge access simulated');
       });
     } else if (gate.action === 'prefill_phone') {
       store.claim.txId = 'tx-iphone';

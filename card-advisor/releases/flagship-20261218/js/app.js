@@ -17,12 +17,12 @@ async function loadMotion() {
   if (stage.value) ({WebGLCardStage, WebGLTeardownCard} = stage.value);
 }
 
-import { CARDS, CATEGORIES, DEFAULT_WALLET_IDS, CATALOGUE_VERIFIED_DATE, getCardById } from './catalogue.js';
-import { compareWallet, formatMoney, formatRange } from './engine.js';
+import { CARDS, CATEGORIES, DEFAULT_WALLET_IDS, CATALOGUE_VERIFIED_DATE, getCardById } from './catalogue.js?v=5';
+import { compareWallet, formatMoney, formatRange } from './engine.js?v=5';
 
 import { FXStreamCanvas } from './fx-particles.js';
 import { renderHardwareCard, attachCardTilt, animateFLIP } from './cards3d.js?v=3';
-import { createAdvisorStore } from './advisor-modules.js';
+import { createAdvisorStore } from './advisor-modules.js?v=5';
 
 
 
@@ -239,7 +239,7 @@ const HERO_SCENARIOS = [
     tag: '$95',
     accent: 0xffffff,
     plainSummary: '5 points per dollar at restaurants in Canada.',
-    shortSub: '$2.85 ahead of Passport Visa',
+    shortSub: 'At least $2.85 ahead of Passport Visa',
     ctx: { amount: 95, category: 'dining', location: 'canada', isForeignCurrency: false, acceptsAmex: true, isEmpireGrocery: false, remainingCaps: { 'amex-cobalt': 2000 } },
   },
   {
@@ -616,6 +616,7 @@ function initStudioOS() {
       state.compare.isForeignCurrency = true;
       document.getElementById('ws-fx-toggle').checked = true;
     }
+    renderDynamicCapInputs();
     renderCompareResults(true);
   });
 
@@ -688,7 +689,7 @@ function renderDynamicCapInputs() {
 
   const isGrocery = state.compare.category === 'groceries';
   const hasScotia = state.wallet.some((w) => w.cardId === 'scotia-passport-vi');
-  empireRow.style.display = isGrocery && hasScotia ? 'flex' : 'none';
+  empireRow.style.display = isGrocery && hasScotia && state.compare.location === 'canada' ? 'flex' : 'none';
 
   const capped = state.wallet
     .map((w) => getCardById(w.cardId))
@@ -708,7 +709,7 @@ function renderDynamicCapInputs() {
             <div style="font-size:13px; font-weight:600;">${card.shortName}</div>
             <div style="font-size:11.5px; color:var(--ink-muted);">${cap.period} (max $${cap.defaultMax.toLocaleString('en-CA')})</div>
           </div>
-          <input type="number" class="cap-input-field" data-cap-card="${card.id}" placeholder="Unknown" value="${val}" min="0" max="${cap.defaultMax}" />
+          <input type="number" class="cap-input-field" data-cap-card="${card.id}" placeholder="Unknown" value="${val}" min="0" step="0.01" max="${cap.defaultMax}" />
         </div>
       `;
     })
@@ -1185,7 +1186,7 @@ function removeCardFromWallet(cardId) {
 }
 
 function restoreSampleWallet() {
-  if (!state.isDemoWallet && state.wallet.length && !confirm('Replace your cards and labels on this device with demo cards?')) return;
+  if (!state.isDemoWallet && state.wallet.length && !confirm('Replace your cards and labels on this device with sample cards?')) return;
   state.isDemoWallet = true;
   state.wallet = DEFAULT_WALLET_IDS.map((id) => ({ cardId: id, last4: getCardById(id).defaultLast4 }));
   persistWallet();

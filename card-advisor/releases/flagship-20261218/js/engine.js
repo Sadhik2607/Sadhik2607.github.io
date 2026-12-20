@@ -1,7 +1,7 @@
 // 100% Deterministic Canadian Credit Card Calculation Engine
 // Zero black-box AI, zero external APIs, exact interval math under spend-cap uncertainty.
 
-import { getCardById } from './catalogue.js';
+import { getCardById } from './catalogue.js?v=5';
 
 export function formatMoney(val) {
   const neg = val < -0.004;
@@ -118,14 +118,12 @@ export function evaluateCard(card, ctx) {
   } else {
     capInfo = bestRule.cap;
     const rawCap = remainingCaps[card.id];
-    const hasExplicitCap = rawCap !== undefined && rawCap !== null && rawCap !== '' && !Number.isNaN(Number(rawCap));
+    const hasExplicitCap = rawCap !== undefined && rawCap !== null && rawCap !== '' && Number.isFinite(Number(rawCap)) && Number(rawCap) >= 0;
 
     if (hasExplicitCap) {
-      const rem = Math.max(0, Math.min(amount, Number(rawCap)));
+      const rem = Math.max(0, Math.min(amount, bestRule.cap.defaultMax, Number(rawCap)));
       const overflow = Math.max(0, amount - rem);
-      const rBonus = rem * bestRule.rate * card.pointValue;
-      const rBase = overflow * baseRate * card.pointValue;
-      const total = rBonus + rBase;
+      const total = (rem * bestRule.rate + overflow * baseRate) * card.pointValue;
       rewardsMin = total;
       rewardsMax = total;
       if (overflow > 0 && rem > 0) {
@@ -140,12 +138,18 @@ export function evaluateCard(card, ctx) {
       const maxBonusSpend = Math.min(amount, bestRule.cap.defaultMax);
       const minOverflow = Math.max(0, amount - maxBonusSpend);
       rewardsMin = amount * baseRate * card.pointValue;
-      rewardsMax = maxBonusSpend * bestRule.rate * card.pointValue + minOverflow * baseRate * card.pointValue;
+      rewardsMax = (maxBonusSpend * bestRule.rate + minOverflow * baseRate) * card.pointValue;
       uncertain = Math.abs(rewardsMax - rewardsMin) > 0.005;
-      formula = `Base rate: ${formatMoney(amount)} × ${baseRate}% = ${formatMoney(rewardsMin)}. Up to ${bestRule.rate}% (${formatMoney(rewardsMax)}) if monthly cap remains.`;
+      formula = `Base rate: ${formatMoney(amount)} × ${baseRate}% = ${formatMoney(rewardsMin)}. Up to ${bestRule.rate}% (${formatMoney(rewardsMax)}) if bonus room remains.`;
     }
   }
 
+  if (card.id === 'scotia-passport-vi') {
+    const cents = n => Math.round((n + Number.EPSILON) * 100) / 100;
+    rewardsMin = cents(rewardsMin);
+    rewardsMax = cents(rewardsMax);
+    uncertain = rewardsMax !== rewardsMin;
+  }
   const netMin = rewardsMin - fxFee;
   const netMax = rewardsMax - fxFee;
 
